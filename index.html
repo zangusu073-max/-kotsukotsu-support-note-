@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>こつこつ支援ノート｜計算プリントメーカー</title>
-<meta name="description" content="放課後等デイサービス・学校・ご家庭向けの無料教材サイト。足し算・引き算のプリントをその場で自動生成して、PDFで開いて印刷できます。">
-<meta property="og:title" content="こつこつ支援ノート｜計算プリントメーカー">
-<meta property="og:description" content="同じ課題を、何度でも、その子に合った形で。足し算・引き算のプリントを自動生成し、問題数を選んで、折って5問ずつ見せられます。">
+<title>こつこつ支援ノート｜計算・ことばプリントメーカー</title>
+<meta name="description" content="放課後等デイサービス・学校・ご家庭向けの無料教材サイト。足し算・引き算・かけ算（九九）と「あといくつで10・5」の補数プリント、ことば「うえ？した？」のプリントをその場で自動生成して、PDFで開いて印刷できます。">
+<meta property="og:title" content="こつこつ支援ノート｜計算・ことばプリントメーカー">
+<meta property="og:description" content="同じ課題を、何度でも、その子に合った形で。計算と「うえ・した」のプリントを自動生成し、問題数を選んで、折って5問ずつ見せられます。">
 <meta property="og:type" content="website">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"こつこつ支援ノート","description":"放課後等デイサービス・特別支援教育・家庭学習向けの無料学習プリントサイト。計算プリントを自動生成できます。","inLanguage":"ja"}
+{"@context":"https://schema.org","@type":"WebSite","name":"こつこつ支援ノート","description":"放課後等デイサービス・特別支援教育・家庭学習向けの無料学習プリントサイト。足し算・引き算・かけ算（九九）と補数、ことば「うえ・した」のプリントを自動生成できます。","inLanguage":"ja"}
 </script>
 <style>
 :root{
@@ -216,6 +216,42 @@ details.advanced p.note{margin:0;font-size:.85rem;color:var(--sub)}
 .sheet.focus .col + .col{border-left:0}
 .sheet.focus .fold-label{display:none}
 
+/* ---------- guide sheet (answers companion) ---------- */
+.guide-sheet{justify-content:flex-start;gap:10px}
+.guide-sheet .guide-title{font-weight:900;font-size:clamp(1.05rem,4vw,1.5rem);border-bottom:3px solid #111;padding-bottom:6px}
+.guide-sheet .guide-list{font-size:clamp(.95rem,3.4vw,1.2rem);line-height:1.9;font-weight:700;columns:2;column-gap:2em;margin:0;padding-left:1.2em}
+.guide-sheet .guide-list li{break-inside:avoid}
+.guide-sheet h4{margin:10px 0 4px;font-size:1rem}
+.guide-sheet p,.guide-sheet li{font-size:.92rem;line-height:1.75}
+.guide-sheet ul{margin:0;padding-left:1.3em}
+
+/* ---------- kotoba (ue / shita) sheets ---------- */
+body.view-kotoba .home-only{display:none}
+body.view-kotoba #maker{display:none}
+#kotoba-maker{display:none}
+body.view-kotoba #kotoba-maker{display:block}
+body.view-home #kotoba-maker,body.view-maker #kotoba-maker{display:none}
+.k-sheet{justify-content:flex-start}
+.k-problems{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:2%;min-height:0}
+.k-problem{border-bottom:1px solid #ddd;padding:1.2% 0 2%}
+.k-problem:last-child{border-bottom:0}
+.k-sentence{font-weight:900;color:#111;line-height:1.5;letter-spacing:.03em;display:flex;gap:.5em;align-items:baseline}
+.k-sentence .k-num{color:#666;font-size:.62em;font-weight:700;flex:none}
+.k-sheet.ksize-0 .k-sentence{font-size:clamp(1rem,4.2cqw,1.45rem)}
+.k-sheet.ksize-1 .k-sentence{font-size:clamp(1.1rem,4.8cqw,1.65rem)}
+.k-sheet.ksize-2 .k-sentence{font-size:clamp(1.2rem,5.4cqw,1.85rem)}
+.k-choices{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin-top:1.5%}
+.k-choice{border:2.5px solid #111;border-radius:8px;padding:2% 3% 1%;position:relative;background:#fff}
+.k-choice .k-label{font-weight:900;font-size:clamp(.9rem,3.4cqw,1.15rem);display:block;line-height:1.2}
+.k-choice svg{width:100%;height:auto;display:block}
+.k-choice.correct{outline:4px double #111;outline-offset:2px}
+.k-choice .k-maru{position:absolute;top:-10px;right:-6px;width:2.1em;height:2.1em;border:3.5px solid #111;border-radius:50%;background:#fff}
+.k-ansline{font-size:.82rem;color:#333;border-top:1px solid #bbb;padding-top:6px;margin-top:4px;line-height:1.6}
+@media print{
+  .k-sheet{height:272mm}
+  .k-sheet.ksize-0 .k-sentence{font-size:16pt}.k-sheet.ksize-1 .k-sentence{font-size:18pt}.k-sheet.ksize-2 .k-sentence{font-size:20pt}
+}
+
 /* ---------- in-page print view (fallback when a new tab cannot open) ---------- */
 #printView{display:none}
 body.printing .wrap > *:not(#printAreaWrap){display:none}
@@ -287,12 +323,13 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
 
   <header class="site-head">
     <p class="site-name">こつこつ<span class="accent">支援</span>ノート</p>
-    <p class="site-desc">選んですぐ印刷できる、無料の計算プリントです。</p>
+    <p class="site-desc">選んですぐ印刷できる、無料の計算・ことばプリントです。</p>
     <nav class="site-nav" aria-label="サイト内メニュー">
       <ul>
         <li><a href="#top">トップ</a></li>
         <li><a href="#groups">段階グループから選ぶ</a></li>
         <li><a href="#all">まとめて作る（全段階）</a></li>
+        <li><a href="#kotoba">ことば「うえ？した？」</a></li>
         <li><a href="#faq">よくある質問</a></li>
         <li><a href="#terms">利用条件</a></li>
       </ul>
@@ -313,7 +350,9 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
               <div class="seg" id="opSeg" role="group" aria-label="計算の種類">
                 <button type="button" data-op="add" aria-pressed="true">たし算</button>
                 <button type="button" data-op="sub" aria-pressed="false">ひき算</button>
-                <button type="button" data-op="mix" aria-pressed="false">ミックス</button>
+                <button type="button" data-op="mul" aria-pressed="false">かけ算<small>九九</small></button>
+                <button type="button" data-op="comp" aria-pressed="false">あといくつで10・5<small>虫食い・補数</small></button>
+                <button type="button" data-op="mix" aria-pressed="false">ミックス<small>たし算・ひき算</small></button>
               </div>
             </fieldset>
 
@@ -388,7 +427,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
                     <button type="button" data-cherry="2" aria-pressed="false">空欄<small>自分で書き込む</small></button>
                   </div>
                 </fieldset>
-                <p class="note">手がかりは「丸つき（具体物に近い形）→自分で丸を書く→数字のみ」という移行を助けるためのものです。同じ難易度のまま、丸を全部→一部だけ→なし、さくらんぼ図を数字入り→空欄→なし、と少しずつ減らしていく使い方ができます。さくらんぼ図は、くり上がりのある足し算（10をつくる分け方）と、くり下がりのある引き算（10から引く分け方）で表示されます。</p>
+                <p class="note">手がかりは「丸つき（具体物に近い形）→自分で丸を書く→数字のみ」という移行を助けるためのものです。同じ難易度のまま、丸を全部→一部だけ→なし、さくらんぼ図を数字入り→空欄→なし、と少しずつ減らしていく使い方ができます。さくらんぼ図は、くり上がりのある足し算（10をつくる分け方）と、くり下がりのある引き算（10から引く分け方）で表示されます（かけ算では表示されません）。かけ算では、丸の手がかりを付けると、かけられる数・かける数の丸が表示され、まとまりを目で確かめながら取り組めます。1つの段は問題が9問しかないため、10問・15問では同じ問題が繰り返し出ることがあります（九九の反復練習として、そのままご利用いただけます）。</p>
               </div>
             </details>
 
@@ -474,7 +513,8 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <tr><th>ねらい</th><td>数の合成・分解と計算の基礎を、その子に合った量と段階で、繰り返し練習すること。</td></tr>
         <tr><th>使い方</th><td>上の設定で計算の種類・問題数・段階を選ぶと、プレビューがその場で変わります。「問題をPDFで開く」を押すと印刷用のページが別タブで開くので、そこから印刷またはPDF保存をしてください。解答も同じように開けます。</td></tr>
         <tr><th>用紙</th><td>A4縦向き1枚に収まります。白黒印刷でも読めるよう、文字と線は黒を基調にしています。左端にはファイルに綴じるための余白を取っています。</td></tr>
-        <tr><th>段階</th><td>段階は、数の合成・分解から始めて、10の補数、くり上がり・くり下がり、2けたの計算へと進むスモールステップです（学習指導要領の学習順序に沿っています）。学年の目安と段階ごとの「ねらい」は、大人の方が選ぶときの参考として、設定の段階ボタンの下に画面だけ表示しています。プリント用紙には、学年も段階名も印刷されません。</td></tr>
+        <tr><th>段階</th><td>段階は、数の合成・分解から始めて、10の補数、くり上がり・くり下がり、2けたの計算へと進むスモールステップです（学習指導要領の学習順序に沿っています）。かけ算は、2の段・5の段から始めて、3・4の段、6・7の段、8・9の段、九九ぜんぶのミックス、何十のかけ算へと進みます。学年の目安と段階ごとの「ねらい」は、大人の方が選ぶときの参考として、設定の段階ボタンの下に画面だけ表示しています。プリント用紙には、学年も段階名も印刷されません。</td></tr>
+        <tr><th>あといくつで10・5</th><td>計算の種類で「あといくつで10・5」を選ぶと、「6 ＋ □ ＝ 10」のように答えが空欄の虫食い形式で、10の補数・5の補数・そのミックスを出題します。問題数（5／10／15問）、折り線、解答、PDFの仕組みは、ほかの計算と同じです。解答には、完成した式の一覧と支援のヒント（折り線で右半分を隠して5問ずつ見せる等）を載せたページが付きます。くり上がり・くり下がりの土台になる考え方です。</td></tr>
       </table>
     </div>
 
@@ -492,33 +532,123 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </nav>
   </section>
 
+  <section class="print-area" id="kotoba-maker" aria-labelledby="kotoba-h">
+    <h2 id="kotoba-h">ことばプリントを作る｜うえ？ した？</h2>
+    <p class="section-lead" style="margin-bottom:12px">文を読んで、合う絵に○をつけるプリントです。表示中のプリントが、そのまま印刷されます。図形（まる・さんかく・しかく）と位置（うえ／した）、ア・イの並びは、作るたびにランダムに変わります。</p>
+    <div class="maker">
+      <div class="maker-body">
+        <div class="controls-col">
+          <div class="controls">
+            <fieldset>
+              <legend>問題数</legend>
+              <div class="seg" id="kCountSeg" role="group" aria-label="ことばプリントの問題数">
+                <button type="button" data-kcount="5" aria-pressed="true">5問<small>1枚に5問</small></button>
+                <button type="button" data-kcount="10" aria-pressed="false">10問<small>5問 × 2枚</small></button>
+              </div>
+              <p class="hint">10問のときは、5問ずつの2枚に分かれます。まず5問だけ渡して取り組めます。</p>
+            </fieldset>
+            <fieldset>
+              <legend>文字の大きさ</legend>
+              <div class="seg" id="kSizeSeg" role="group" aria-label="ことばプリントの文字の大きさ">
+                <button type="button" data-ksize="0" aria-pressed="true">ふつう</button>
+                <button type="button" data-ksize="1" aria-pressed="false">大きい</button>
+                <button type="button" data-ksize="2" aria-pressed="false">特大<small>文を読むのが苦手な子に</small></button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>見やすさ・支援の工夫</legend>
+              <div class="toggles" id="kToggleGroup">
+                <button type="button" data-ktoggle="numbers" aria-pressed="true">問題番号</button>
+                <button type="button" data-ktoggle="name" aria-pressed="true">なまえ欄</button>
+                <button type="button" data-ktoggle="date" aria-pressed="true">日付欄</button>
+                <button type="button" data-ktoggle="praise" aria-pressed="true">「よくできました」欄</button>
+                <button type="button" data-ktoggle="answers" aria-pressed="false">こたえを表示（先生用）</button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>作る枚数（セット数）</legend>
+              <div class="seg" id="kCopySeg" role="group" aria-label="ことばプリントの作る枚数">
+                <button type="button" data-kcopies="1" aria-pressed="true">1セット</button>
+                <button type="button" data-kcopies="3" aria-pressed="false">3セット</button>
+                <button type="button" data-kcopies="5" aria-pressed="false">5セット</button>
+              </div>
+              <p class="hint">セットごとに、図形と位置の組み合わせが変わります。学年や段階名は、プリント用紙には印刷されません。</p>
+            </fieldset>
+          </div>
+        </div>
+        <div class="preview-col">
+          <div class="preview-head">
+            <h3>こういうふうにプリントされます</h3>
+            <p id="kPreviewHeadNote">開いた時点で、すでにランダム生成したプリントを表示しています。A4縦・なまえ・日付欄つきで、白黒印刷でも読める形です。</p>
+          </div>
+          <div class="sheets" id="kSheets" aria-label="ことばプリントのプレビュー"></div>
+          <p class="status" id="kStatus" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="kRegenBtn">新しいプリントを作る</button>
+          </div>
+          <div class="print-actions" role="group" aria-label="ことばプリントをPDFで開く・印刷">
+            <button type="button" class="pa-q" id="kPrintQ">問題をPDFで開く<small>別タブで開いて印刷・保存</small></button>
+            <button type="button" class="pa-a" id="kPrintA">解答をPDFで開く<small>先生・保護者用</small></button>
+            <button type="button" class="pa-both" id="kPrintBoth">問題と解答を開く<small>まとめて両方</small></button>
+          </div>
+          <p class="hint">ボタンを押すと印刷用のページが新しいタブで開きます。開かない環境では、このページ内に印刷用表示を出します。解答には、正解（ア／イ）と文の一覧、ねらい・つまずきへの対応を載せたページが付きます。</p>
+          <div class="mobile-printbar">
+            <button type="button" class="pa-q" data-kprint="q">問題をPDFで開く</button>
+            <button type="button" class="pa-a" data-kprint="a">解答をPDFで開く</button>
+            <button type="button" class="pa-both" data-kprint="both">両方開く</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="maker-page-head">
+      <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
+      <p>計算プリントは<a href="#top">トップの計算プリントメーカー</a>から作れます。「あといくつで10・5」は、計算の種類で選べます。</p>
+    </div>
+    <h3>このプリントについて（対象・ねらい・使い方）</h3>
+    <div class="maker-head">
+      <table class="meta">
+        <tr><th>対象</th><td>位置を表すことば（うえ・した）を学んでいるお子さん（放課後等デイサービス、特別支援学級・学校、ご家庭での学習を想定しています）</td></tr>
+        <tr><th>ねらい</th><td>短い文を読んで、「うえ」「した」という位置のことばと、実際の絵の位置を結びつけること。文を読む力と、位置の理解を一緒に育てます。</td></tr>
+        <tr><th>使い方</th><td>文（例「まるが せんの うえに あります」）を読んで、線の上に図形がある絵か、下にある絵か、合う方（ア／イ）に○をつけます。上の設定で問題数・文字の大きさを選ぶと、プレビューがその場で変わります。</td></tr>
+        <tr><th>用紙</th><td>A4縦向き、1枚に5問です。白黒印刷でも読めるよう、文字と線は黒を基調にしています。</td></tr>
+        <tr><th>つまずきへの対応</th><td>まちがえたときは、文を声に出して一緒に読み、指で「せんの うえ」「せんの した」をなぞって確かめてください。図形の名前（まる・さんかく・しかく）があいまいな場合は、先に図形だけを確認してから取り組むと進めやすくなります。ア・イの位置に惑わされる場合は、正解の絵を指さしてから○をつける形に変えても構いません。</td></tr>
+      </table>
+    </div>
+    <h3>使い方の補足</h3>
+    <ul class="plain">
+      <li>図形と位置の組み合わせは6通り（3つの図形 × うえ・した）しかないため、繰り返し練習では同じ文が出ることがあります。ア・イの並びは毎回変わるので、位置を覚えて答えるのではなく、文を読んで選ぶ練習になります。</li>
+      <li>集中が続きにくいときは、まず1枚（5問）から始めてください。</li>
+      <li>文字の大きさは画面と印刷の両方に反映されます。どの設定でもA4縦1枚（5問）に収まります。</li>
+    </ul>
+  </section>
+
   <section id="groups" class="home-only" aria-labelledby="groups-h">
     <h2 id="groups-h">段階グループから選ぶ</h2>
     <p class="section-lead">段階を絞りたいときは、こちらから。<a href="#all">全10段階をまとめて作るページ</a>もあります。</p>
     <div class="group-list" role="list">
       <a class="group-row" href="#group-1" role="listitem">
         <span class="g-name">グループ1｜段階1・2</span>
-        <span class="g-desc">数の合成・分解のはじめ。たし算：3までの合成・5までの合成／ひき算：3までの分解・5までの分解</span>
+        <span class="g-desc">数の合成・分解のはじめ。たし算：3までの合成・5までの合成／ひき算：3までの分解・5までの分解／かけ算：2の段・5の段</span>
         <span class="g-go">このグループを開く →</span>
       </a>
       <a class="group-row" href="#group-2" role="listitem">
         <span class="g-name">グループ2｜段階3・4</span>
-        <span class="g-desc">10までの合成と、10をつくる計算。たし算：10までの合成・10の補数／ひき算：10までのひき算・10から引く計算</span>
+        <span class="g-desc">10までの合成と、10をつくる計算。たし算：10までの合成・10の補数／ひき算：10までのひき算・10から引く計算／かけ算：3の段・4の段</span>
         <span class="g-go">このグループを開く →</span>
       </a>
       <a class="group-row" href="#group-3" role="listitem">
         <span class="g-name">グループ3｜段階5・6</span>
-        <span class="g-desc">10をこえる数と、くり上がり・くり下がり。たし算：10と1けた・くり上がりあり／ひき算：10台−1けた（くり下がりなし・あり）。さくらんぼ図が使えます</span>
+        <span class="g-desc">10をこえる数と、くり上がり・くり下がり。たし算：10と1けた・くり上がりあり／ひき算：10台−1けた（くり下がりなし・あり）。さくらんぼ図が使えます／かけ算：6の段・7の段</span>
         <span class="g-go">このグループを開く →</span>
       </a>
       <a class="group-row" href="#group-4" role="listitem">
         <span class="g-name">グループ4｜段階7・8</span>
-        <span class="g-desc">2けたと1けたの計算。たし算・ひき算とも、くり上がり・くり下がりなし（段階7）とあり（段階8）</span>
+        <span class="g-desc">2けたと1けたの計算。たし算・ひき算とも、くり上がり・くり下がりなし（段階7）とあり（段階8）／かけ算：8の段・9の段</span>
         <span class="g-go">このグループを開く →</span>
       </a>
       <a class="group-row" href="#group-5" role="listitem">
         <span class="g-name">グループ5｜段階9・10</span>
-        <span class="g-desc">2けた同士の計算。たし算・ひき算とも、くり上がり・くり下がりなし（段階9）とあり（段階10）。答えは99まで</span>
+        <span class="g-desc">2けた同士の計算。たし算・ひき算とも、くり上がり・くり下がりなし（段階9）とあり（段階10）。答えは99まで／かけ算：九九ぜんぶミックス・何十のかけ算</span>
         <span class="g-go">このグループを開く →</span>
       </a>
     </div>
@@ -526,15 +656,20 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
 
   <section id="categories" class="home-only" aria-labelledby="cat-h">
     <h2 id="cat-h">教材一覧</h2>
-    <p class="section-lead">現在使えるのは計算プリントのみです。</p>
+    <p class="section-lead">計算プリントと、ことばプリント「うえ？した？」が使えます。</p>
     <div class="mat-list">
       <a class="mat-row" href="#groups">
         <span class="name">計算プリント（自動生成）</span>
-        <span class="desc">足し算・引き算の問題をその場で自動生成します。段階は10段階のスモールステップ、問題数や文字の大きさ、手がかりも調整できます。</span>
+        <span class="desc">足し算・引き算・かけ算（九九）と、「あといくつで10・5」（答えが空欄の虫食い形式で10と5の補数を問います）の問題をその場で自動生成します。段階は10段階のスモールステップ、問題数や文字の大きさ、手がかりも調整できます。かけ算は段ごとに選べます。</span>
+        <span class="state">利用できます</span>
+      </a>
+      <a class="mat-row" href="#kotoba">
+        <span class="name">ことば「うえ？ した？」（自動生成）</span>
+        <span class="desc">文（例「まるが せんの うえに あります」）を読んで、合う絵に○をつけるプリントです。図形（まる・さんかく・しかく）と位置（うえ／した）をランダムに組み合わせ、2択（ア／イ）の絵で出題します。解答つきです。</span>
         <span class="state">利用できます</span>
       </a>
       <div class="mat-row">
-        <span class="name">ことば・読み書き</span>
+        <span class="name">ことば・読み書き（そのほか）</span>
         <span class="desc">ひらがな、カタカナ、ことば集めなど。</span>
         <span class="state soon">準備中</span>
       </div>
@@ -563,7 +698,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
 
   <section class="home-only" aria-labelledby="about-h">
     <h2 id="about-h">このサイトについて</h2>
-    <p>放課後等デイサービスや学校、ご家庭で、計算の練習プリントを用意するときに使えるサイトです。特徴は次の3点です。</p>
+    <p>放課後等デイサービスや学校、ご家庭で、計算やことばの練習プリントを用意するときに使えるサイトです。計算では「あといくつで10・5」の補数プリント、ことばでは文を読んで絵を選ぶ「うえ？した？」も作れます。特徴は次の3点です。</p>
     <ul class="plain">
       <li><strong>何度でも、新しい問題で繰り返せます。</strong>既存の教材サイトでは同じ段階の問題が10種類ほどしかなく、現場で必要な20回・30回の繰り返しには足りませんでした。このサイトではボタンを押すたびに新しい問題が自動で作られるので、答えを覚えてしまう心配なく、同じ段階を何度でも練習できます。</li>
       <li><strong>問題数を、その子に合わせて選べます。</strong>問題が多いだけで取り組みにくくなる子もいます。最初は5問だけ、慣れてきたら10問・15問と、無理のない量を選べます。</li>
@@ -580,6 +715,18 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     <details>
       <summary>同じ問題ばかり出てきませんか。</summary>
       <p>問題は押すたびにランダムに作り直され、前に出した問題はできるだけ避けて出題します。ただし、段階1や段階3のように候補の数が少ない設定では、繰り返し練習していると同じ問題が出ることがあります。</p>
+    </details>
+    <details>
+      <summary>かけ算（九九）は、段ごとに練習できますか。</summary>
+      <p>できます。計算の種類で「かけ算」を選ぶと、段階で段を選べます。学習の順序に沿って、段階1＝2の段、段階2＝5の段、段階3＝3の段、段階4＝4の段、段階5＝6の段、段階6＝7の段、段階7＝8の段、段階8＝9の段です。段階9は2〜9の段ぜんぶのミックス、段階10は何十のかけ算（20×3など）です。1つの段は9問しかないため、10問・15問では同じ問題が繰り返し出ますが、九九は繰り返し唱えて覚える学習なので、そのまま反復練習に使えます。プリント用紙には段の名前も学年も印刷されません。</p>
+    </details>
+    <details>
+      <summary>「あといくつで10・5」とは、どんなプリントですか。</summary>
+      <p>「6 ＋ □ ＝ 10」のように、答えの部分が空欄になった虫食い形式で、あといくつで10（または5）になるかを問うプリントです。計算プリントメーカーの「計算の種類」で選べます。10の補数、5の補数、そのミックスから選べて、問題数や折り線、文字の大きさもほかの計算と同じように調整できます。解答には完成した式の一覧と支援のヒントが付きます。</p>
+    </details>
+    <details>
+      <summary>ことば「うえ？した？」とは、どんなプリントですか。</summary>
+      <p>文（例「まるが せんの うえに あります」）を読んで、線の上に図形がある絵か、下にある絵か、合う方に○をつけるプリントです。図形はまる・さんかく・しかく、位置はうえ・したで、組み合わせとア・イの並びは作るたびにランダムに変わります。教材一覧の「ことば『うえ？した？』」から開けます。解答には正解（ア／イ）と文の一覧、つまずきへの対応が付きます。</p>
     </details>
     <details>
       <summary>解答だけを印刷できますか。</summary>
@@ -631,6 +778,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <li><a href="#top">トップ</a></li>
         <li><a href="#groups">段階グループから選ぶ</a></li>
         <li><a href="#all">まとめて作る（全段階）</a></li>
+        <li><a href="#kotoba">ことば「うえ？した？」</a></li>
         <li><a href="#faq">よくある質問</a></li>
         <li><a href="#terms">利用条件</a></li>
       </ul>
@@ -643,11 +791,11 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
 (function(){
   "use strict";
   var GROUPS = [
-    { n:1, levels:[1,2], name:"グループ1｜段階1・2", desc:"段階1と段階2だけを選べます。" },
-    { n:2, levels:[3,4], name:"グループ2｜段階3・4", desc:"段階3と段階4だけを選べます。" },
-    { n:3, levels:[5,6], name:"グループ3｜段階5・6", desc:"段階5と段階6だけを選べます。さくらんぼ図も使えます。" },
-    { n:4, levels:[7,8], name:"グループ4｜段階7・8", desc:"段階7と段階8だけを選べます。" },
-    { n:5, levels:[9,10], name:"グループ5｜段階9・10", desc:"段階9と段階10だけを選べます。答えは99までです。" }
+    { n:1, levels:[1,2], name:"グループ1｜段階1・2", desc:"段階1と段階2だけを選べます。かけ算は2の段・5の段です。" },
+    { n:2, levels:[3,4], name:"グループ2｜段階3・4", desc:"段階3と段階4だけを選べます。かけ算は3の段・4の段です。" },
+    { n:3, levels:[5,6], name:"グループ3｜段階5・6", desc:"段階5と段階6だけを選べます。さくらんぼ図も使えます。かけ算は6の段・7の段です。" },
+    { n:4, levels:[7,8], name:"グループ4｜段階7・8", desc:"段階7と段階8だけを選べます。かけ算は8の段・9の段です。" },
+    { n:5, levels:[9,10], name:"グループ5｜段階9・10", desc:"段階9と段階10だけを選べます。答えは99までです。かけ算は九九ミックス・何十のかけ算です。" }
   ];
   function allowedLevels(){
     if(state.view === "group"){
@@ -689,17 +837,61 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
       {t:"2けた−1けた・くり下がりあり", ex:"25−7", grade:"小2の範囲が目安", aim:"10から引く方略を、2けたの数に応用します。"},
       {t:"2けた−2けた・くり下がりなし", ex:"25−14", grade:"小2の範囲が目安", aim:"位ごとに分けて計算する練習です。"},
       {t:"2けた−2けた・くり下がりあり", ex:"32−14", grade:"小2の範囲が目安", aim:"1の位のくり下がりを含めて、位ごとに計算します。"}
+    ],
+    mul:[
+      {t:"2の段", ex:"2×4", grade:"小2の範囲が目安", aim:"九九の入り口です。2つずつ増えるリズムで、唱えながら覚えます。1つの段は9問だけなので、繰り返し出る問題もあります。"},
+      {t:"5の段", ex:"5×3", grade:"小2の範囲が目安", aim:"5ずつ増えるきまりに気づく練習です。時計の5分刻みの読み方にもつながります。1つの段は9問だけなので、繰り返し出る問題もあります。"},
+      {t:"3の段", ex:"3×4", grade:"小2の範囲が目安", aim:"3つずつのまとまりで考える練習です。2の段・5の段の次に取り組む段です。"},
+      {t:"4の段", ex:"4×6", grade:"小2の範囲が目安", aim:"4は2の段の2倍という関係にも気づきながら覚える練習です。"},
+      {t:"6の段", ex:"6×7", grade:"小2の範囲が目安", aim:"答えが大きくなる段です。3の段の2倍という関係が手がかりになります。"},
+      {t:"7の段", ex:"7×8", grade:"小2の範囲が目安", aim:"九九の中でも間違えやすい段です。唱えるだけでなく、まとまりで確かめながら繰り返し練習します。"},
+      {t:"8の段", ex:"8×6", grade:"小2の範囲が目安", aim:"4の段の2倍という関係を使って確かめる練習です。8×7など間違えやすい問題も繰り返し出ます。"},
+      {t:"9の段", ex:"9×7", grade:"小2の範囲が目安", aim:"10のかたまりから考える考え方（9×7は70−7）も手がかりになる段です。"},
+      {t:"九九ぜんぶミックス（2〜9の段）", ex:"7×6", grade:"小2の範囲が目安", aim:"2〜9の段をランダムに出題します。どの段かを見分けて思い出す、九九の総復習の段階です。"},
+      {t:"何十のかけ算", ex:"20×3", grade:"小2〜小3の範囲が目安", aim:"20×3は「10が2つ×3で、10が6つ」と考える練習です。九九の次のステップにつながります。答えは99までです。"}
+    ],
+    comp:[
+      {t:"あと いくつで 10？（10の補数）", ex:"6＋□＝10", grade:"小1の範囲が目安", aim:"あといくつで10になるか（10の補数）を、答えが空欄の虫食い形式で問います。くり上がりの土台です。候補は9通りしかないため、10問・15問では同じ問題が繰り返し出ることがあります。"},
+      {t:"あと いくつで 5？（5の補数）", ex:"3＋□＝5", grade:"小1の範囲が目安", aim:"あといくつで5になるか（5の補数）を虫食い形式で問います。5のかたまりを意識する入り口です。候補は4通りしかないため、繰り返し出る問題があります。"},
+      {t:"5と10の補数ミックス", ex:"4＋□＝5／7＋□＝10", grade:"小1の範囲が目安", aim:"5の補数と10の補数を混ぜて出題します。どちらの数をつくるのかを読み取る練習です。"}
     ]
   };
-  var OP_LABEL = { add:"たし算", sub:"ひき算", mix:"たし算・ひき算ミックス" };
-  function defsFor(){ return LEVEL_DEFS[state.op === "sub" ? "sub" : "add"]; }
+  var OP_LABEL = { add:"たし算", sub:"ひき算", mul:"かけ算", comp:"あといくつで10・5", mix:"たし算・ひき算ミックス" };
+  function defsFor(){
+    if(state.op === "sub") return LEVEL_DEFS.sub;
+    if(state.op === "mul") return LEVEL_DEFS.mul;
+    if(state.op === "comp") return LEVEL_DEFS.comp;
+    return LEVEL_DEFS.add;
+  }
+  function compTargets(){
+    if(state.level === 1) return [10];
+    if(state.level === 2) return [5];
+    return [5, 10];
+  }
+  function pickComp(n){
+    var targets = compTargets(), cand = [], i, t, a;
+    for(i = 0; i < targets.length; i++){ t = targets[i]; for(a = 1; a < t; a++) cand.push({op:"comp", a:a, b:t-a, target:t, ans:t-a}); }
+    shuffle(cand);
+    var out = cand.slice(0, n), guard = 0;
+    if(out.length < n) lastNote = "補数の候補（" + cand.length + "通り）を使い切ったため、同じ問題が繰り返し出ています。補数は組み合わせが限られるため、そのまま反復練習としてご利用いただけます。";
+    while(out.length < n && cand.length && guard < 80){ guard++; shuffle(cand); for(i = 0; i < cand.length && out.length < n; i++) out.push(cand[i]); }
+    shuffle(out);
+    return out;
+  }
 
   function digits(n){ return n >= 10 ? 2 : 1; }
   function ones(n){ return n % 10; }
   function tens(n){ return Math.floor(n / 10); }
 
   function inLevel(op, level, a, b){
-    var da = digits(a), db = digits(b), ans = (op === "add" ? a + b : a - b);
+    var da = digits(a), db = digits(b), ans = (op === "add" ? a + b : (op === "mul" ? a * b : a - b));
+    if(op === "mul"){
+      var danMap = {1:2, 2:5, 3:3, 4:4, 5:6, 6:7, 7:8, 8:9};
+      if(level >= 1 && level <= 8) return a === danMap[level] && b >= 1 && b <= 9;
+      if(level === 9) return a >= 2 && a <= 9 && b >= 1 && b <= 9;
+      if(level === 10) return a % 10 === 0 && a >= 10 && a <= 90 && b >= 1 && b <= 9;
+      return false;
+    }
     if(op === "add"){
       switch(level){
         case 1: return da === 1 && db === 1 && ans <= 3;
@@ -743,7 +935,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     for(a = lo; a <= 99; a++){
       for(b = lo; b <= 99; b++){
         if(!inLevel(op, level, a, b)) continue;
-        var ans = (op === "add" ? a + b : a - b);
+        var ans = (op === "add" ? a + b : (op === "mul" ? a * b : a - b));
         if(ans > state.maxAns) continue;
         if(!state.ansZero && ans === 0) continue;
         if(!state.same && a === b) continue;
@@ -792,7 +984,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         var a = list[j][0], b = list[j][1], kk = key(op, a, b);
         if(pickedKeys[kk]) continue;
         pickedKeys[kk] = true;
-        out.push({op:op, a:a, b:b, ans:(op === "add" ? a + b : a - b)});
+        out.push({op:op, a:a, b:b, ans:(op === "add" ? a + b : (op === "mul" ? a * b : a - b))});
       }
     }
     take(fresh);
@@ -817,7 +1009,9 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
 
   function makeProblems(){
     var problems = [];
-    if(state.op === "mix"){
+    if(state.op === "comp"){
+      problems = pickComp(state.count);
+    } else if(state.op === "mix"){
       var nAdd = Math.ceil(state.count / 2), nSub = state.count - nAdd;
       problems = pick("add", nAdd).concat(pick("sub", nSub));
       shuffle(problems);
@@ -834,8 +1028,8 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     state.sheetNo++;
     state.focusCol = 0;
     renderPreview();
-    var d = defsFor()[state.level - 1];
-    var msg = OP_LABEL[state.op] + "・段階" + state.level + "「" + d.t + "」・" + state.count + "問 × " +
+    var d = defsFor()[state.level - 1] || defsFor()[0];
+    var msg = OP_LABEL[state.op] + (state.op === "comp" ? "" : "・段階" + state.level) + "「" + d.t + "」・" + state.count + "問 × " +
               state.copies + "枚のプリントを作りました（通算" + state.sheetNo + "回目）。";
     if(lastNote) msg += " " + lastNote;
     document.getElementById("status").textContent = msg;
@@ -849,6 +1043,21 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     var sheet = state.sheetsData[si];
     if(!sheet || !sheet[idx]) return;
     var cur = sheet[idx], op = cur.op;
+    if(op === "comp"){
+      var targets = compTargets(), candC = [], ci, ct, ca;
+      for(ci = 0; ci < targets.length; ci++){ ct = targets[ci]; for(ca = 1; ca < ct; ca++) candC.push({op:"comp", a:ca, b:ct-ca, target:ct, ans:ct-ca}); }
+      shuffle(candC);
+      var othersC = {};
+      for(ci = 0; ci < sheet.length; ci++) if(ci !== idx) othersC[sheet[ci].target + ":" + sheet[ci].a] = true;
+      for(ci = 0; ci < candC.length; ci++){
+        if(othersC[candC[ci].target + ":" + candC[ci].a]) continue;
+        if(candC[ci].target === cur.target && candC[ci].a === cur.a) continue;
+        sheet[idx] = candC[ci]; break;
+      }
+      renderPreview();
+      document.getElementById("status").textContent = (idx + 1) + "問目を作り直しました。";
+      return;
+    }
     var others = {}, i;
     for(i = 0; i < sheet.length; i++) if(i !== idx) others[key(op, sheet[i].a, sheet[i].b)] = true;
     var cand = shuffle(pool(op, state.level).slice());
@@ -857,7 +1066,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
       var a = cand[i][0], b = cand[i][1], k = key(op, a, b);
       if(seen[k] || others[k] || k === key(op, cur.a, cur.b)) continue;
       seen[k] = true;
-      chosen = {op:op, a:a, b:b, ans:(op === "add" ? a + b : a - b)};
+      chosen = {op:op, a:a, b:b, ans:(op === "add" ? a + b : (op === "mul" ? a * b : a - b))};
       if(!usedMap[sig(op)] || !usedMap[sig(op)][k]) break;
     }
     if(!chosen) return;
@@ -879,13 +1088,14 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     return (state.dotLayout === "row" ? count : Math.min(count, 5)) * 0.44 + 0.1;
   }
   function cherryParts(p){
+    if(p.op === "comp") return null;
     if(state.cherry === 0) return null;
     if(p.op === "add"){
       if(digits(p.b) === 1 && ones(p.a) + p.b >= 10 && ones(p.a) > 0){
         var x = 10 - ones(p.a);
         return { target:"b", x:x, y:p.b - x };
       }
-    } else {
+    } else if(p.op === "sub") {
       if(digits(p.b) === 1 && digits(p.a) === 2 && ones(p.a) < p.b){
         return { target:"a", x:10, y:ones(p.a) };
       }
@@ -911,6 +1121,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     var maxUnits = 0, maxDigitUnits = 0, i;
     for(i = 0; i < problems.length; i++){
       var p = problems[i], parts = cherryParts(p);
+      if(p.op === "comp"){ if(7.6 > maxUnits) maxUnits = 7.6; if(7.6 > maxDigitUnits) maxDigitUnits = 7.6; continue; }
       var du = digits(p.a) + digits(p.b) + 2 + 1.75 + (state.numbers ? 0.85 : 0);
       var wa = digits(p.a), wb = digits(p.b), wans = 1.75;
       if(state.dotsA && p.a <= 10) wa = Math.max(wa, dotsWidth(p.a));
@@ -938,7 +1149,8 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
               (state.dotLayout === "row" ? " dots-row" : "") + (state.fold ? "" : " nofold");
     var style = "--pfs:" + pfs.toFixed(2) + "cqw;--fscale:1";
     var title = showAnswers ? "こたえ" :
-      (OP_LABEL[state.op] === "たし算・ひき算ミックス" ? "たし算・ひき算" : OP_LABEL[state.op]);
+      (state.op === "comp" ? (state.level === 3 ? "あと いくつで 10？・5？" : "あと いくつで " + compTargets()[0] + "？") :
+      (OP_LABEL[state.op] === "たし算・ひき算ミックス" ? "たし算・ひき算" : OP_LABEL[state.op]));
     var html = '<div class="' + cls + '" style="' + style + '">';
     html += '<div class="sheet-head"><div class="sheet-title">' + title + '</div><div class="head-fields">';
     if(state.date) html += '<span class="date-field"><span class="blank"></span>月<span class="blank"></span>日</span>';
@@ -955,10 +1167,17 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         var dotsA = state.dotsA && pr.a <= 10, dotsB = state.dotsB && pr.b <= 10;
         html += '<div class="problem">';
         if(state.numbers) html += '<span class="num">' + (idx + 1) + '</span>';
+        if(pr.op === "comp"){
+          html += '<span class="numval">' + pr.a + "</span><span>＋</span>" +
+                  '<span class="box">' + (showAnswers || state.answers ? pr.ans : "") + "</span><span>＝</span><span>" + pr.target + "</span>";
+          if(withBtn) html += '<button type="button" class="regen-one" aria-label="' + (idx + 1) + '問目だけを作り直す">この問題だけ変える</button>';
+          html += "</div>";
+          continue;
+        }
         html += '<span class="term' + (!state.dotNums && dotsA ? " nonum" : "") + '">' +
                 (dotsA ? dotsHTML(pr.a, false) : "") + '<span class="numval">' + pr.a + "</span>" +
                 (cp && cp.target === "a" ? cherryHTML(cp) : "") + "</span>";
-        html += "<span>" + (pr.op === "add" ? "＋" : "−") + "</span>";
+        html += "<span>" + (pr.op === "add" ? "＋" : (pr.op === "mul" ? "×" : "−")) + "</span>";
         html += '<span class="term' + (!state.dotNums && dotsB ? " nonum" : "") + '">' +
                 (dotsB ? dotsHTML(pr.b, false) : "") + '<span class="numval">' + pr.b + "</span>" +
                 (cp && cp.target === "b" ? cherryHTML(cp) : "") + "</span>";
@@ -998,11 +1217,21 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     document.getElementById("nextCol").disabled = state.focusCol === cols - 1;
   }
 
+  function compGuideHTML(problems){
+    var html = '<div class="sheet guide-sheet"><div class="guide-title">こたえと支援のヒント｜あといくつで10・5</div>';
+    html += '<h4>完成した式の一覧</h4><ol class="guide-list">';
+    for(var i = 0; i < problems.length; i++){ var p = problems[i]; html += "<li>" + p.a + " ＋ " + p.ans + " ＝ " + p.target + "</li>"; }
+    html += "</ol>";
+    html += "<h4>ねらい</h4><p>あといくつで10（5）になるかという補数の考え方は、くり上がり・くり下がりの土台です。答えを空欄にする虫食い形式で、数をかたまりとして捉える力を育てます。</p>";
+    html += "<h4>支援のヒント</h4><ul><li>折り線で右半分を隠して、5問ずつ見せると取り組みやすくなります。</li><li>つまずくときは、指や丸を10個（5個）並べて、あといくつ置けばいっぱいになるかを目で確かめてください。</li><li>「6と、あと4で10」というように、声に出して言ってから書くと定着しやすくなります。</li></ul>";
+    html += '<div class="sheet-foot"><span>こつこつ支援ノート</span><span>こたえ</span></div></div>';
+    return html;
+  }
   function sheetsFor(kind){
     var html = "", i;
     for(i = 0; i < state.sheetsData.length; i++){
       if(kind === "q" || kind === "both") html += sheetHTML(state.sheetsData[i], false);
-      if(kind === "a" || kind === "both") html += sheetHTML(state.sheetsData[i], true);
+      if(kind === "a" || kind === "both"){ html += sheetHTML(state.sheetsData[i], true); if(state.op === "comp") html += compGuideHTML(state.sheetsData[i]); }
     }
     return html;
   }
@@ -1037,6 +1266,8 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     ".problem .cherry-svg{width:2.3em;height:1.55em;display:block}",
     ".problem .box{display:inline-grid;place-items:center;flex:none;width:1.55em;height:1.55em;border:3px solid #111;border-radius:.18em;color:#111;font-weight:900}",
     ".sheet-foot{margin-top:2%;display:flex;justify-content:space-between;color:#777;font-size:clamp(.68rem,2.6vw,.85rem)}",
+    ".guide-sheet{justify-content:flex-start;gap:10px}.guide-sheet .guide-title{font-weight:900;font-size:clamp(1.05rem,4vw,1.5rem);border-bottom:3px solid #111;padding-bottom:6px}.guide-sheet .guide-list{font-size:clamp(.95rem,3.4vw,1.2rem);line-height:1.9;font-weight:700;columns:2;column-gap:2em;margin:0;padding-left:1.2em}.guide-sheet h4{margin:10px 0 4px;font-size:1rem}.guide-sheet p,.guide-sheet li{font-size:.92rem;line-height:1.75}.guide-sheet ul{margin:0;padding-left:1.3em}",
+    ".k-sheet{justify-content:flex-start}.k-problems{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:2%;min-height:0}.k-problem{border-bottom:1px solid #ddd;padding:1.2% 0 2%}.k-sentence{font-weight:900;color:#111;line-height:1.5;letter-spacing:.03em;display:flex;gap:.5em;align-items:baseline}.k-sentence .k-num{color:#666;font-size:.62em}.k-sheet.ksize-0 .k-sentence{font-size:clamp(1rem,4.2cqw,1.45rem)}.k-sheet.ksize-1 .k-sentence{font-size:clamp(1.1rem,4.8cqw,1.65rem)}.k-sheet.ksize-2 .k-sentence{font-size:clamp(1.2rem,5.4cqw,1.85rem)}.k-choices{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin-top:1.5%}.k-choice{border:2.5px solid #111;border-radius:8px;padding:2% 3% 1%;position:relative;background:#fff}.k-choice .k-label{font-weight:900;display:block}.k-choice svg{width:100%;height:auto;display:block}.k-choice.correct{outline:4px double #111;outline-offset:2px}.k-choice .k-maru{position:absolute;top:-10px;right:-6px;width:2.1em;height:2.1em;border:3.5px solid #111;border-radius:50%;background:#fff}.k-ansline{font-size:.82rem;color:#333;border-top:1px solid #bbb;padding-top:6px;margin-top:4px;line-height:1.6}",
     "@page{size:A4 portrait;margin:12mm}",
     "@media print{",
     "body{background:#fff}",
@@ -1100,7 +1331,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
   document.getElementById("printQ").addEventListener("click", function(){ openPrintTab("q"); });
   document.getElementById("printA").addEventListener("click", function(){ openPrintTab("a"); });
   document.getElementById("printBoth").addEventListener("click", function(){ openPrintTab("both"); });
-  var mb = document.querySelectorAll(".mobile-printbar button");
+  var mb = document.querySelectorAll("#maker .mobile-printbar button");
   for(var m = 0; m < mb.length; m++){
     mb[m].addEventListener("click", function(){ openPrintTab(this.getAttribute("data-print")); });
   }
@@ -1109,19 +1340,24 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
   function renderLevels(){
     var seg = document.getElementById("levelSeg");
     var defs = defsFor();
-    var allowed = allowedLevels();
+    var allowed = (state.op === "comp") ? [1, 2, 3] : allowedLevels();
+    if(state.op === "comp" && state.level > 3) state.level = 1;
     if(allowed.indexOf(state.level) === -1) state.level = allowed[0];
     var html = "";
     for(var k = 0; k < allowed.length; k++){
       var i = allowed[k] - 1;
+      if(!defs[i]) continue;
+      var label = (state.op === "comp") ? defs[i].t : "段階" + (i + 1);
       html += '<button type="button" data-level="' + (i + 1) + '" aria-pressed="' +
-              (state.level === i + 1 ? "true" : "false") + '">段階' + (i + 1) +
-              "<small>" + defs[i].t + "（" + defs[i].ex + "）・" + defs[i].grade + "</small></button>";
+              (state.level === i + 1 ? "true" : "false") + '">' + label +
+              "<small>" + (state.op === "comp" ? defs[i].ex + "・" + defs[i].grade : defs[i].t + "（" + defs[i].ex + "）・" + defs[i].grade) + "</small></button>";
     }
     seg.innerHTML = html;
     var d = defs[state.level - 1];
-    var aim = "段階" + state.level + "「" + d.t + "」のねらい：" + d.aim;
+    if(!d){ state.level = 1; d = defs[0]; }
+    var aim = (state.op === "comp" ? "「" + d.t + "」のねらい：" : "段階" + state.level + "「" + d.t + "」のねらい：") + d.aim;
     if(state.op === "mix") aim += "（ミックスでは、ひき算も同じ段階の考え方で出題します）";
+    if(state.op === "comp") aim += " 丸やさくらんぼ図、答えの最大値などの詳細設定は、この形式では使いません。";
     document.getElementById("levelAim").textContent = aim;
   }
   document.getElementById("levelSeg").addEventListener("click", function(e){
@@ -1199,14 +1435,167 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     if(state.focusCol < state.count / 5 - 1){ state.focusCol++; renderPreview(); }
   });
 
+  // ---- kotoba maker: ue / shita ----
+  var kState = { count:5, size:0, copies:1, numbers:true, name:true, date:true, praise:true, answers:false, sheetsData:[], sheetNo:0 };
+  var K_SHAPES = [
+    { id:"maru", label:"まる" },
+    { id:"sankaku", label:"さんかく" },
+    { id:"shikaku", label:"しかく" }
+  ];
+  function kShapeSVG(shape, pos){
+    var cy = (pos === "ue") ? 22 : 62;
+    var inner = "";
+    if(shape === "maru") inner = '<circle cx="60" cy="' + cy + '" r="13" fill="#fff" stroke="#111" stroke-width="3"/>';
+    else if(shape === "sankaku") inner = '<polygon points="60,' + (cy - 14) + ' 74,' + (cy + 12) + ' 46,' + (cy + 12) + '" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/>';
+    else inner = '<rect x="47" y="' + (cy - 12) + '" width="26" height="24" fill="#fff" stroke="#111" stroke-width="3"/>';
+    return '<svg viewBox="0 0 120 84" role="img" aria-label="' + (pos === "ue" ? "せんのうえ" : "せんのした") + '">' + inner + '<line x1="8" y1="42" x2="112" y2="42" stroke="#111" stroke-width="3"/></svg>';
+  }
+  function makeKProblems(n){
+    var combos = [], i, j;
+    for(i = 0; i < K_SHAPES.length; i++) for(j = 0; j < 2; j++) combos.push({ shape:K_SHAPES[i].id, shapeLabel:K_SHAPES[i].label, pos:(j === 0 ? "ue" : "shita"), posLabel:(j === 0 ? "うえ" : "した") });
+    shuffle(combos);
+    var out = [], guard = 0;
+    while(out.length < n){
+      if(guard > 0) shuffle(combos);
+      for(i = 0; i < combos.length && out.length < n; i++){
+        var c = combos[i];
+        out.push({ shape:c.shape, shapeLabel:c.shapeLabel, pos:c.pos, posLabel:c.posLabel, correctIsA:(Math.random() < 0.5) });
+      }
+      guard++;
+      if(guard > 10) break;
+    }
+    return out;
+  }
+  function kSentence(p){ return p.shapeLabel + "が せんの " + p.posLabel + "に あります"; }
+  function kSheetHTML(problems, showAnswers, offset){
+    var cls = "sheet k-sheet ksize-" + kState.size;
+    var html = '<div class="' + cls + '">';
+    html += '<div class="sheet-head"><div class="sheet-title">' + (showAnswers ? "こたえ" : "うえ？ した？") + '</div><div class="head-fields">';
+    if(kState.date) html += '<span class="date-field"><span class="blank"></span>月<span class="blank"></span>日</span>';
+    if(kState.name) html += '<span class="name-field">なまえ <span class="blank"></span></span>';
+    html += "</div></div>";
+    html += '<p style="margin:0 0 1%;font-size:clamp(.8rem,3vw,.95rem);color:#333">ぶんを よんで、あう えに ○を つけましょう。</p>';
+    html += '<div class="k-problems">';
+    for(var i = 0; i < problems.length; i++){
+      var p = problems[i], num = (offset || 0) + i + 1;
+      var posA = p.correctIsA ? p.pos : (p.pos === "ue" ? "shita" : "ue");
+      var posB = p.correctIsA ? (p.pos === "ue" ? "shita" : "ue") : p.pos;
+      var ansA = p.correctIsA, ansB = !p.correctIsA;
+      html += '<div class="k-problem"><div class="k-sentence">';
+      if(kState.numbers) html += '<span class="k-num">' + num + "</span>";
+      html += "<span>" + kSentence(p) + "</span></div>";
+      html += '<div class="k-choices">';
+      html += '<div class="k-choice' + ((showAnswers || kState.answers) && ansA ? " correct" : "") + '"><span class="k-label">ア</span>' + kShapeSVG(p.shape, posA) + ((showAnswers || kState.answers) && ansA ? '<span class="k-maru" aria-hidden="true"></span>' : "") + "</div>";
+      html += '<div class="k-choice' + ((showAnswers || kState.answers) && ansB ? " correct" : "") + '"><span class="k-label">イ</span>' + kShapeSVG(p.shape, posB) + ((showAnswers || kState.answers) && ansB ? '<span class="k-maru" aria-hidden="true"></span>' : "") + "</div>";
+      html += "</div></div>";
+    }
+    html += "</div>";
+    if(showAnswers || kState.answers){
+      html += '<div class="k-ansline">こたえ：' + problems.map(function(p, idx){ return ((offset || 0) + idx + 1) + ". " + (p.correctIsA ? "ア" : "イ"); }).join("　") + "</div>";
+    }
+    html += '<div class="sheet-foot"><span>こつこつ支援ノート</span><span>' + (showAnswers ? "こたえ" : (kState.praise ? "よくできました □" : "")) + "</span></div>";
+    html += "</div>";
+    return html;
+  }
+  function kGuideHTML(allProblems){
+    var html = '<div class="sheet guide-sheet"><div class="guide-title">こたえと支援のヒント｜うえ？ した？</div>';
+    html += '<h4>正解と文の一覧</h4><ol class="guide-list">';
+    for(var i = 0; i < allProblems.length; i++){ var p = allProblems[i]; html += "<li>" + (p.correctIsA ? "ア" : "イ") + " ― " + kSentence(p) + "</li>"; }
+    html += "</ol>";
+    html += "<h4>ねらい</h4><p>短い文を読んで、「うえ」「した」という位置のことばと絵の位置を結びつけることです。読む力と位置の理解を一緒に育てます。</p>";
+    html += "<h4>つまずきへの対応</h4><ul><li>文を声に出して一緒に読み、指で「せんの うえ」「せんの した」をなぞって確かめてください。</li><li>図形の名前があいまいな場合は、先にまる・さんかく・しかくを確認してから取り組んでください。</li><li>ア・イの記号に惑わされる場合は、正解の絵を指さしてから○をつける形に変えても構いません。</li><li>5問で区切って渡し、終わりが見える形にしてください。</li></ul>";
+    html += '<div class="sheet-foot"><span>こつこつ支援ノート</span><span>こたえ</span></div></div>';
+    return html;
+  }
+  function renderKPreview(){
+    var wrap = document.getElementById("kSheets");
+    if(!wrap) return;
+    var html = "";
+    for(var i = 0; i < kState.sheetsData.length; i++) html += kSheetHTML(kState.sheetsData[i], false, i * 5);
+    wrap.innerHTML = html;
+  }
+  function generateK(){
+    kState.sheetsData = [];
+    var sets = kState.copies, pages = kState.count / 5, s, pg;
+    for(s = 0; s < sets; s++) for(pg = 0; pg < pages; pg++) kState.sheetsData.push(makeKProblems(5));
+    kState.sheetNo++;
+    renderKPreview();
+    var el = document.getElementById("kStatus");
+    if(el) el.textContent = "ことば「うえ？した？」・" + kState.count + "問 × " + kState.copies + "セットのプリントを作りました（通算" + kState.sheetNo + "回目）。図形と位置、ア・イの並びはランダムです。";
+    var hn = document.getElementById("kPreviewHeadNote");
+    if(hn) hn.textContent = "いま表示しているのは「うえ？した？・" + kState.count + "問」のプリントです。開いた時点で生成済みで、そのまま印刷できます。";
+  }
+  function kSheetsFor(kind){
+    var html = "", i;
+    for(i = 0; i < kState.sheetsData.length; i++){
+      if(kind === "q" || kind === "both") html += kSheetHTML(kState.sheetsData[i], false, i * 5);
+      if(kind === "a" || kind === "both"){ html += kSheetHTML(kState.sheetsData[i], true, i * 5); html += kGuideHTML(kState.sheetsData[i]); }
+    }
+    return html;
+  }
+  function kOpenPrintTab(kind){
+    var doc = "<!doctype html>\n<html lang=\"ja\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>ことばプリント うえ？した？（" + KIND_LABEL[kind] + "）｜こつこつ支援ノート</title>\n<style>\n" + TAB_CSS + "\n</style>\n</head>\n<body>\n" + kSheetsFor(kind) + "\n</body>\n</html>";
+    var opened = false;
+    try{
+      var blob = new Blob([doc], { type:"text/html" });
+      var url = URL.createObjectURL(blob);
+      var w = window.open(url, "_blank");
+      if(w){ opened = true; setTimeout(function(){ URL.revokeObjectURL(url); }, 60000); }
+    }catch(e){ opened = false; }
+    if(!opened){
+      document.getElementById("printSheets").innerHTML = kSheetsFor(kind);
+      document.getElementById("pvTitle").textContent = "印刷用表示（ことば・" + KIND_LABEL[kind] + "）";
+      document.getElementById("pvHint").textContent = PV_TEXT[kind] + " 別タブを開けなかったため、このページ内に表示しました。";
+      document.body.classList.add("printing");
+      document.getElementById("printView").scrollIntoView({ behavior:"smooth", block:"start" });
+    }
+  }
+  function kSeg(id, attr, apply, regen){
+    var group = document.getElementById(id);
+    if(!group) return;
+    group.addEventListener("click", function(e){
+      var btn = e.target.closest("button");
+      if(!btn) return;
+      var buttons = group.querySelectorAll("button");
+      for(var i = 0; i < buttons.length; i++) buttons[i].setAttribute("aria-pressed", "false");
+      btn.setAttribute("aria-pressed", "true");
+      apply(btn.getAttribute(attr));
+      if(regen === false) renderKPreview(); else generateK();
+    });
+  }
+  kSeg("kCountSeg", "data-kcount", function(v){ kState.count = parseInt(v, 10); });
+  kSeg("kCopySeg", "data-kcopies", function(v){ kState.copies = parseInt(v, 10); });
+  kSeg("kSizeSeg", "data-ksize", function(v){ kState.size = parseInt(v, 10); }, false);
+  var kTg = document.getElementById("kToggleGroup");
+  if(kTg) kTg.addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if(!btn) return;
+    var k = btn.getAttribute("data-ktoggle");
+    kState[k] = !kState[k];
+    btn.setAttribute("aria-pressed", kState[k] ? "true" : "false");
+    renderKPreview();
+  });
+  var kRegen = document.getElementById("kRegenBtn");
+  if(kRegen) kRegen.addEventListener("click", generateK);
+  var kQ = document.getElementById("kPrintQ"), kA = document.getElementById("kPrintA"), kB = document.getElementById("kPrintBoth");
+  if(kQ) kQ.addEventListener("click", function(){ kOpenPrintTab("q"); });
+  if(kA) kA.addEventListener("click", function(){ kOpenPrintTab("a"); });
+  if(kB) kB.addEventListener("click", function(){ kOpenPrintTab("both"); });
+  var kmb = document.querySelectorAll("[data-kprint]");
+  for(var km = 0; km < kmb.length; km++) kmb[km].addEventListener("click", function(){ kOpenPrintTab(this.getAttribute("data-kprint")); });
+
   // ---- page routing: home (entrance) / group pages (2 stages each) / all-in-one ----
   var currentRouteKey = "";
   function applyRoute(){
     var h = location.hash || "#top";
     var m = h.match(/^#group-([1-5])$/);
     var isAll = (h === "#all" || h === "#maker");
+    var isKotoba = (h === "#kotoba" || h === "#ue-shita" || h === "#kotoba-maker");
     var key, entering = false;
-    if(m){
+    if(isKotoba){
+      key = "kotoba";
+      state.view = "kotoba";
+    } else if(m){
       key = "group-" + m[1];
       state.view = "group";
       state.group = parseInt(m[1], 10);
@@ -1219,7 +1608,22 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     }
     entering = (key !== currentRouteKey);
     document.body.classList.toggle("view-home", state.view === "home");
-    document.body.classList.toggle("view-maker", state.view !== "home");
+    document.body.classList.toggle("view-maker", state.view !== "home" && state.view !== "kotoba");
+    document.body.classList.toggle("view-kotoba", state.view === "kotoba");
+    if(state.view === "kotoba"){
+      document.getElementById("crumb").innerHTML = '<a href="#top">トップ</a> ＞ ことば ＞ うえ？ した？';
+      if(entering){
+        generateK();
+        setTimeout(function(){
+          var km = document.getElementById("kotoba-maker");
+          if(km) km.scrollIntoView({ block:"start" });
+        }, 0);
+      } else {
+        renderKPreview();
+      }
+      currentRouteKey = key;
+      return;
+    }
     var titleEl = document.getElementById("maker-h");
     var leadEl = document.getElementById("makerPageLead");
     var crumbEl = document.getElementById("crumb");
@@ -1300,6 +1704,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
   window.addEventListener("hashchange", applyRoute);
 
   renderLevels();
+  generateK();
   applyRoute();
 })();
 </script>
