@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 <url><loc>https://kotsukotsu-support-note.zangusu073.workers.dev/</loc>
 <image:image><image:loc>https://kotsukotsu-support-note.zangusu073.workers.dev/images/tashizan-hikizan.png</image:loc><image:title>足し算・引き算プリントの見本｜こつこつ療育プリント</image:title></image:image>
+<image:image><image:loc>https://kotsukotsu-support-note.zangusu073.workers.dev/images/sakuranbo-zan.png</image:loc><image:title>さくらんぼ算プリントの見本｜こつこつ療育プリント</image:title></image:image>
 <image:image><image:loc>https://kotsukotsu-support-note.zangusu073.workers.dev/images/kakezan.png</image:loc><image:title>かけ算（九九）プリントの見本｜こつこつ療育プリント</image:title></image:image>
 <image:image><image:loc>https://kotsukotsu-support-note.zangusu073.workers.dev/images/hosu.png</image:loc><image:title>補数「あといくつで10・5」プリントの見本｜こつこつ療育プリント</image:title></image:image>
 <image:image><image:loc>https://kotsukotsu-support-note.zangusu073.workers.dev/images/kotoba-ue-shita.png</image:loc><image:title>ことば「うえ？した？」プリントの見本｜こつこつ療育プリント</image:title></image:image>
@@ -32,6 +33,7 @@
 <image:image><image:loc>https://kotsukotsu-support-note.zangusu073.workers.dev/images/onaji-kotoba.png</image:loc><image:title>ひらがな「おなじ ことばは どれ？」プリントの見本｜こつこつ療育プリント</image:title></image:image>
 </url>
 <url><loc>https://kotsukotsu-support-note.zangusu073.workers.dev/print/tashizan-hikizan</loc></url>
+<url><loc>https://kotsukotsu-support-note.zangusu073.workers.dev/print/sakuranbo-zan</loc></url>
 <url><loc>https://kotsukotsu-support-note.zangusu073.workers.dev/print/kakezan</loc></url>
 <url><loc>https://kotsukotsu-support-note.zangusu073.workers.dev/print/hosu</loc></url>
 <url><loc>https://kotsukotsu-support-note.zangusu073.workers.dev/print/kotoba-ue-shita</loc></url>
