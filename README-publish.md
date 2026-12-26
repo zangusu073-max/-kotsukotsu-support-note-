@@ -29,3 +29,4 @@ Cloudflare Workers Builds が push を検知して自動ビルド・自動デプ
 - 認証情報はこの一式に一切含めない。
 - 旧方式（KV方式）への復旧手順は、プロジェクト側の
   `phase2-rollback-to-kv-2026-12-26.md` を参照。
+- 2026-12-26: Cloudflare Workers Builds の GitHub 連携（接続）が完了しました。
