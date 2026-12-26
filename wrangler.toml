@@ -1,0 +1,14 @@
+# こつこつ療育プリント – Workers Static Assets + Builds 設定
+# Worker名は現行と同じ kotsukotsu-support-note（workers.dev のURLを維持するため）。
+name = "kotsukotsu-support-note"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+
+# public/ 以下を静的アセットとして配信する。
+# run_worker_first は Google 所有権確認ファイル2件だけに限定する
+# （既定の html_handling では /google*.html が拡張子なしURLへ307リダイレクトされ、
+#   Search Console の所有権確認が失敗しうるため、Worker側で先に同一文字列を返す）。
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/google82bb977deddf0e42.html", "/googledac3becb5e595535.html"]
