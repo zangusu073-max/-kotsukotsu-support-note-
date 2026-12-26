@@ -942,6 +942,38 @@ body.view-hajime #hajime-maker{display:block}
   .hj-sheet{height:270mm}
 }
 
+/* ---------- onaji kotoba (kokugo / hiragana - moji no narabikata) sheets ---------- */
+body.view-onaji-kotoba .home-only{display:none}
+body.view-onaji-kotoba #maker,body.view-onaji-kotoba #kotoba-maker,body.view-onaji-kotoba #clock-maker,body.view-onaji-kotoba #money-maker,body.view-onaji-kotoba #count-maker,body.view-onaji-kotoba #dots-maker,body.view-onaji-kotoba #shapes-maker,body.view-onaji-kotoba #nakama-maker,body.view-onaji-kotoba #plan-maker,body.view-onaji-kotoba #shop-maker,body.view-onaji-kotoba #lines-maker,body.view-onaji-kotoba #cont-maker,body.view-onaji-kotoba #symbols-maker,body.view-onaji-kotoba #matome-maker,body.view-onaji-kotoba #sagasou-maker,body.view-onaji-kotoba #miwake-maker,body.view-onaji-kotoba #kazoe-maker,body.view-onaji-kotoba #oboe-maker,body.view-onaji-kotoba #tadoru-maker,body.view-onaji-kotoba #utsusu-maker,body.view-onaji-kotoba #mawashi-maker,body.view-onaji-kotoba #machigai-maker,body.view-onaji-kotoba #hanbun-maker,body.view-onaji-kotoba #watasu-maker,body.view-onaji-kotoba #hajime-maker,body.view-onaji-kotoba #suuji-maker{display:none}
+#onaji-kotoba-maker{display:none}
+body.view-onaji-kotoba #onaji-kotoba-maker{display:block}
+.ok-sheet{justify-content:flex-start}
+.ok-main{flex:1;display:flex;flex-direction:column;min-height:0}
+.ok-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}
+.ok-qs{flex:1;display:flex;flex-direction:column;min-height:0}
+.ok-q{flex:1 1 0;display:flex;align-items:center;gap:3.5%;border-bottom:2px dashed #cfd4da;padding:1% 0;min-height:0;min-width:0}
+.ok-q:last-child{border-bottom:0}
+.ok-qno{flex:none;min-width:2.1em;font-weight:900;color:#666;font-size:clamp(.95rem,3.8cqw,1.35rem);text-align:center}
+.ok-qno .ok-rei{display:inline-block;border:2.5px solid #111;color:#111;border-radius:999px;padding:.08em .55em;font-size:.82em;background:#fff}
+.ok-sample{flex:none;border:3px solid #111;border-radius:8px;background:#fff;color:#111;font-weight:900;line-height:1.3;letter-spacing:.14em;padding:.28em .5em .28em .64em;font-size:clamp(1.25rem,5.4cqw,2.3rem);white-space:nowrap}
+.ok-choices{flex:1 1 0;display:flex;align-items:center;justify-content:space-between;gap:3%;min-width:0}
+.ok-choice{position:relative;font-weight:900;color:#111;line-height:1.3;letter-spacing:.14em;padding:.22em .3em .22em .44em;font-size:clamp(1.15rem,5cqw,2.1rem);white-space:nowrap}
+.ok-choice.ans:after{content:"";position:absolute;inset:-.12em -.05em;border:4px solid #c62828;border-radius:50%;pointer-events:none}
+@container (max-width:520px){
+  .ok-q{gap:2.5%}
+  .ok-qno{min-width:1.7em;font-size:.8rem}
+  .ok-sample{font-size:4.9cqw;letter-spacing:.05em;padding:.24em .36em}
+  .ok-choice{font-size:4.55cqw;letter-spacing:.05em;padding:.18em .2em}
+}
+@media print{
+  .ok-sheet{height:270mm}
+  /* 印刷時のみ: 見本+3択の横並びが印刷可能幅を超えて右端が切れるのを防ぐ */
+  .ok-sheet .ok-q{gap:3%}
+  .ok-sheet .ok-qno{min-width:1.9em}
+  .ok-sheet .ok-sample{font-size:4.9cqw;letter-spacing:.08em;padding:.26em .42em .26em .5em}
+  .ok-sheet .ok-choice{font-size:4.5cqw;letter-spacing:.08em;padding:.2em .24em .2em .32em}
+}
+
 /* ---------- in-page print view (fallback when a new tab cannot open) ---------- */
 #printView{display:none}
 body.printing .wrap > *:not(#printAreaWrap){display:none}
@@ -1029,6 +1061,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <li><a href="#kotoba">ことば「うえ？した？」</a></li>
         <li><a href="#watasu">短文読解「だれが わたす？」</a></li>
         <li><a href="#hajime">ひらがな「はじめの もじは？」</a></li>
+        <li><a href="#onaji-kotoba">ひらがな「おなじ ことばは どれ？」</a></li>
         <li><a href="#clock">時計の読み方</a></li>
         <li><a href="#money">お金の数え方・計算</a></li>
         <li><a href="#count">数を数える（1〜20）</a></li>
@@ -1076,6 +1109,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
       <ul>
         <li><a href="#watasu" data-side="watasu">短文読解「だれが わたす？」（自動生成）</a></li>
         <li><a href="#hajime" data-side="hajime">ひらがな「はじめの もじは？」（自動生成）</a></li>
+        <li><a href="#onaji-kotoba" data-side="onaji-kotoba">ひらがな「おなじ ことばは どれ？」（自動生成）</a></li>
       </ul>
       <p class="side-cat">数・量</p>
       <ul>
@@ -3251,6 +3285,71 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </div>
   </section>
 
+  <section class="print-area" id="onaji-kotoba-maker" aria-labelledby="onaji-kotoba-h">
+    <h2 id="onaji-kotoba-h">おなじ ことばは どれ？｜見本と同じひらがな3文字を選ぶプリントを作る（国語・ひらがな）</h2>
+    <p class="section-lead" style="margin-bottom:12px">枠の中の見本（ひらがな3文字）とまったく同じことばを、右の3つの選択肢から1つ選んで丸で囲むプリントです。1枚は、例題1問（見本「すいか」、選択肢は「いすか／すいか／すかい」）と練習6問です。練習の問題は、12語（さかな・たまご・くるま・はさみ・きつね・いちご・とけい・うさぎ・りんご・つくえ・かえる・みかん）の中から、重ならないようにランダムに選ばれます。選択肢は、見本の3文字の並びを入れ替えて作ります（正答と、1文字目と2文字目を入れ替えたもの、2文字目と3文字目を入れ替えたもの）。正答の位置は、1枚の中で左・中・右が各2回になるように並びます。段階分けはありません。表示中のプリントが、そのまま印刷されます。問題ごとに照合番号が付き、解答とはその番号で照らし合わせられます。</p>
+    <div class="maker">
+      <div class="maker-body">
+        <div class="controls-col">
+          <div class="controls">
+            <fieldset>
+              <legend>作る枚数</legend>
+              <div class="seg" id="okCopySeg" role="group" aria-label="おなじ ことばは どれ？の作る枚数">
+                <button type="button" data-okcopies="1" aria-pressed="true">1枚</button>
+                <button type="button" data-okcopies="5" aria-pressed="false">5枚</button>
+                <button type="button" data-okcopies="10" aria-pressed="false">10枚</button>
+              </div>
+              <p class="hint">1枚は例題1問＋練習6問です。枚数ごとに、出る単語と選択肢の並びが変わります。</p>
+            </fieldset>
+            <fieldset>
+              <legend>印刷</legend>
+              <div class="toggles" id="okAnsGroup">
+                <button type="button" data-okans="on" aria-pressed="false">解答つきで印刷する</button>
+              </div>
+              <p class="hint">オンにすると、「問題をPDFで開く」で印刷したときに、末尾に解答（照合番号つき）と支援のヒントが付きます。画面の解答は、各シートの下の折りたたみから見られます。</p>
+            </fieldset>
+          </div>
+        </div>
+        <div class="preview-col">
+          <div class="preview-head">
+            <h3>こういうふうにプリントされます</h3>
+            <p id="okPreviewHeadNote">開いた時点で、すでにランダム生成したプリントを表示しています。A4縦・なまえ・日付欄つきです。</p>
+          </div>
+          <div class="sheets" id="okSheets" aria-label="おなじ ことばは どれ？プリントのプレビュー"></div>
+          <p class="status" id="okStatus" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="okRegenBtn">作り直す</button>
+          </div>
+          <div class="print-actions" role="group" aria-label="おなじ ことばは どれ？プリントをPDFで開く・印刷">
+            <button type="button" class="pa-q" id="okPrintQ">問題をPDFで開く<small>別タブで開いて印刷・保存</small></button>
+            <button type="button" class="pa-a" id="okPrintA">解答をPDFで開く<small>先生・保護者用</small></button>
+            <button type="button" class="pa-both" id="okPrintBoth">問題と解答を開く<small>まとめて両方</small></button>
+          </div>
+          <p class="hint">ボタンを押すと印刷用のページが新しいタブで開きます。開かない環境では、このページ内に印刷用表示を出します。解答には、各問の「単語 → 答え（左から○ばん）」と、取り組み方・つまずきに合わせた声かけの例が入ります。</p>
+          <div class="mobile-printbar">
+            <button type="button" class="pa-q" data-okprint="q">問題をPDFで開く</button>
+            <button type="button" class="pa-a" data-okprint="a">解答をPDFで開く</button>
+            <button type="button" class="pa-both" data-okprint="both">両方開く</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="maker-page-head">
+      <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
+      <p>国語・ひらがなのプリントは、<a href="#hajime">ひらがな「はじめの もじは？」</a>、<a href="#watasu">短文読解「だれが わたす？」</a>からも作れます。</p>
+    </div>
+    <h3>このプリントについて（対象・ねらい・使い方）</h3>
+    <div class="maker-head">
+      <table class="meta">
+        <tr><th>対象</th><td>ひらがな3文字のことばを読み始めたお子さん、文字の並び順を見比べる練習をしているお子さん（放課後等デイサービス、特別支援学級・学校、ご家庭での学習を想定しています）。</td></tr>
+        <tr><th>ねらい</th><td>3文字の並び順を見比べ、見本とまったく同じことばを見つけること。声に出して読むのが難しいときも、見本と選択肢を指で交互にたどって取り組めます。</td></tr>
+        <tr><th>使い方</th><td>枠の中の見本と見比べて、まったく同じことばを1つ選んで丸で囲みます。指さしでも構いません。例題（すいか）は「れい」と示してあるので、やり方の確認に使えます。上の設定で作る枚数を選ぶと、プレビューがその場で変わります。丸付けでは、各シート下の折りたたみ式の解答、または解答プリント（照合番号が問題と一致）で、正解を確かめられます。</td></tr>
+        <tr><th>用紙</th><td>A4縦向き、1枚に例題1問＋練習6問です。出題は全12語のプールから毎回ランダムに6問が選ばれ、選択肢の並びは毎回変わります。文字だけのプリントで、白黒印刷でも判別できます。プリント用紙には、学年は印刷されません。</td></tr>
+        <tr><th>つまずきへの対応</th><td>まず例題で1文字ずつ指さして読み、見本と選択肢を指で交互にたどります。迷ったら、別の紙で下の行を隠し、1問ずつ見せます。丸を書くのが難しい場合は、指さしで答えてもらいます。詳しくは解答に付く支援のヒントのページもご覧ください。</td></tr>
+      </table>
+    </div>
+  </section>
+
   <section class="print-area" id="plan-maker" aria-labelledby="plan-h">
     <h2 id="plan-h">でかける まえに、なにが できる？｜出発までの予定を立てよう</h2>
     <p class="section-lead" style="margin-bottom:12px">帰宅してから出発するまでの時間で、やることに何分かかるか自分で見積もって、順番と時間を決めるプリントです。表示中のプリントが、そのまま印刷されます。帰宅時刻・出発時刻・目標のあそび時間を変えると、シナリオ文と時間の帯、支援者用ページの計画例が連動して変わります。</p>
@@ -3440,7 +3539,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
 
   <section id="categories" class="home-only" aria-labelledby="cat-h">
     <h2 id="cat-h">教材一覧</h2>
-    <p class="section-lead">計算プリントと、ことばプリント「うえ？した？」、短文読解プリント「だれが わたす？」、ひらがなプリント「はじめの もじは？」（いずれも国語）、時計の読み方プリント、お金の数え方・計算プリント、数を数えるプリント（いずれも数・量）、点描写プリント、線の点描写プリント、みほんの つづきを かこうプリント、間違い探しプリント「おなじに なっているかな？」、線対称プリント「はんぶんを かこう」、数字の点つなぎプリント「すうじを つなごう」、同じもの探しプリント（いずれも図形・空間）、仲間分けプリント（仲間分け）、記号探しプリント（注意力）、見て・探して・数えるプリント8つ（まとめよう・さがそう・みわけよう・かぞえよう・おぼえよう・たどろう・うつそう・くるっと まわして さがそう）が使えます。</p>
+    <p class="section-lead">計算プリントと、ことばプリント「うえ？した？」、短文読解プリント「だれが わたす？」、ひらがなプリント「はじめの もじは？」「おなじ ことばは どれ？」（いずれも国語）、時計の読み方プリント、お金の数え方・計算プリント、数を数えるプリント（いずれも数・量）、点描写プリント、線の点描写プリント、みほんの つづきを かこうプリント、間違い探しプリント「おなじに なっているかな？」、線対称プリント「はんぶんを かこう」、数字の点つなぎプリント「すうじを つなごう」、同じもの探しプリント（いずれも図形・空間）、仲間分けプリント（仲間分け）、記号探しプリント（注意力）、見て・探して・数えるプリント8つ（まとめよう・さがそう・みわけよう・かぞえよう・おぼえよう・たどろう・うつそう・くるっと まわして さがそう）が使えます。</p>
     <div class="mat-list">
       <a class="mat-row" href="#groups">
         <span class="mat-thumbs"><img class="mat-thumb" src="/images/tashizan-hikizan.png" alt="足し算・引き算プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"><img class="mat-thumb" src="/images/kakezan.png" alt="かけ算（九九）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"><img class="mat-thumb" src="/images/hosu.png" alt="補数「あといくつで10・5」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
@@ -3464,6 +3563,12 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <span class="mat-thumbs"><img class="mat-thumb" src="/images/hajimeno-moji.png" alt="ひらがな「はじめの もじは？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
         <span class="name">ひらがな「はじめの もじは？」（国語／自動生成）</span>
         <span class="desc">絵を見て名前を思い浮かべ、名前のはじめの音に合うひらがなを3つの選択肢から選んで○をつけるプリントです。1枚は名前つきの例題1問（りんご）と練習5問で、練習は最初の音がすべて違う50語（あひる・いぬ・うさぎ・えんぴつ・おにぎり など）から重ならないようにランダムに選ばれます。選択肢は正解の音とその単語のほかの音を優先して作り、並びは毎回変わります。段階分けはありません。作る枚数（1／5／10枚）が選べて、解答（各問の「単語 → 答え（左から○ばん）」）と支援ヒントつきです。</span>
+        <span class="state">利用できます</span>
+      </a>
+      <a class="mat-row" href="#onaji-kotoba">
+        <span class="mat-thumbs"><img class="mat-thumb" src="/images/onaji-kotoba.png" alt="ひらがな「おなじ ことばは どれ？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+        <span class="name">ひらがな「おなじ ことばは どれ？」（国語／自動生成）</span>
+        <span class="desc">ひらがな3文字の順番を見比べて、枠の中の見本とまったく同じことばを3つの選択肢から1つ選んで丸で囲むプリントです。1枚は例題1問（すいか）と練習6問で、練習は12語（さかな・たまご・くるま・はさみ・きつね・いちご・とけい・うさぎ・りんご・つくえ・かえる・みかん）から重ならないようにランダムに選ばれます。選択肢は見本の文字の並びを入れ替えて作り、正答の位置は左・中・右が各2回になるように並びます。段階分けはありません。作る枚数（1／5／10枚）が選べて、解答（各問の「単語 → 答え（左から○ばん）」）と支援ヒントつきです。</span>
         <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#clock">
@@ -3716,6 +3821,10 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
       <p>絵を見て名前を思い浮かべ、名前のはじめの音に合うひらがなを3つの選択肢から選んで○をつける、国語のひらがな・音と文字のプリントです（指さしでも構いません）。1枚は、絵の下に名前が書いてある例題1問（りんご）と、名前のない練習5問です。出題は、最初の音がすべて違う50語（あひる・いぬ・うさぎ・えんぴつ・おにぎり・かさ・きりん・くま・けーき・こあら など）のプールから、1枚の中で重ならないようにランダムに選ばれます。選択肢は、正解（名前のはじめの音）と、その単語のほかの音を優先的に入れ、足りない分は形や音の似たかなで補います（促音・長音・拗音の小さい文字は選択肢に使いません）。選択肢の並びは作るたびに変わり、正解の位置は偏りません。段階分けはありません。作る枚数（1／5／10枚）が選べて、解答つきです。解答には、各問の「単語 → 答え（左から○ばん）」の形の答えと、取り組み方・つまずきに合わせた声かけの例を載せた支援のヒントのページが付きます。教材一覧の「ひらがな『はじめの もじは？』」から開けます。プリント用紙には学年は印刷されません。</p>
     </details>
     <details>
+      <summary>ひらがな「おなじ ことばは どれ？」とは、どんなプリントですか。</summary>
+      <p>枠の中の見本（ひらがな3文字）とまったく同じことばを、右の3つの選択肢から1つ選んで丸で囲む、国語のひらがな・音と文字のプリントです（指さしでも構いません）。1枚は、例題1問（見本「すいか」、選択肢は「いすか／すいか／すかい」）と練習6問です。出題は、12語（さかな・たまご・くるま・はさみ・きつね・いちご・とけい・うさぎ・りんご・つくえ・かえる・みかん）のプールから、1枚の中で重ならないようにランダムに選ばれます。選択肢は、見本の3文字の並びを入れ替えて作ります（正答と、1文字目と2文字目を入れ替えたもの、2文字目と3文字目を入れ替えたもの）。正答の位置は、1枚の中で左・中・右が各2回になるように並びます。段階分けはありません。作る枚数（1／5／10枚）が選べて、解答つきです。解答には、各問の「単語 → 答え（左から○ばん）」の形の答えと、取り組み方・つまずきに合わせた声かけの例を載せた支援のヒントのページが付きます。教材一覧の「ひらがな『おなじ ことばは どれ？』」から開けます。プリント用紙には学年は印刷されません。</p>
+    </details>
+    <details>
       <summary>「出発までの予定を立てよう」（時間の使い方）とは、どんなプリントですか。</summary>
       <p>帰宅してから出発するまでの時間で、おやつ・しゅくだい・もちものの じゅんびに何分かかるか自分で見積もって、時間の帯（5分目盛り）を見ながら順番と開始・終了時刻を決め、目標のあそび時間が取れるか考えるプリントです。帰宅時刻・出発時刻・目標のあそび時間（10分／20分／30分）を変えると、シナリオ文と時間の帯が連動して変わります。やることを終える期限は出発の5分前で、最後の5分は「でかける よゆう」として区切って示します。支援者用ページには、ねらい、計算済みの計画例2つ（合計が多く遊べる時間が短い例と、合計が少なく目標の遊び時間が取れる例）、確かめ方のポイント、声かけの例が付きます。教材一覧の「でかける まえに、なにが できる？」から開けます。プリント用紙には学年も段階名も印刷されません。</p>
     </details>
@@ -3810,6 +3919,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <li><a href="#kotoba">ことば「うえ？した？」</a></li>
         <li><a href="#watasu">短文読解「だれが わたす？」</a></li>
         <li><a href="#hajime">ひらがな「はじめの もじは？」</a></li>
+        <li><a href="#onaji-kotoba">ひらがな「おなじ ことばは どれ？」</a></li>
         <li><a href="#clock">時計の読み方</a></li>
         <li><a href="#money">お金の数え方・計算</a></li>
         <li><a href="#count">数を数える（1〜20）</a></li>
@@ -4343,6 +4453,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         ".oj-sheet{justify-content:flex-start}.oj-main{flex:1;display:flex;flex-direction:column;min-height:0}.oj-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.4%;font-size:clamp(1rem,4cqw,1.45rem)}.oj-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:0 5%;min-height:0}.oj-q{display:flex;flex-direction:column;border-bottom:2px dashed #cfd4da;padding:2% 0 2.4%;min-height:0;min-width:0}.oj-q:nth-last-child(-n+2){border-bottom:0}.oj-qnum{font-weight:900;color:#111;font-size:clamp(.9rem,3.4cqw,1.2rem);line-height:1.3;margin-bottom:1%}.oj-figs{display:grid;grid-template-columns:1fr 1fr;gap:6%;flex:1;min-height:0;align-items:start}.oj-fig{text-align:center;min-width:0}.oj-fig .oj-cap{font-weight:900;color:#455a64;font-size:clamp(.78rem,3cqw,1rem);line-height:1.3;margin-bottom:2px}.oj-fig svg{width:100%;height:auto;display:block}.oj-choices{display:flex;gap:8%;justify-content:center;margin-top:2.5%}.oj-choice{position:relative;border:2.5px solid #b0bec5;border-radius:999px;padding:2px 14px 2px 10px;font-weight:900;color:#111;font-size:clamp(.9rem,3.6cqw,1.25rem);line-height:1.5;background:#fff;white-space:nowrap}.oj-choice .oj-mark{display:inline-block;width:1.05em;height:1.05em;border:2.5px solid #78909c;border-radius:50%;vertical-align:-.18em;margin-right:.35em}.oj-choice.ans{border-color:#c62828}.oj-choice.ans:after{content:'';position:absolute;inset:-6px;border:4px solid #c62828;border-radius:50%;pointer-events:none}",,
     ".dw-sheet{justify-content:flex-start}.dw-main{flex:1;display:flex;flex-direction:column;min-height:0}.dw-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}.dw-qs{flex:1;display:flex;flex-direction:column;min-height:0}.dw-q{flex:1 1 0;display:flex;flex-direction:column;border-bottom:2px dashed #cfd4da;padding:1.4% 0 1.8%;min-height:0;min-width:0}.dw-q:last-child{border-bottom:0}.dw-sentence{font-weight:900;color:#111;line-height:1.45;letter-spacing:.03em;margin:0 0 1.4%;font-size:clamp(1.05rem,4.4cqw,1.65rem)}.dw-sentence .dw-qno{color:#666;margin-right:.3em}.dw-choices{display:flex;gap:2.5%;flex:1;min-height:0}.dw-choice{flex:1 1 0;min-width:0;border:2.5px solid #ddd3c4;border-radius:10px;padding:1.4% 1.2% 1%;background:#fff;text-align:center;position:relative;display:flex;flex-direction:column}.dw-choice .dw-num{margin-bottom:1%}.dw-choice .dw-num span{display:inline-flex;align-items:center;justify-content:center;width:1.85em;height:1.85em;border-radius:50%;border:3px solid #6b5744;font-weight:900;color:#111;background:#fff;line-height:1;font-size:clamp(.95rem,3.8cqw,1.35rem)}.dw-scene{flex:1 1 0;min-height:0}.dw-scene svg{width:100%;height:100%;display:block}.dw-alabel{font-size:16px;fill:#6b5a52;font-weight:bold}.dw-choice.ans{border-color:#c62828}.dw-choice.ans:after{content:'';position:absolute;inset:-7px;border:4px solid #c62828;border-radius:14px;pointer-events:none}",
     ".hj-sheet{justify-content:flex-start}.hj-main{flex:1;display:flex;flex-direction:column;min-height:0}.hj-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}.hj-qs{flex:1;display:flex;flex-direction:column;min-height:0}.hj-q{flex:1 1 0;display:flex;align-items:center;gap:3.5%;border-bottom:2px dashed #cfd4da;padding:1% 0;min-height:0;min-width:0}.hj-q:last-child{border-bottom:0}.hj-q.example{background:#fffaf0}.hj-qno{flex:none;min-width:2.1em;font-weight:900;color:#666;font-size:clamp(.95rem,3.8cqw,1.35rem);text-align:center}.hj-qno .hj-rei{display:inline-block;background:#ff9d45;color:#fff;border-radius:999px;padding:.08em .55em;font-size:.82em}.hj-pic{flex:none;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}.hj-pic img{flex:1 1 0;min-height:0;height:100%;aspect-ratio:1/1;object-fit:contain;display:block}.hj-pic .hj-wname{flex:none;font-weight:900;color:#111;letter-spacing:.14em;line-height:1.25;font-size:clamp(.85rem,3.4cqw,1.2rem)}.hj-choices{flex:1 1 0;display:flex;align-items:center;justify-content:space-evenly;gap:3%;min-width:0;min-height:0;height:100%}.hj-choice{position:relative;height:86%;aspect-ratio:1/1;max-width:32%;border:3.5px solid #6b5a52;border-radius:50%;background:#fffef9;display:flex;align-items:center;justify-content:center;font-weight:900;color:#111;line-height:1;font-size:clamp(1.5rem,7cqw,3.2rem)}.hj-choice.ans{border-color:#c62828}.hj-choice.ans:after{content:'';position:absolute;inset:-8px;border:4.5px solid #c62828;border-radius:50%;pointer-events:none}",
+    ".ok-sheet{justify-content:flex-start}.ok-main{flex:1;display:flex;flex-direction:column;min-height:0}.ok-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}.ok-qs{flex:1;display:flex;flex-direction:column;min-height:0}.ok-q{flex:1 1 0;display:flex;align-items:center;gap:3.5%;border-bottom:2px dashed #cfd4da;padding:1% 0;min-height:0;min-width:0}.ok-q:last-child{border-bottom:0}.ok-qno{flex:none;min-width:2.1em;font-weight:900;color:#666;font-size:clamp(.95rem,3.8cqw,1.35rem);text-align:center}.ok-qno .ok-rei{display:inline-block;border:2.5px solid #111;color:#111;border-radius:999px;padding:.08em .55em;font-size:.82em;background:#fff}.ok-sample{flex:none;border:3px solid #111;border-radius:8px;background:#fff;color:#111;font-weight:900;line-height:1.3;letter-spacing:.14em;padding:.28em .5em .28em .64em;font-size:clamp(1.25rem,5.4cqw,2.3rem);white-space:nowrap}.ok-choices{flex:1 1 0;display:flex;align-items:center;justify-content:space-between;gap:3%;min-width:0}.ok-choice{position:relative;font-weight:900;color:#111;line-height:1.3;letter-spacing:.14em;padding:.22em .3em .22em .44em;font-size:clamp(1.15rem,5cqw,2.1rem);white-space:nowrap}.ok-choice.ans:after{content:'';position:absolute;inset:-.12em -.05em;border:4px solid #c62828;border-radius:50%;pointer-events:none}@container (max-width:520px){.ok-q{gap:2.5%}.ok-qno{min-width:1.7em;font-size:.8rem}.ok-sample{font-size:4.9cqw;letter-spacing:.05em;padding:.24em .36em}.ok-choice{font-size:4.55cqw;letter-spacing:.05em;padding:.18em .2em}}",
     ".vs-sheet{justify-content:flex-start}.vs-main{position:relative;flex:1;display:flex;flex-direction:column;min-height:0}.vs-code{font-size:clamp(.68rem,2.6vw,.85rem);color:#555;font-weight:700;white-space:nowrap}.vs-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.5rem)}.vs-note{font-weight:700;color:#333;margin:0 0 1.4%;font-size:clamp(.85rem,3.2cqw,1.08rem)}.vs-sample{display:flex;align-items:center;gap:3.5%;margin:0 0 1.6%}.vs-slabel{font-weight:900;color:#111;font-size:clamp(.95rem,3.8cqw,1.35rem);white-space:nowrap}.vs-sbox{flex:none;width:13%;max-width:84px;aspect-ratio:1/1;border:3px solid #111;border-radius:10px;padding:6px;background:#fff}.vs-sbox svg{width:100%;height:100%;display:block}.vs-gridwrap{flex:1;min-height:0;border:3px solid #111;border-radius:12px;padding:1.2%;background:#fff}.vs-gridwrap svg{width:100%;height:100%;display:block}.vs-fill{display:flex;flex-wrap:wrap;gap:.45em 1.1em;align-items:center;margin-top:1.8%;font-weight:900;color:#111;font-size:clamp(1.05rem,4.2cqw,1.6rem);line-height:1.35}.vs-fbox{display:inline-grid;place-items:center;min-width:2.2em;height:1.55em;border:3px solid #111;border-radius:.18em;padding:0 .25em;background:#fff}.vs-fitem{display:inline-flex;align-items:center;gap:.38em}.vs-fsym{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.18em}.vs-fsym svg{width:100%;height:100%;display:block}.vs-ansline{font-weight:900;color:#111;margin-top:1.6%;font-size:clamp(1rem,4cqw,1.5rem)}",
     ".vs-stack{flex:1;display:flex;flex-direction:column;min-height:0}.vs-half{flex:1 1 0;min-height:0;display:flex;flex-direction:column}.vs-glabel{font-weight:900;color:#111;margin:0 0 .6%;font-size:clamp(.95rem,3.6cqw,1.3rem)}.vs-mgrid{flex:1;min-height:0}.vs-mgrid svg{width:100%;height:100%;display:block}.vs-foldline{border-top:3px dashed #888;margin:1.6% 0 1.2%;position:relative;text-align:center}.vs-foldline span{display:inline-block;transform:translateY(-.72em);background:#fff;padding:0 .6em;color:#555;font-weight:700;font-size:clamp(.72rem,2.7cqw,.9rem)}.vs-tgrid{flex:1;min-height:0;border:3px solid #111;border-radius:12px;padding:1.2%;background:#fff}.vs-tgrid svg{width:100%;height:100%;display:block}.vs-uprobs{flex:1;display:flex;flex-direction:column;min-height:0}.vs-uprob{position:relative;display:flex;align-items:center;gap:3%;border-bottom:1px solid #ddd;padding:1.2% 1%;flex:1 1 0;min-height:0}.vs-uprob:last-child{border-bottom:0}.vs-unum{color:#666;font-weight:700;font-size:clamp(.85rem,3.2cqw,1.1rem);flex:none;width:1.2em}.vs-upair{flex:1;display:flex;align-items:center;justify-content:center;gap:5%;align-self:stretch;min-height:0;min-width:0}.vs-ugrid{aspect-ratio:1/1;height:94%;flex:none}.vs-ugrid svg{width:100%;height:100%;display:block}.vs-uarrow{font-weight:900;color:#555;font-size:clamp(1.1rem,4cqw,1.7rem);flex:none}",
     ".hb-sheet{justify-content:flex-start}.hb-main{flex:1;display:flex;flex-direction:column;min-height:0}.hb-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.4%;font-size:clamp(1rem,4cqw,1.45rem)}.hb-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:0 5%;min-height:0}.hb-q{display:flex;flex-direction:column;border-bottom:2px dashed #cfd4da;padding:2% 0 2.4%;min-height:0;min-width:0}.hb-q:nth-last-child(-n+2){border-bottom:0}.hb-qnum{font-weight:900;color:#111;font-size:clamp(.9rem,3.4cqw,1.2rem);line-height:1.3;margin-bottom:1%}.hb-q svg{width:100%;height:auto;display:block}",
@@ -4376,6 +4487,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     ".n-sheet.nsize-0 .n-inst{font-size:14.5pt}.n-sheet.nsize-1 .n-inst{font-size:16pt}.n-sheet.nsize-2 .n-inst{font-size:17.5pt}",
     ".z-inst{font-size:15pt}.z-count{font-size:17pt}.z-time{font-size:11pt}",
     ".vs-inst{font-size:16pt}.vs-fill{font-size:17pt}.vs-ansline{font-size:16pt}.vs-note{font-size:11.5pt}",
+    ".ok-sheet .ok-q{gap:3%}.ok-sheet .ok-qno{min-width:1.9em}.ok-sheet .ok-sample{font-size:4.9cqw;letter-spacing:.08em;padding:.26em .42em .26em .5em}.ok-sheet .ok-choice{font-size:4.5cqw;letter-spacing:.08em;padding:.2em .24em .2em .32em}",
     ".gr-svg{width:174mm;height:auto}",
     ".p-scenario{font-size:16.5pt}.p-sec-title{font-size:16pt}.p-est-row{font-size:15.5pt}.p-table th{font-size:12pt}.p-table td.p-order{font-size:15pt}.p-judge .p-opt{font-size:17pt}.p-change-q{font-size:14.5pt}",
     ".s-intro{font-size:16pt}.s-sec-title{font-size:15.5pt}.s-group-label{font-size:12pt}.s-item{font-size:15pt}.s-reasons .s-item{font-size:13.5pt}.s-amount-row{font-size:16pt}.s-judge .s-opt{font-size:16.5pt}.s-note{font-size:11pt}",
@@ -10328,6 +10440,141 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
   for(var hji = 0; hji < hjmb.length; hji++) hjmb[hji].addEventListener("click", function(){ hjOpenPrint(this.getAttribute("data-hjprint")); });
   // ==== end hajimeno moji ====
 
+  // ==== onaji kotoba (kokugo / hiragana - moji no narabikata) ====
+  /* 練習の語プール（12語、すべてひらがな3文字） */
+  var OK_WORDS = ["さかな", "たまご", "くるま", "はさみ", "きつね", "いちご", "とけい", "うさぎ", "りんご", "つくえ", "かえる", "みかん"];
+  /* 例題は固定（見本「すいか」、選択肢は左から いすか／すいか／すかい、正答は中） */
+  var OK_EXAMPLE = { word: "すいか", choices: ["いすか", "すいか", "すかい"], answerIndex: 1 };
+  function okShuffle(arr){
+    var a = arr.slice();
+    for(var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1)), t = a[i];
+      a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  /* 見本の3文字を「123」として、正答「123」と誤答「213」「132」を返す */
+  function okVariants(word){
+    var c = word.split("");
+    return [c[0] + c[1] + c[2], c[1] + c[0] + c[2], c[0] + c[2] + c[1]];
+  }
+  function okGenerateSheet(){
+    var picked = okShuffle(OK_WORDS).slice(0, 6);
+    var positions = okShuffle([0, 0, 1, 1, 2, 2]);
+    return picked.map(function(w, i){
+      var v = okVariants(w);
+      var distractors = okShuffle([v[1], v[2]]);
+      var choices = [], di = 0;
+      for(var k = 0; k < 3; k++) choices.push(k === positions[i] ? v[0] : distractors[di++]);
+      return { word: w, choices: choices, answerIndex: positions[i] };
+    });
+  }
+  function okQuestionHTML(q, label, isExample, showAnswers){
+    var html = '<div class="ok-q' + (isExample ? " example" : "") + '">';
+    html += '<div class="ok-qno">' + label + '</div>';
+    html += '<div class="ok-sample">' + q.word + '</div>';
+    html += '<div class="ok-choices">';
+    for(var ci = 0; ci < q.choices.length; ci++){
+      html += '<div class="ok-choice' + (showAnswers && ci === q.answerIndex ? " ans" : "") + '">' + q.choices[ci] + '</div>';
+    }
+    html += '</div></div>';
+    return html;
+  }
+  function okSheetHTML(sheet, showAnswers){
+    var html = '<div class="sheet ok-sheet">';
+    html += vsHeadHTML("おなじ ことばは どれ？", sheet.code, showAnswers);
+    html += '<div class="ok-main">';
+    html += '<p class="ok-inst">わくの なかと おなじ ことばを ひとつ まるで かこもう。</p>';
+    html += '<div class="ok-qs">';
+    html += okQuestionHTML(OK_EXAMPLE, '<span class="ok-rei">れい</span>', true, showAnswers);
+    for(var i = 0; i < sheet.questions.length; i++){
+      html += okQuestionHTML(sheet.questions[i], (i + 1) + ".", false, showAnswers);
+    }
+    html += '</div></div>';
+    html += vsFootHTML(showAnswers);
+    html += '</div>';
+    return html;
+  }
+  function okGuideHTML(sheet){
+    var pos = ["", "左から 1ばん", "左から 2ばん", "左から 3ばん"];
+    var html = '<div class="sheet guide-sheet">';
+    html += '<div class="guide-title">こたえと 支援のヒント（先生・保護者用）</div>';
+    html += '<p style="margin:0">照合番号 ' + sheet.code + ' のプリントの解答です。各問の答えは「単語 → 答え（左から○ばん）」の形で示しています。</p>';
+    html += '<ol class="guide-list">';
+    html += '<li>れい　' + OK_EXAMPLE.word + ' → ' + OK_EXAMPLE.choices[OK_EXAMPLE.answerIndex] + '（' + pos[OK_EXAMPLE.answerIndex + 1] + '）</li>';
+    for(var i = 0; i < sheet.questions.length; i++){
+      var q = sheet.questions[i];
+      html += '<li>' + (i + 1) + '　' + q.word + ' → ' + q.choices[q.answerIndex] + '（' + pos[q.answerIndex + 1] + '）</li>';
+    }
+    html += '</ol>';
+    html += '<h4>取り組み方</h4><p>まず例題で『す・い・か』と、左から1文字ずつ指さします。次に『す』から始まる2つを見つけて、『2つめは どっちが『い』かな？』と尋ねます。迷ったら、別の紙で下の行を隠し、1問ずつ見せます。丸を書くのが難しい場合は、指さしで答えてもらいます。</p>';
+    html += '<h4>つまずきに合わせて</h4><p>見本と選択肢を、指で交互にたどって1文字ずつ確かめます。はじめの文字だけ見て選んでしまうときは、2文字目・3文字目まで指さしてから答えてもらいます。発話の強制や時間制限は不要です。</p>';
+    html += '<h4>出題について</h4><p>出題は全12語のプールから毎回ランダムに6問が選ばれます。選択肢は見本の文字の並びを入れ替えて作り、正答の位置は1枚の中で左・中・右が各2回になるように並びます。</p>';
+    html += '<div class="sheet-foot"><span>こつこつ療育プリント</span><span>こたえ</span></div>';
+    html += '</div>';
+    return html;
+  }
+  var okState = { copies:1, withAns:false, sheetsData:[], lastSig:"", sheetNo:0 };
+  function okGenOne(){
+    return { code:vsCode("K"), questions:okGenerateSheet() };
+  }
+  function okSig(sheet){
+    return sheet.questions.map(function(q){ return q.word + ">" + q.answerIndex; }).join("/");
+  }
+  function renderOkPreview(){
+    var wrap = document.getElementById("okSheets");
+    if(!wrap) return;
+    var html = "";
+    for(var i = 0; i < okState.sheetsData.length; i++){
+      html += okSheetHTML(okState.sheetsData[i], false);
+      html += '<details class="vs-ans"><summary>こたえを見る（先生・保護者用）｜照合番号 ' + okState.sheetsData[i].code + '</summary>' + okSheetHTML(okState.sheetsData[i], true) + okGuideHTML(okState.sheetsData[i]) + '</details>';
+    }
+    wrap.innerHTML = html;
+  }
+  function generateOk(){
+    var tries = 0, sig = "";
+    do {
+      okState.sheetsData = [];
+      for(var s = 0; s < okState.copies; s++) okState.sheetsData.push(okGenOne());
+      sig = okState.sheetsData.map(okSig).join("/");
+      tries++;
+    } while(sig === okState.lastSig && tries < 10);
+    okState.lastSig = sig;
+    okState.sheetNo++;
+    renderOkPreview();
+    var el = document.getElementById("okStatus");
+    if(el) el.textContent = "おなじ ことばは どれ？・" + okState.copies + "枚のプリントを作りました（通算" + okState.sheetNo + "回目）。出る単語と選択肢の並びはランダムです。";
+    var hn = document.getElementById("okPreviewHeadNote");
+    if(hn) hn.textContent = "いま表示しているのは「おなじ ことばは どれ？」・" + okState.copies + "枚のプリントです。開いた時点で生成済みで、そのまま印刷できます。";
+  }
+  function okSheetsFor(kind){
+    var q = "", a = "", i;
+    for(i = 0; i < okState.sheetsData.length; i++){
+      q += okSheetHTML(okState.sheetsData[i], false);
+      a += okSheetHTML(okState.sheetsData[i], true) + okGuideHTML(okState.sheetsData[i]);
+    }
+    if(kind === "a") return a;
+    if(kind === "both") return q + a;
+    return okState.withAns ? q + a : q;
+  }
+  function okOpenPrint(kind){ vsPrintDoc("おなじ ことばは どれ？プリント（" + KIND_LABEL[kind] + "）", okSheetsFor(kind), kind); }
+  vsSeg("okCopySeg", "data-okcopies", function(v){ okState.copies = parseInt(v, 10); generateOk(); });
+  var okAnsGroupEl = document.getElementById("okAnsGroup");
+  if(okAnsGroupEl) okAnsGroupEl.addEventListener("click", function(){
+    okState.withAns = !okState.withAns;
+    var b = okAnsGroupEl.querySelectorAll("button");
+    for(var i = 0; i < b.length; i++) b[i].setAttribute("aria-pressed", okState.withAns ? "true" : "false");
+  });
+  var okRegenEl = document.getElementById("okRegenBtn");
+  if(okRegenEl) okRegenEl.addEventListener("click", generateOk);
+  var okQ = document.getElementById("okPrintQ"), okA = document.getElementById("okPrintA"), okB = document.getElementById("okPrintBoth");
+  if(okQ) okQ.addEventListener("click", function(){ okOpenPrint("q"); });
+  if(okA) okA.addEventListener("click", function(){ okOpenPrint("a"); });
+  if(okB) okB.addEventListener("click", function(){ okOpenPrint("both"); });
+  var okmb = document.querySelectorAll("[data-okprint]");
+  for(var oki = 0; oki < okmb.length; oki++) okmb[oki].addEventListener("click", function(){ okOpenPrint(this.getAttribute("data-okprint")); });
+  // ==== end onaji kotoba ====
+
   // ==== end mite / sagashite / kazoeru package ====
 
   // ---- page routing: home (entrance) / group pages (2 stages each) / all-in-one ----
@@ -10360,6 +10607,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     var isHanbun = (h === "#hanbun" || h === "#hanbun-maker");
     var isWatasu = (h === "#watasu" || h === "#watasu-maker");
     var isHajime = (h === "#hajime" || h === "#hajime-maker");
+    var isOnajiKotoba = (h === "#onaji-kotoba" || h === "#onaji-kotoba-maker");
     var isSuuji = (h === "#suuji-tsunagou" || h === "#suuji" || h === "#suuji-maker" || h === "#suuji-tsunagou-maker");
     var key, entering = false;
     if(isOboe){
@@ -10386,6 +10634,9 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     } else if(isHajime){
       key = "hajime";
       state.view = "hajime";
+    } else if(isOnajiKotoba){
+      key = "onaji-kotoba";
+      state.view = "onaji-kotoba";
     } else if(isSuuji){
       key = "suuji";
       state.view = "suuji";
@@ -10450,7 +10701,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     }
     entering = (key !== currentRouteKey);
     document.body.classList.toggle("view-home", state.view === "home");
-    document.body.classList.toggle("view-maker", state.view !== "home" && state.view !== "kotoba" && state.view !== "clock" && state.view !== "money" && state.view !== "count" && state.view !== "plan" && state.view !== "dots" && state.view !== "shop" && state.view !== "shapes" && state.view !== "nakama" && state.view !== "lines" && state.view !== "cont" && state.view !== "symbols" && state.view !== "matome" && state.view !== "sagasou" && state.view !== "miwake" && state.view !== "kazoe" && state.view !== "oboe" && state.view !== "tadoru" && state.view !== "utsusu" && state.view !== "mawashi" && state.view !== "machigai" && state.view !== "hanbun" && state.view !== "watasu" && state.view !== "hajime" && state.view !== "suuji");
+    document.body.classList.toggle("view-maker", state.view !== "home" && state.view !== "kotoba" && state.view !== "clock" && state.view !== "money" && state.view !== "count" && state.view !== "plan" && state.view !== "dots" && state.view !== "shop" && state.view !== "shapes" && state.view !== "nakama" && state.view !== "lines" && state.view !== "cont" && state.view !== "symbols" && state.view !== "matome" && state.view !== "sagasou" && state.view !== "miwake" && state.view !== "kazoe" && state.view !== "oboe" && state.view !== "tadoru" && state.view !== "utsusu" && state.view !== "mawashi" && state.view !== "machigai" && state.view !== "hanbun" && state.view !== "watasu" && state.view !== "hajime" && state.view !== "onaji-kotoba" && state.view !== "suuji");
     document.body.classList.toggle("view-kotoba", state.view === "kotoba");
     document.body.classList.toggle("view-clock", state.view === "clock");
     document.body.classList.toggle("view-money", state.view === "money");
@@ -10475,6 +10726,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     document.body.classList.toggle("view-hanbun", state.view === "hanbun");
     document.body.classList.toggle("view-watasu", state.view === "watasu");
     document.body.classList.toggle("view-hajime", state.view === "hajime");
+    document.body.classList.toggle("view-onaji-kotoba", state.view === "onaji-kotoba");
     document.body.classList.toggle("view-suuji", state.view === "suuji");
     if(window.__updateSide) window.__updateSide();
     if(state.view === "oboe"){
@@ -10591,6 +10843,20 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         }, 0);
       } else {
         renderHjPreview();
+      }
+      currentRouteKey = key;
+      return;
+    }
+    if(state.view === "onaji-kotoba"){
+      document.getElementById("crumb").innerHTML = '<a href="#top">トップ</a> ＞ 国語 ＞ おなじ ことばは どれ？';
+      if(entering){
+        generateOk();
+        setTimeout(function(){
+          var ok2 = document.getElementById("onaji-kotoba-maker");
+          if(ok2) ok2.scrollIntoView({ block:"start" });
+        }, 0);
+      } else {
+        renderOkPreview();
       }
       currentRouteKey = key;
       return;
@@ -10972,6 +11238,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
   generateSu();
   generateDw();
   generateHj();
+  generateOk();
   applyRoute();
 })();
 </script>
@@ -11008,6 +11275,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     ["view-hanbun","hanbun"],
     ["view-watasu","watasu"],
     ["view-hajime","hajime"],
+    ["view-onaji-kotoba","onaji-kotoba"],
     ["view-suuji","suuji"]
   ];
   function updateSide(){
