@@ -983,6 +983,23 @@ body.view-sakuranbo #sakuranbo-maker{display:block}
 @media print{
   .sk-sheet{height:270mm}
 }
+/* Screen preview only: the cherry diagram makes each sakuranbo problem
+   taller than a plain calculation problem, while the shared regen button
+   keeps a fixed size and hangs below its problem. On narrow previews the
+   button therefore overlapped the next problem, and in 3 columns it grew
+   wider than the problem itself. Keep the button at the same size as the
+   other makers on wide sheets, scale it with the sheet (cqw) on narrow
+   ones so it stays inside the problem's column, and on phones let the
+   preview sheet grow with its content while reserving a slot under each
+   problem for its button. Print output is untouched (screen only). */
+@media screen{
+  .sk-sheet .problem .regen-one{font-size:min(.62rem,2.2cqw);padding:.3em .85em}
+  .sk-sheet.cols-3 .problem .regen-one{font-size:min(.62rem,1.75cqw)}
+}
+@media screen and (max-width:600px){
+  #skSheets .sheet{aspect-ratio:auto}
+  #skSheets .sk-sheet .problem:has(.regen-one){margin-bottom:26px}
+}
 
 /* ---------- in-page print view (fallback when a new tab cannot open) ---------- */
 #printView{display:none}
@@ -3097,16 +3114,16 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
 
   <section class="print-area" id="sakuranbo-maker" aria-labelledby="sakuranbo-h">
     <h2 id="sakuranbo-h">さくらんぼ算｜数を分ける「さくらんぼ図」のプリントを作る（算数・計算）</h2>
-    <p class="section-lead" style="margin-bottom:12px">数を2つに分ける「さくらんぼ図」そのものを練習するプリントです。式と、枝分かれした2つの丸（分ける2つの数を書く空欄）と、答えを書く空欄が1問になっていて、丸の中の2数と答えを自分で書き込みます。たし算では2つ目の数を「はじめの数と合わせて10になる数」と「残り」に分け、ひき算では引かれる数を「10」と「残り」に分けて、10から引く減加法で解きます。段階は、たし算のくり上がり3段階と、ひき算のくり下がり3段階の、合わせて6段階です。表示中のプリントが、そのまま印刷されます。問題ごとに照合番号が付き、解答とはその番号で照らし合わせられます。</p>
+    <p class="section-lead" style="margin-bottom:12px">くり上がりのあるたし算（1けた＋1けた、答え11〜18）で、数を2つに分ける「さくらんぼ図」を練習する、初歩のプリントです。うしろの数を「はじめの数と合わせて10になる数」と「残り」に分けるのが、さくらんぼ算の考え方です（例：8＋5なら、5を2と3に分けて、8＋2＝10、10＋3＝13）。ステップは4つです。ステップ1は、10を作る側の数が最初から印刷されていて、残りの1つだけを書きます（答えも印刷済み）。ステップ2は、枝の2数を両方書きますが、はじめの数が9か8の問題だけです（答えは印刷済み）。ステップ3は、枝の2数を両方書きます（全組み合わせ、答えは印刷済み）。ステップ4は、枝の2数と答えまで全部書きます。ひき算や2けたの計算は扱いません。表示中のプリントが、そのまま印刷されます。問題ごとに照合番号が付き、解答とはその番号で照らし合わせられます。</p>
     <div class="maker">
       <div class="maker-body">
         <div class="controls-col">
           <div class="controls">
             <fieldset>
-              <legend>段階</legend>
-              <div class="seg levels" id="skLevelSeg" role="group" aria-label="さくらんぼ算の段階"></div>
+              <legend>ステップ</legend>
+              <div class="seg levels" id="skLevelSeg" role="group" aria-label="さくらんぼ算のステップ"></div>
               <p class="hint" id="skLevelAim" aria-live="polite"></p>
-              <p class="hint">学年も段階名も、プリント用紙には印刷されません。</p>
+              <p class="hint">学年もステップ名も、プリント用紙には印刷されません。</p>
             </fieldset>
             <fieldset>
               <legend>問題数</legend>
@@ -3184,12 +3201,12 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     <h3>このプリントについて（対象・ねらい・使い方）</h3>
     <div class="maker-head">
       <table class="meta">
-        <tr><th>対象</th><td>くり上がりのあるたし算、くり下がりのあるひき算に取り組んでいるお子さん（放課後等デイサービス、特別支援学級・学校、ご家庭での学習を想定しています）。</td></tr>
-        <tr><th>ねらい</th><td>数を2つに分ける「さくらんぼ図」を自分で書きながら、10をつくる（たし算）・10から引く（ひき算・減加法）という、くり上がり・くり下がりの考え方そのものを身につけること。計算プリントの補助として図を見るだけでなく、図を完成させること自体を練習します。</td></tr>
-        <tr><th>段階</th><td>段階1＝たし算：1けた＋1けた・くり上がり（例 8＋5）、段階2＝たし算：2けた＋1けた・くり上がり（例 17＋6）、段階3＝たし算：2けた＋2けた・くり上がり（例 38＋24）、段階4＝ひき算：10台−1けた・くり下がり（例 13−5）、段階5＝ひき算：2けた−1けた・くり下がり（例 25−7）、段階6＝ひき算：2けた−2けた・くり下がり（例 32−14）の6段階です。段階名と学年の目安は画面だけに表示され、プリント用紙には印刷されません。</td></tr>
-        <tr><th>使い方</th><td>さくらんぼ図の付いた数の下の2つの丸に、分けた2つの数を書き、最後に答えの欄に答えを書きます。たし算では2つ目の数を、ひき算では引かれる数を分けます。上の設定で段階・問題数・文字の大きさ・作る枚数を選ぶと、プレビューがその場で変わります。丸付けでは、各シート下の折りたたみ式の解答、または解答プリント（照合番号が問題と一致）で、完成したさくらんぼ図と答えを確かめられます。</td></tr>
+        <tr><th>対象</th><td>くり上がりのあるたし算（1けた＋1けた）を始めたばかりのお子さん（小1の範囲が目安。放課後等デイサービス、特別支援学級・学校、ご家庭での学習を想定しています）。「あといくつで10」（10の補数）がまだ不安定な場合は、補数のプリントと合わせて使うと進めやすくなります。</td></tr>
+        <tr><th>ねらい</th><td>うしろの数を「はじめの数と合わせて10になる数」と「残り」に分ける、さくらんぼ図の書き方を身につけること。書く量を少しずつ増やすスモールステップで、答えを出すことよりも、まず「10をつくる分け方」に慣れることを大切にします。計算プリントの補助として図を見るだけでなく、図を完成させること自体を練習します。</td></tr>
+        <tr><th>ステップ</th><td>ステップ1＝わける かずを かこう（片方）：10を作る側の数は印刷済みで、残りの1つだけを書きます。答えも印刷済みです（例 8＋5）。ステップ2＝わける かずを かこう（両方）：枝の2数を両方書きます。はじめの数が9か8の問題だけ（全15通り）で、答えは印刷済みです。ステップ3＝わける かずを かこう（全部）：枝の2数を両方書きます。全組み合わせ（全36通り）で、答えは印刷済みです。ステップ4＝こたえまで かこう：枝の2数と答えまで全部書きます（全36通り）。いずれも1けた＋1けた・くり上がり（答え11〜18）のたし算だけで、目安はすべて小1の範囲です。ステップ名と学年の目安は画面だけに表示され、プリント用紙には印刷されません。</td></tr>
+        <tr><th>使い方</th><td>さくらんぼ図は、うしろの数の下の2つの丸に、分けた数を書く図です。ステップ1では空いている丸1つだけ、ステップ2・3では丸2つ、ステップ4では丸2つと答えの欄を書きます。上の設定でステップ・問題数・文字の大きさ・作る枚数を選ぶと、プレビューがその場で変わります。丸付けでは、各シート下の折りたたみ式の解答、または解答プリント（照合番号が問題と一致）で、完成したさくらんぼ図と答えを確かめられます。</td></tr>
         <tr><th>用紙</th><td>A4縦向き、1枚に5問・10問・15問から選べます。さくらんぼ図と文字は黒を基調にし、白黒印刷でも読める形です。15問でも図が欠けたりはみ出したりしない大きさに調整しています。</td></tr>
-        <tr><th>つまずきへの対応</th><td>分け方で迷うときは、たし算なら「○を10にするには、あといくつ？」、ひき算なら「10から引くと、いくつ残る？」と、一つずつ声をかけてください。指や丸を10個並べて確かめるのも有効です。詳しくは解答に付く支援のヒントのページもご覧ください。</td></tr>
+        <tr><th>つまずきへの対応</th><td>分け方で迷うときは、「はじめの数を10にするには、あといくつ？」と聞き、その数でうしろの数を分けるよう、一つずつ声をかけてください。難しいときはステップを1つ戻して、書く量を減らすのも有効です。指や丸を10個並べて確かめるのも有効です。詳しくは解答に付く支援のヒントのページもご覧ください。</td></tr>
       </table>
     </div>
   </section>
@@ -3661,7 +3678,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
       <a class="mat-row" href="#sakuranbo-zan">
         <span class="mat-thumbs"><img class="mat-thumb" src="/images/sakuranbo-zan.png" alt="さくらんぼ算プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
         <span class="name">さくらんぼ算（計算／自動生成）</span>
-        <span class="desc">数を2つに分ける「さくらんぼ図」そのものを練習するプリントです。式と、枝分かれした2つの丸と、答えの欄が1問になっていて、丸の中の2つの数と答えを自分で書き込みます。たし算（1けた＋1けた→2けた＋1けた→2けた＋2けたのくり上がり）では2つ目の数を「10をつくる数と残り」に分け、ひき算（10台−1けた→2けた−1けた→2けた−2けたのくり下がり）では引かれる数を「10と残り」に分ける減加法で解きます。全6段階のスモールステップで、問題数（1枚5／10／15問）と文字の大きさ、作る枚数（1／5／10枚）が選べて、解答（完成したさくらんぼ図と答え）つきです。計算プリントの中のさくらんぼ図の補助とは別に、さくらんぼ算だけを繰り返し練習できます。</span>
+        <span class="desc">くり上がりのあるたし算（1けた＋1けた、答え11〜18）で、数を2つに分ける「さくらんぼ図」を練習する初歩のプリントです。うしろの数を「はじめの数と合わせて10になる数」と「残り」に分けます。ステップは4つで、10を作る側の数が印刷済みで残り1つだけ書く→枝の2数を両方書く（はじめの数が9・8だけ）→枝の2数を両方書く（全組み合わせ）→答えまで全部書く、と書く量が少しずつ増えます。ひき算や2けたの計算は扱いません。問題数（1枚5／10／15問）と文字の大きさ、作る枚数（1／5／10枚）が選べて、解答（完成したさくらんぼ図と答え）つきです。計算プリントの中のさくらんぼ図の補助とは別に、さくらんぼ算だけを繰り返し練習できます。</span>
         <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#kotoba">
@@ -3874,7 +3891,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </details>
     <details>
       <summary>さくらんぼ算とは、どんなプリントですか。</summary>
-      <p>数を2つに分ける「さくらんぼ図」そのものを練習する、計算のプリントです。式と、枝分かれした2つの丸（分ける2つの数を書く空欄）と、答えを書く空欄が1問になっていて、丸の中の2数と答えを自分で書き込みます。たし算では2つ目の数を「はじめの数と合わせて10になる数」と「残り」に分け（例：8＋5なら、5を2と3に分けて、8＋2＝10、10＋3＝13）、ひき算では引かれる数を「10」と「残り」に分けて、10から引く減加法で解きます（例：13−5なら、13を10と3に分けて、10−5＝5、5＋3＝8）。段階は、たし算：1けた＋1けた・くり上がり→2けた＋1けた・くり上がり→2けた＋2けた・くり上がり、ひき算：10台−1けた・くり下がり→2けた−1けた・くり下がり→2けた−2けた・くり下がり、の6段階のスモールステップです。問題は作るたびにランダムに変わり、同じシートの中で同じ問題は重なりません。問題数（1枚5／10／15問）と文字の大きさ、作る枚数（1／5／10枚）が選べて、解答つきです。解答では、完成したさくらんぼ図（丸の中に分けた2数入り）と答えを示します。教材一覧の「さくらんぼ算」から開けます。計算プリントの中で補助として表示されるさくらんぼ図とは別に、さくらんぼ算だけを繰り返し練習したいときに使えます。プリント用紙には段階名も学年も印刷されません。</p>
+      <p>くり上がりのあるたし算（1けた＋1けた、答え11〜18）で、数を2つに分ける「さくらんぼ図」を練習する、初歩の計算プリントです。うしろの数を「はじめの数と合わせて10になる数」と「残り」に分けます（例：8＋5なら、5を2と3に分けて、8＋2＝10、10＋3＝13）。ステップは4つです。ステップ1「わける かずを かこう（片方）」は、10を作る側の数が最初から印刷されていて、残りの1つだけを書きます（答えも印刷済み）。ステップ2「わける かずを かこう（両方）」は、枝の2数を両方書きますが、はじめの数が9か8の問題だけです（答えは印刷済み）。ステップ3「わける かずを かこう（全部）」は、枝の2数を両方書きます（全36通り、答えは印刷済み）。ステップ4「こたえまで かこう」は、枝の2数と答えまで全部書きます。ひき算や2けたの計算は扱いません。問題は作るたびにランダムに変わり、同じシートの中で同じ問題は重なりません。問題数（1枚5／10／15問）と文字の大きさ、作る枚数（1／5／10枚）が選べて、解答つきです。解答では、完成したさくらんぼ図（丸の中に分けた2数入り）と答えを示します。教材一覧の「さくらんぼ算」から開けます。計算プリントの中で補助として表示されるさくらんぼ図とは別に、さくらんぼ算だけを繰り返し練習したいときに使えます。プリント用紙にはステップ名も学年も印刷されません。</p>
     </details>
     <details>
       <summary>「あといくつで10・5」とは、どんなプリントですか。</summary>
@@ -10022,50 +10039,39 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
   // ==== end suuji wo tsunagou ====
 
   // ==== sakuranbo-zan (cherry calculation, standalone) ====
-  // Decomposition formulas are identical to the verified cherryParts logic:
-  // add: split b into x = 10 - ones(a), y = b - x (ones(a) + x makes 10).
-  // sub (genka-hou): split a into (a - 10) and 10; for 10s numbers the pair is
-  // shown as 10 first, for 20 and over (a - 10) first (same order as cherryParts).
+  // Addition only: 1-digit + 1-digit with carrying (answers 11-18).
+  // Decomposition is identical to the verified cherryParts logic (kasu-bunkai):
+  // split b into x = 10 - a (the part that makes 10 with a) and y = b - x.
+  // Steps differ only in how much the child writes:
+  //  1: x is pre-printed, only y is written; the answer is printed too.
+  //  2: both x and y are written, but a is 9 or 8 only (15 pairs); answer printed.
+  //  3: both x and y are written, all 36 pairs; answer printed.
+  //  4: x, y and the answer are all written, all 36 pairs.
   var SK_LEVELS = [
-    { op:"add", t:"たし算：1けた＋1けた・くり上がり", ex:"8＋5", grade:"小1の範囲が目安",
-      aim:"8を10にするには2。5を2と3に分けて、8＋2＝10、10＋3＝13、というように、はじめの数と合わせて10になる数で、2つ目の数を分けます。さくらんぼ図の丸には、5を分けた2つの数を書きます。" },
-    { op:"add", t:"たし算：2けた＋1けた・くり上がり", ex:"17＋6", grade:"小2の範囲が目安",
-      aim:"17の1の位の7を10にするには3。6を3と3に分けて、17＋3＝20、20＋3＝23、というように、1の位で10をつくる考え方を、2けたの数に応用します。さくらんぼ図の丸には、6を分けた2つの数を書きます。" },
-    { op:"add", t:"たし算：2けた＋2けた・くり上がり", ex:"38＋24", grade:"小2の範囲が目安",
-      aim:"38の1の位の8を10にするには2。24を2と22に分けて、38＋2＝40、40＋22＝62、というように、2つ目の数を「10をつくる数」と「残り」に分けます。さくらんぼ図の丸には、24を分けた2つの数を書きます。" },
-    { op:"sub", t:"ひき算：10台−1けた・くり下がり", ex:"13−5", grade:"小1の範囲が目安",
-      aim:"13を10と3に分けて、10−5＝5、5＋3＝8、というように、まず10から引いて、残った数と合わせる減加法で解きます。さくらんぼ図の丸には、13を分けた10と3を書きます。" },
-    { op:"sub", t:"ひき算：2けた−1けた・くり下がり", ex:"25−7", grade:"小2の範囲が目安",
-      aim:"25を15と10に分けて、10−7＝3、15＋3＝18、というように、まず10から引いて、残った数（15）と合わせる減加法を、2けたの数に応用します。さくらんぼ図の丸には、25を分けた15と10を書きます。" },
-    { op:"sub", t:"ひき算：2けた−2けた・くり下がり", ex:"32−14", grade:"小2の範囲が目安",
-      aim:"32を22と10に分けて、10−4＝6、22−10＝12、12＋6＝18、というように、引く数14のうち、1の位の4は10から引き、10の位の10は残りの22から引く減加法で解きます。さくらんぼ図の丸には、32を分けた22と10を書きます。" }
+    { t:"わける かずを かこう（片方）", ex:"8＋5", grade:"小1の範囲が目安",
+      aim:"10を作る側の数（はじめの数と合わせて10になる数）は最初から印刷されています。空いている丸に、残りの数を1つだけ書きます。答えも印刷されているので、分け方だけに集中できます。例：8＋5なら、5を2と3に分けます（2は印刷済みで、書くのは3だけです）。" },
+    { t:"わける かずを かこう（両方）", ex:"9＋5", grade:"小1の範囲が目安",
+      aim:"枝の2数を両方書きます。はじめの数が9か8の問題だけなので、10まであと1か2で、分け方を考えやすくなっています。答えは印刷されています。例：9＋5なら、5を1と4に分けます。" },
+    { t:"わける かずを かこう（全部）", ex:"8＋5", grade:"小1の範囲が目安",
+      aim:"枝の2数を両方書きます。1けた＋1けた・くり上がりの全組み合わせ（全36通り）から出題します。答えは印刷されているので、分け方に集中できます。例：7＋6なら、6を3と3に分けます。" },
+    { t:"こたえまで かこう", ex:"8＋5", grade:"小1の範囲が目安",
+      aim:"枝の2数と答えまで、全部自分で書きます。分けたら、はじめの数と合わせて10をつくり、残りをたして答えを書きます。例：8＋5なら、5を2と3に分けて、8＋2＝10、10＋3＝13です。" }
   ];
   var skState = { level:1, count:10, size:0, copies:1, numbers:true, name:true, date:true, praise:true, fold:true, withAns:false, sheetsData:[], lastSig:"", sheetNo:0 };
-  function skOnes(n){ return n % 10; }
   function skDigits(n){ return n >= 10 ? 2 : 1; }
-  function skParts(op, a, b){
-    if(op === "add"){
-      var x = 10 - skOnes(a);
-      return { target:"b", x:x, y:b - x };
-    }
-    if(a < 20) return { target:"a", x:10, y:a - 10 };
-    return { target:"a", x:a - 10, y:10 };
+  function skParts(a, b){
+    var x = 10 - a;
+    return { target:"b", x:x, y:b - x };
   }
   function skInLevel(level, a, b){
-    var da = skDigits(a), db = skDigits(b), oa = skOnes(a), ob = skOnes(b);
-    switch(level){
-      case 1: return da === 1 && db === 1 && (oa + b) >= 11 && (oa + b) <= 18;
-      case 2: return da === 2 && oa >= 1 && db === 1 && (oa + b) >= 11 && (a + b) <= 99;
-      case 3: return da === 2 && db === 2 && (oa + ob) >= 10 && (a + b) <= 99;
-      case 4: return a >= 11 && a <= 19 && db === 1 && oa < b;
-      case 5: return a >= 20 && a <= 99 && db === 1 && oa < b;
-      case 6: return da === 2 && db === 2 && oa < ob && (a - b) >= 0;
-    }
-    return false;
+    if(!(a >= 1 && a <= 9 && b >= 1 && b <= 9)) return false;
+    if(!((a + b) >= 11 && (a + b) <= 18)) return false;
+    if(level === 2) return a === 9 || a === 8;
+    return true;
   }
   function skPool(level){
     var list = [], a, b;
-    for(a = 1; a <= 99; a++) for(b = 1; b <= 99; b++) if(skInLevel(level, a, b)) list.push([a, b]);
+    for(a = 1; a <= 9; a++) for(b = 1; b <= 9; b++) if(skInLevel(level, a, b)) list.push([a, b]);
     return list;
   }
   function skShuffle(arr){
@@ -10073,9 +10079,8 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     return arr;
   }
   function skMakeQ(level, a, b){
-    var op = SK_LEVELS[level - 1].op;
-    var parts = skParts(op, a, b);
-    return { op:op, a:a, b:b, target:parts.target, x:parts.x, y:parts.y, ans:(op === "add" ? a + b : a - b) };
+    var parts = skParts(a, b);
+    return { op:"add", a:a, b:b, target:parts.target, x:parts.x, y:parts.y, ans:a + b };
   }
   function skGenSheet(){
     var pool = skShuffle(skPool(skState.level).slice());
@@ -10086,24 +10091,28 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     return { code:vsCode("SK"), problems:qs };
   }
   function skCherryHTML(q, showAnswers){
+    // Answer sheets always show both parts. On question sheets, step 1
+    // pre-prints x (the part that makes 10); y stays blank to write.
+    var showX = showAnswers || skState.level === 1;
+    var showY = showAnswers;
     var texts = "";
-    if(showAnswers){
-      texts = '<text x="12" y="25.5" text-anchor="middle" font-size="11" font-weight="700" fill="#111">' + q.x + "</text>" +
-              '<text x="34" y="25.5" text-anchor="middle" font-size="11" font-weight="700" fill="#111">' + q.y + "</text>";
-    }
+    if(showX) texts += '<text x="12" y="25.5" text-anchor="middle" font-size="11" font-weight="700" fill="#111">' + q.x + "</text>";
+    if(showY) texts += '<text x="34" y="25.5" text-anchor="middle" font-size="11" font-weight="700" fill="#111">' + q.y + "</text>";
     return '<svg class="cherry-svg" viewBox="0 0 46 32" aria-hidden="true">' +
       '<path d="M23 2 L12 12 M23 2 L34 12" stroke="#111" stroke-width="1.6" fill="none"/>' +
       '<circle cx="12" cy="21" r="8.5" fill="#fff" stroke="#111" stroke-width="1.6"/>' +
       '<circle cx="34" cy="21" r="8.5" fill="#fff" stroke="#111" stroke-width="1.6"/>' + texts + "</svg>";
   }
   function skProblemHTML(q, idx, showAnswers, withBtn){
+    // Steps 1-3 print the answer on the question sheet; step 4 leaves it blank.
+    var ansText = showAnswers ? q.ans : (skState.level <= 3 ? q.ans : "");
     var html = '<div class="problem">';
     if(skState.numbers) html += '<span class="num">' + (idx + 1) + "</span>";
-    html += '<span class="term"><span class="numval">' + q.a + "</span>" + (q.target === "a" ? skCherryHTML(q, showAnswers) : "") + "</span>";
-    html += "<span>" + (q.op === "add" ? "＋" : "−") + "</span>";
-    html += '<span class="term"><span class="numval">' + q.b + "</span>" + (q.target === "b" ? skCherryHTML(q, showAnswers) : "") + "</span>";
+    html += '<span class="term"><span class="numval">' + q.a + "</span></span>";
+    html += "<span>＋</span>";
+    html += '<span class="term"><span class="numval">' + q.b + "</span>" + skCherryHTML(q, showAnswers) + "</span>";
     html += "<span>＝</span>";
-    html += '<span class="term"><span class="box">' + (showAnswers ? q.ans : "") + "</span></span>";
+    html += '<span class="term"><span class="box">' + ansText + "</span></span>";
     if(withBtn) html += '<button type="button" class="regen-one" aria-label="' + (idx + 1) + '問目だけを作り直す">この問題だけ変える</button>';
     html += "</div>";
     return html;
@@ -10124,6 +10133,11 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     var digitClass = "digits-2";
     if(maxDigitUnits <= 6.6) digitClass = "digits-1";
     if(maxDigitUnits >= 8.4) digitClass = "digits-3";
+    // 15問（3列）・特大のときは、さくらんぼ図の横幅ぶん問題が広く、桁数だけの
+    // 判定では印刷時に3列目の答え欄が用紙の右端からはみ出して切れてしまう。
+    // この組み合わせだけ、印刷用の幅クラスを広い問題向け（digits-3）に寄せて
+    // シート内に収める。画面プレビューの大きさ（--pfs）は変えない。
+    if(cols === 3 && skState.size === 2) digitClass = "digits-3";
     var colW = 100 / cols - 8;
     var cap = cols === 1 ? 10.5 : (cols === 2 ? 7.4 : 5.4);
     var pfs = colW / maxUnits;
@@ -10156,34 +10170,28 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     return html;
   }
   function skExplain(q){
-    var targetNum = (q.op === "add" ? q.b : q.a);
-    return q.a + (q.op === "add" ? "＋" : "−") + q.b + "：" + targetNum + "を " + q.x + "と " + q.y + "に分けて " + q.ans;
+    return q.a + "＋" + q.b + "：" + q.b + "を " + q.x + "と " + q.y + "に分けて " + q.ans;
   }
   function skGuideHTML(sheet){
     var d = SK_LEVELS[skState.level - 1];
     var html = '<div class="sheet guide-sheet">';
     html += '<div class="guide-title">こたえと 支援のヒント｜さくらんぼ算</div>';
-    html += '<p style="margin:0">照合番号 ' + sheet.code + ' のプリントの支援ページです。段階' + skState.level + "「" + d.t + "」（例 " + d.ex + "）の問題です。こたえは、解答のプリントで、完成したさくらんぼ図（丸の中に分けた2数入り）と答えを示しています。</p>";
+    html += '<p style="margin:0">照合番号 ' + sheet.code + ' のプリントの支援ページです。ステップ' + skState.level + "「" + d.t + "」（例 " + d.ex + "）の問題です。こたえは、解答のプリントで、完成したさくらんぼ図（丸の中に分けた2数入り）と答えを示しています。</p>";
     html += "<h4>分け方と答えの一覧</h4><ol class=\"guide-list\">";
     for(var i = 0; i < sheet.problems.length; i++) html += "<li>" + skExplain(sheet.problems[i]) + "</li>";
     html += "</ol>";
     html += "<h4>考え方</h4><p>" + d.aim + "</p>";
     html += "<h4>声かけ例</h4><ul>";
-    if(d.op === "add"){
-      html += "<li>分け方で迷うときは ― 「はじめの数を10にするには、あといくつかな？」と聞いてから、その数で2つ目の数を分けるよう声をかけてください。</li>";
-      html += "<li>分けたあとは ― 「まず10をつくって、それから残りをたそう」と、順番を言葉にして確かめてください。</li>";
-    } else {
-      html += "<li>分け方で迷うときは ― 「まず10と残りに分けて、10から引いてみよう」と声をかけてください。</li>";
-      html += "<li>引いたあとは ― 「残った数と合わせるのを忘れていないかな？」と確かめてください。</li>";
-    }
-    html += "<li>つまずくときは、指や丸を10個並べて、10のかたまりを目で確かめてから書くと進めやすくなります。</li>";
+    html += "<li>分け方で迷うときは ― 「はじめの数を10にするには、あといくつかな？」と聞いてから、その数でうしろの数を分けるよう声をかけてください。</li>";
+    html += "<li>分けたあとは ― 「まず10をつくって、それから残りをたそう」と、順番を言葉にして確かめてください。</li>";
+    html += "<li>難しいときは、ステップを1つ戻して書く量を減らすか、指や丸を10個並べて、10のかたまりを目で確かめてから書くと進めやすくなります。</li>";
     html += "</ul>";
     html += '<div class="sheet-foot"><span>こつこつ療育プリント</span><span>こたえ</span></div>';
     html += "</div>";
     return html;
   }
   function skSig(sheet){
-    return sheet.problems.map(function(q){ return q.a + (q.op === "add" ? "+" : "-") + q.b; }).join("/");
+    return sheet.problems.map(function(q){ return q.a + "+" + q.b; }).join("/");
   }
   function renderSkPreview(){
     var wrap = document.getElementById("skSheets");
@@ -10208,20 +10216,20 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     renderSkPreview();
     var d = SK_LEVELS[skState.level - 1];
     var el = document.getElementById("skStatus");
-    if(el) el.textContent = "さくらんぼ算・段階" + skState.level + "「" + d.t + "」・1枚" + skState.count + "問 × " + skState.copies + "枚のプリントを作りました（通算" + skState.sheetNo + "回目）。問題はランダムです。";
+    if(el) el.textContent = "さくらんぼ算・ステップ" + skState.level + "「" + d.t + "」・1枚" + skState.count + "問 × " + skState.copies + "枚のプリントを作りました（通算" + skState.sheetNo + "回目）。問題はランダムです。";
     var hn = document.getElementById("skPreviewHeadNote");
-    if(hn) hn.textContent = "いま表示しているのは「さくらんぼ算・段階" + skState.level + "「" + d.t + "」・1枚" + skState.count + "問 × " + skState.copies + "枚」のプリントです。開いた時点で生成済みで、そのまま印刷できます。";
+    if(hn) hn.textContent = "いま表示しているのは「さくらんぼ算・ステップ" + skState.level + "「" + d.t + "」・1枚" + skState.count + "問 × " + skState.copies + "枚」のプリントです。開いた時点で生成済みで、そのまま印刷できます。";
   }
   function renderSkLevels(){
     var seg = document.getElementById("skLevelSeg");
     if(!seg) return;
     var html = "";
     for(var i = 0; i < SK_LEVELS.length; i++){
-      html += '<button type="button" data-sklevel="' + (i + 1) + '" aria-pressed="' + (skState.level === i + 1 ? "true" : "false") + '">段階' + (i + 1) + "<small>" + SK_LEVELS[i].t + "（" + SK_LEVELS[i].ex + "）・" + SK_LEVELS[i].grade + "</small></button>";
+      html += '<button type="button" data-sklevel="' + (i + 1) + '" aria-pressed="' + (skState.level === i + 1 ? "true" : "false") + '">ステップ' + (i + 1) + "<small>" + SK_LEVELS[i].t + "（" + SK_LEVELS[i].ex + "）・" + SK_LEVELS[i].grade + "</small></button>";
     }
     seg.innerHTML = html;
     var aim = document.getElementById("skLevelAim");
-    if(aim) aim.textContent = "段階" + skState.level + "「" + SK_LEVELS[skState.level - 1].t + "」のねらい：" + SK_LEVELS[skState.level - 1].aim;
+    if(aim) aim.textContent = "ステップ" + skState.level + "「" + SK_LEVELS[skState.level - 1].t + "」のねらい：" + SK_LEVELS[skState.level - 1].aim;
   }
   function skRegenOne(si, idx){
     var sheet = skState.sheetsData[si];

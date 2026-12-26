@@ -9,10 +9,10 @@ Cloudflare Workers Builds が push を検知して自動ビルド・自動デプ
 | パス | 内容 |
 |---|---|
 | `public/index.html` | 本体（単一HTML）。KV方式の現行公開版とバイト一致 |
-| `public/print/<slug>.html` | 教材別紹介ページ 28件 |
+| `public/print/<slug>.html` | 教材別紹介ページ 30件 |
 | `public/sitemap.xml` | サイトマップ（画像サイトマップ含む。現行Worker内蔵の生成内容と同一） |
 | `public/robots.txt` | 現行Workerの応答と同一 |
-| `assets-src/images/<slug>.png.b64` | 見本画像 28点の base64 テキスト（PNGバイナリはGitHub保存の都合でテキスト化） |
+| `assets-src/images/<slug>.png.b64` | 見本画像 30点の base64 テキスト（PNGバイナリはGitHub保存の都合でテキスト化） |
 | `build-restore-images.mjs` | ビルド時に `.b64` → `public/images/<slug>.png` へ復元するスクリプト |
 | `src/worker.js` | Google所有権確認ファイル2件だけに応答する Worker |
 | `wrangler.toml` | Worker名 `kotsukotsu-support-note`、assets binding、run_worker_first 設定 |
