@@ -1001,6 +1001,50 @@ body.view-sakuranbo #sakuranbo-maker{display:block}
   #skSheets .sk-sheet .problem:has(.regen-one){margin-bottom:26px}
 }
 
+/* ---------- sugu migi hidari (position / direction) sheets ---------- */
+body.view-sugu .home-only{display:none}
+body.view-sugu #maker,body.view-sugu #kotoba-maker,body.view-sugu #clock-maker,body.view-sugu #money-maker,body.view-sugu #count-maker,body.view-sugu #dots-maker,body.view-sugu #shapes-maker,body.view-sugu #nakama-maker,body.view-sugu #plan-maker,body.view-sugu #shop-maker,body.view-sugu #lines-maker,body.view-sugu #cont-maker,body.view-sugu #symbols-maker,body.view-sugu #matome-maker,body.view-sugu #sagasou-maker,body.view-sugu #miwake-maker,body.view-sugu #kazoe-maker,body.view-sugu #oboe-maker,body.view-sugu #tadoru-maker,body.view-sugu #utsusu-maker,body.view-sugu #mawashi-maker,body.view-sugu #machigai-maker,body.view-sugu #hanbun-maker,body.view-sugu #watasu-maker,body.view-sugu #hajime-maker,body.view-sugu #suuji-maker,body.view-sugu #onaji-kotoba-maker,body.view-sugu #sakuranbo-maker{display:none}
+#sugu-maker{display:none}
+body.view-sugu #sugu-maker{display:block}
+.sg-sheet{justify-content:flex-start}
+.sg-main{flex:1;display:flex;flex-direction:column;min-height:0}
+.sg-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}
+.sg-qs{flex:1;display:flex;flex-direction:column;min-height:0}
+.sg-q{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;border-bottom:2px dashed #cfd4da;padding:1.2% 0;min-height:0;min-width:0}
+.sg-q:last-child{border-bottom:0}
+.sg-qtext{font-weight:900;color:#111;line-height:1.5;letter-spacing:.03em;margin:0 0 1%;font-size:clamp(1.05rem,4.4cqw,1.65rem)}
+.sg-qtext .sg-qnum{display:inline-block;min-width:1.7em;color:#666}
+.sg-qtext .dir-migi{color:#1565c0}
+.sg-qtext .dir-hidari{color:#6a1b9a}
+.sg-row{display:flex;align-items:center;gap:6px}
+.sg-end-label{display:none;flex:0 0 2.9em;text-align:center;font-size:clamp(.78rem,3cqw,1rem);font-weight:700;color:#78909c;white-space:nowrap}
+.sg-sheet.show-ends .sg-end-label{display:block}
+.sg-cells{flex:1;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.sg-cell{display:flex;justify-content:center;align-items:center;padding:4px 0;position:relative}
+.sg-shape{width:clamp(44px,11.5cqw,66px);height:auto;display:block}
+.sg-shape .ln{fill:#fff;stroke:#263238;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.sg-cell.hint::after,.sg-sheet.show-ans .sg-cell.ans::after,.sg-sheet.sg-anssheet .sg-cell.ans::after{content:"";position:absolute;left:50%;top:50%;width:clamp(56px,14.5cqw,84px);height:clamp(56px,14.5cqw,84px);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
+.sg-cell.hint::after{border:4px solid rgba(216,67,21,.45)}
+.sg-sheet.show-ans .sg-cell.ans::after,.sg-sheet.sg-anssheet .sg-cell.ans::after{border:4px solid #c62828}
+.sg-arrow{position:absolute;left:0;top:-8px;width:100%;height:26px;pointer-events:none;overflow:visible}
+/* On narrow screens the fixed A4 ratio would squeeze the six questions
+   (text line + shape row each) into each other, so the on-screen preview
+   grows with its content. Print output keeps the fixed A4 page. */
+@media screen and (max-width:600px){
+  #sgSheets .sheet{aspect-ratio:auto}
+  #sgSheets .sg-q{flex:none}
+}
+@media print{
+  .sg-sheet{height:270mm}
+  .sg-qtext{font-size:13.5pt}
+  .sg-shape{width:21mm;height:21mm}
+  .sg-cell.hint::after,.sg-sheet.show-ans .sg-cell.ans::after,.sg-sheet.sg-anssheet .sg-cell.ans::after{width:26mm;height:26mm}
+  /* 画面で「こたえを表示」を押したまま印刷しても、子ども用シートに答えの○は出さない（例題の手がかりだけ出す） */
+  .sg-sheet.show-ans .sg-cell.ans::after{display:none}
+  .sg-cell.hint::after{display:block}
+  .sg-end-label{font-size:10.5pt}
+}
+
 /* ---------- in-page print view (fallback when a new tab cannot open) ---------- */
 #printView{display:none}
 body.printing .wrap > *:not(#printAreaWrap){display:none}
@@ -1045,7 +1089,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
   /* 5問=1枚を厳守: 2枚目以降のシートは必ず新しいページから始める
      （時計・ことば・お金など複数枚に分かれるプリントのずれ防止） */
   .sheet + .sheet{page-break-before:always;break-before:page}
-  .t-problem,.k-problem,.o-problem,.c-problem,.d-problem,.w-problem{page-break-inside:avoid;break-inside:avoid}
+  .t-problem,.k-problem,.o-problem,.c-problem,.d-problem,.w-problem,.sg-q{page-break-inside:avoid;break-inside:avoid}
   .sheet.focus .col{display:flex !important;gap:0;padding:0 4.5%}
   .sheet.focus .col + .col{border-left:2.5px dashed #8a8a8a}
   .sheet.nofold .col + .col{border-left:2.5px solid transparent}
@@ -1105,6 +1149,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <li><a href="#tadoru">たどろう（見て・探して・数える）</a></li>
         <li><a href="#utsusu">うつそう（見て・探して・数える）</a></li>
         <li><a href="#mawashi">くるっと まわして さがそう（見て・探して・数える）</a></li>
+        <li><a href="#sugu">すぐ みぎ？ すぐ ひだり？（見て・探して・数える）</a></li>
         <li><a href="#lines">線の点描写「せんを うつそう」</a></li>
         <li><a href="#continue">みほんの つづきを かこう</a></li>
         <li><a href="#machigai">おなじに なっているかな？（間違い探し）</a></li>
@@ -1179,6 +1224,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <li><a href="#tadoru" data-side="tadoru">たどろう（番号順に点を結ぶ）</a></li>
         <li><a href="#utsusu" data-side="utsusu">うつそう（見本を写す）</a></li>
         <li><a href="#mawashi" data-side="mawashi">まわして さがそう（形を回して探す）</a></li>
+        <li><a href="#sugu" data-side="sugu">すぐ みぎ？ すぐ ひだり？（位置・方向）</a></li>
       </ul>
     </nav>
   </aside>
@@ -2240,7 +2286,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </div>
     <div class="maker-page-head">
       <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
-      <p>「見て・探して・数える」の他のプリントは、<a href="#sagasou">さがそう</a>、<a href="#miwake">みわけよう</a>、<a href="#kazoe">かぞえよう</a>、<a href="#oboe">おぼえよう</a>、<a href="#tadoru">たどろう</a>、<a href="#utsusu">うつそう</a>、<a href="#mawashi">くるっと まわして さがそう</a>から作れます。</p>
+      <p>「見て・探して・数える」の他のプリントは、<a href="#sagasou">さがそう</a>、<a href="#miwake">みわけよう</a>、<a href="#kazoe">かぞえよう</a>、<a href="#oboe">おぼえよう</a>、<a href="#tadoru">たどろう</a>、<a href="#utsusu">うつそう</a>、<a href="#mawashi">くるっと まわして さがそう</a>、<a href="#sugu">すぐ みぎ？ すぐ ひだり？</a>から作れます。</p>
     </div>
     <h3>このプリントについて（対象・ねらい・使い方）</h3>
     <div class="maker-head">
@@ -2310,7 +2356,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </div>
     <div class="maker-page-head">
       <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
-      <p>「見て・探して・数える」の他のプリントは、<a href="#matome">まとめよう</a>、<a href="#miwake">みわけよう</a>、<a href="#kazoe">かぞえよう</a>、<a href="#oboe">おぼえよう</a>、<a href="#tadoru">たどろう</a>、<a href="#utsusu">うつそう</a>、<a href="#mawashi">くるっと まわして さがそう</a>から作れます。</p>
+      <p>「見て・探して・数える」の他のプリントは、<a href="#matome">まとめよう</a>、<a href="#miwake">みわけよう</a>、<a href="#kazoe">かぞえよう</a>、<a href="#oboe">おぼえよう</a>、<a href="#tadoru">たどろう</a>、<a href="#utsusu">うつそう</a>、<a href="#mawashi">くるっと まわして さがそう</a>、<a href="#sugu">すぐ みぎ？ すぐ ひだり？</a>から作れます。</p>
     </div>
     <h3>このプリントについて（対象・ねらい・使い方）</h3>
     <div class="maker-head">
@@ -2380,7 +2426,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </div>
     <div class="maker-page-head">
       <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
-      <p>「見て・探して・数える」の他のプリントは、<a href="#matome">まとめよう</a>、<a href="#sagasou">さがそう</a>、<a href="#kazoe">かぞえよう</a>、<a href="#oboe">おぼえよう</a>、<a href="#tadoru">たどろう</a>、<a href="#utsusu">うつそう</a>、<a href="#mawashi">くるっと まわして さがそう</a>から作れます。</p>
+      <p>「見て・探して・数える」の他のプリントは、<a href="#matome">まとめよう</a>、<a href="#sagasou">さがそう</a>、<a href="#kazoe">かぞえよう</a>、<a href="#oboe">おぼえよう</a>、<a href="#tadoru">たどろう</a>、<a href="#utsusu">うつそう</a>、<a href="#mawashi">くるっと まわして さがそう</a>、<a href="#sugu">すぐ みぎ？ すぐ ひだり？</a>から作れます。</p>
     </div>
     <h3>このプリントについて（対象・ねらい・使い方）</h3>
     <div class="maker-head">
@@ -2450,7 +2496,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </div>
     <div class="maker-page-head">
       <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
-      <p>「見て・探して・数える」の他のプリントは、<a href="#matome">まとめよう</a>、<a href="#sagasou">さがそう</a>、<a href="#miwake">みわけよう</a>、<a href="#oboe">おぼえよう</a>、<a href="#tadoru">たどろう</a>、<a href="#utsusu">うつそう</a>、<a href="#mawashi">くるっと まわして さがそう</a>から作れます。</p>
+      <p>「見て・探して・数える」の他のプリントは、<a href="#matome">まとめよう</a>、<a href="#sagasou">さがそう</a>、<a href="#miwake">みわけよう</a>、<a href="#oboe">おぼえよう</a>、<a href="#tadoru">たどろう</a>、<a href="#utsusu">うつそう</a>、<a href="#mawashi">くるっと まわして さがそう</a>、<a href="#sugu">すぐ みぎ？ すぐ ひだり？</a>から作れます。</p>
     </div>
     <h3>このプリントについて（対象・ねらい・使い方）</h3>
     <div class="maker-head">
@@ -2520,7 +2566,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </div>
     <div class="maker-page-head">
       <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
-      <p>「見て・探して・数える」の他のプリントは、<a href="#matome">まとめよう</a>、<a href="#sagasou">さがそう</a>、<a href="#miwake">みわけよう</a>、<a href="#kazoe">かぞえよう</a>、<a href="#tadoru">たどろう</a>、<a href="#utsusu">うつそう</a>、<a href="#mawashi">くるっと まわして さがそう</a>から作れます。</p>
+      <p>「見て・探して・数える」の他のプリントは、<a href="#matome">まとめよう</a>、<a href="#sagasou">さがそう</a>、<a href="#miwake">みわけよう</a>、<a href="#kazoe">かぞえよう</a>、<a href="#tadoru">たどろう</a>、<a href="#utsusu">うつそう</a>、<a href="#mawashi">くるっと まわして さがそう</a>、<a href="#sugu">すぐ みぎ？ すぐ ひだり？</a>から作れます。</p>
     </div>
     <h3>このプリントについて（対象・ねらい・使い方）</h3>
     <div class="maker-head">
@@ -2590,7 +2636,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </div>
     <div class="maker-page-head">
       <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
-      <p>「見て・探して・数える」の他のプリントは、<a href="#matome">まとめよう</a>、<a href="#sagasou">さがそう</a>、<a href="#miwake">みわけよう</a>、<a href="#kazoe">かぞえよう</a>、<a href="#oboe">おぼえよう</a>、<a href="#utsusu">うつそう</a>、<a href="#mawashi">くるっと まわして さがそう</a>から作れます。</p>
+      <p>「見て・探して・数える」の他のプリントは、<a href="#matome">まとめよう</a>、<a href="#sagasou">さがそう</a>、<a href="#miwake">みわけよう</a>、<a href="#kazoe">かぞえよう</a>、<a href="#oboe">おぼえよう</a>、<a href="#utsusu">うつそう</a>、<a href="#mawashi">くるっと まわして さがそう</a>、<a href="#sugu">すぐ みぎ？ すぐ ひだり？</a>から作れます。</p>
     </div>
     <h3>このプリントについて（対象・ねらい・使い方）</h3>
     <div class="maker-head">
@@ -2660,7 +2706,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </div>
     <div class="maker-page-head">
       <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
-      <p>「見て・探して・数える」の他のプリントは、<a href="#matome">まとめよう</a>、<a href="#sagasou">さがそう</a>、<a href="#miwake">みわけよう</a>、<a href="#kazoe">かぞえよう</a>、<a href="#oboe">おぼえよう</a>、<a href="#tadoru">たどろう</a>、<a href="#mawashi">くるっと まわして さがそう</a>から作れます。</p>
+      <p>「見て・探して・数える」の他のプリントは、<a href="#matome">まとめよう</a>、<a href="#sagasou">さがそう</a>、<a href="#miwake">みわけよう</a>、<a href="#kazoe">かぞえよう</a>、<a href="#oboe">おぼえよう</a>、<a href="#tadoru">たどろう</a>、<a href="#mawashi">くるっと まわして さがそう</a>、<a href="#sugu">すぐ みぎ？ すぐ ひだり？</a>から作れます。</p>
     </div>
     <h3>このプリントについて（対象・ねらい・使い方）</h3>
     <div class="maker-head">
@@ -2730,7 +2776,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </div>
     <div class="maker-page-head">
       <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
-      <p>「見て・探して・数える」の他のプリントは、<a href="#matome">まとめよう</a>、<a href="#sagasou">さがそう</a>、<a href="#miwake">みわけよう</a>、<a href="#kazoe">かぞえよう</a>、<a href="#oboe">おぼえよう</a>、<a href="#tadoru">たどろう</a>、<a href="#utsusu">うつそう</a>から作れます。</p>
+      <p>「見て・探して・数える」の他のプリントは、<a href="#matome">まとめよう</a>、<a href="#sagasou">さがそう</a>、<a href="#miwake">みわけよう</a>、<a href="#kazoe">かぞえよう</a>、<a href="#oboe">おぼえよう</a>、<a href="#tadoru">たどろう</a>、<a href="#utsusu">うつそう</a>、<a href="#sugu">すぐ みぎ？ すぐ ひだり？</a>から作れます。</p>
     </div>
     <h3>このプリントについて（対象・ねらい・使い方）</h3>
     <div class="maker-head">
@@ -2740,6 +2786,73 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <tr><th>段階</th><td>A入門＝4マスの形で、回転は右・左の90度だけ、B基本＝5マスの形で、180度も使い、選択肢に左右を裏返した形が1つ入ります、C挑戦＝6マスの形で、Bと同じ条件、の3段階です。正解は必ず1つだけです。段階名は画面だけに表示され、プリント用紙には印刷されません。</td></tr>
         <tr><th>使い方</th><td>左の見本を頭の中で回して、重なる選択肢の番号に丸をつけます。つまずくときは、下の切り取り帯の見本を切り離して、実際に手で回して重ねて確かめられます。丸付けでは、各シート下の折りたたみ式の解答、または解答プリント（照合番号が問題と一致）で、正解の番号と回し方を確かめられます。</td></tr>
         <tr><th>用紙</th><td>A4縦向き、1枚に3問です。マスの大きさは段階で決まっていて（Aは1マス約9.9mm、B・Cは約8.1mm）、見本・選択肢・切り取り帯のすべてで同じ大きさです。形の外周だけ太い線、内側のマスの線は細い線で描かれています。</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="print-area" id="sugu-maker" aria-labelledby="sugu-h">
+    <h2 id="sugu-h">すぐ みぎ？ すぐ ひだり？｜図形のすぐ右・すぐ左を答えるプリントを作る（見て・探して・数える／位置・方向）</h2>
+    <p class="section-lead" style="margin-bottom:12px">4つの図形（まる・さんかく・しかく・ほし）の並びを見て、「○○の すぐ みぎ」「○○の すぐ ひだり」の図形に○をつけるプリントです。1枚は例題1問＋練習5問で、例題は固定です（さんかくの すぐ ひだり、答えは ほし）。練習の並びと問題は作るたびにランダムに変わり、1枚の中で同じ並びは繰り返しません。みぎを聞く問題とひだりを聞く問題は、1枚の中で3問と2問に分かれます（どちらが3問かはランダムです）。段階分けはありません。表示中のプリントが、そのまま印刷されます。シートごとに照合番号（4けたの数字）が付き、解答とはその番号で照らし合わせられます。</p>
+    <div class="maker">
+      <div class="maker-body">
+        <div class="controls-col">
+          <div class="controls">
+            <fieldset>
+              <legend>作る枚数</legend>
+              <div class="seg" id="sgCopySeg" role="group" aria-label="すぐ みぎ？ すぐ ひだり？の作る枚数">
+                <button type="button" data-sgcopies="1" aria-pressed="true">1枚</button>
+                <button type="button" data-sgcopies="5" aria-pressed="false">5枚</button>
+                <button type="button" data-sgcopies="10" aria-pressed="false">10枚</button>
+              </div>
+              <p class="hint">1枚は例題1問＋練習5問です。枚数ごとに、図形の並びと問題が変わります。</p>
+            </fieldset>
+            <fieldset>
+              <legend>表示・印刷</legend>
+              <div class="toggles" id="sgToggleGroup">
+                <button type="button" data-sgtoggle="showEnds" aria-pressed="false">ひだり・みぎの目印</button>
+                <button type="button" data-sgtoggle="showAns" aria-pressed="false">こたえを表示</button>
+                <button type="button" data-sgtoggle="withAns" aria-pressed="false">解答つきで印刷する</button>
+              </div>
+              <p class="hint">「ひだり・みぎの目印」をオンにすると、各問の図形の行の両端に「ひだり」「みぎ」の目印が出ます（はじめはオフです）。オンのときは印刷にも目印が出ます。「こたえを表示」は画面で答えを確かめるためのもので、オンのまま印刷しても、子ども用シートに答えの○は出ません。「解答つきで印刷する」をオンにすると、「問題をPDFで開く」で印刷したときに、末尾に解答（照合番号つき）と支援のヒントが付きます。画面の解答は、各シートの下の折りたたみからも見られます。</p>
+            </fieldset>
+          </div>
+        </div>
+        <div class="preview-col">
+          <div class="preview-head">
+            <h3>こういうふうにプリントされます</h3>
+            <p id="sgPreviewHeadNote">開いた時点で、すでにランダム生成したプリントを表示しています。A4縦・なまえ・日付欄つきで、白黒印刷でも読める形です。</p>
+          </div>
+          <div class="sheets" id="sgSheets" aria-label="すぐ みぎ？ すぐ ひだり？プリントのプレビュー"></div>
+          <p class="status" id="sgStatus" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="sgRegenBtn">作り直す</button>
+          </div>
+          <div class="print-actions" role="group" aria-label="すぐ みぎ？ すぐ ひだり？プリントをPDFで開く・印刷">
+            <button type="button" class="pa-q" id="sgPrintQ">問題をPDFで開く<small>別タブで開いて印刷・保存</small></button>
+            <button type="button" class="pa-a" id="sgPrintA">解答をPDFで開く<small>先生・保護者用</small></button>
+            <button type="button" class="pa-both" id="sgPrintBoth">問題と解答を開く<small>まとめて両方</small></button>
+          </div>
+          <p class="hint">ボタンを押すと印刷用のページが新しいタブで開きます。開かない環境では、このページ内に印刷用表示を出します。解答には、各問の答え（答えの図形と「左から○番目」）と、取り組み方・支援の工夫が入ります。</p>
+          <div class="mobile-printbar">
+            <button type="button" class="pa-q" data-sgprint="q">問題をPDFで開く</button>
+            <button type="button" class="pa-a" data-sgprint="a">解答をPDFで開く</button>
+            <button type="button" class="pa-both" data-sgprint="both">両方開く</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="maker-page-head">
+      <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
+      <p>「見て・探して・数える」の他のプリントは、<a href="#matome">まとめよう</a>、<a href="#sagasou">さがそう</a>、<a href="#miwake">みわけよう</a>、<a href="#kazoe">かぞえよう</a>、<a href="#oboe">おぼえよう</a>、<a href="#tadoru">たどろう</a>、<a href="#utsusu">うつそう</a>、<a href="#mawashi">くるっと まわして さがそう</a>から作れます。</p>
+    </div>
+    <h3>このプリントについて（対象・ねらい・使い方）</h3>
+    <div class="maker-head">
+      <table class="meta">
+        <tr><th>対象</th><td>左右（みぎ・ひだり）の言葉と、図形の並びの中での位置関係を確かめる練習をしているお子さん（放課後等デイサービス、特別支援学級・学校、ご家庭での学習を想定しています）</td></tr>
+        <tr><th>ねらい</th><td>基準の図形を見つけて、そのすぐ隣（みぎ／ひだり）の図形を答えること。紙面を見る本人の左右で考える力と、並びの中の位置を捉える力が育ちます。対面の左右は扱いません。</td></tr>
+        <tr><th>使い方</th><td>まず例題（さんかくの すぐ ひだり）で進め方を確認します。基準の図形を指さしてから、聞かれた方向の隣へ指を移して、その図形に○をつけます。書くことが難しければ、指さしやシールで答えても構いません。上の設定で作る枚数を選ぶと、プレビューがその場で変わります。丸付けでは、各シート下の折りたたみ式の解答、または解答プリント（照合番号が問題と一致）で確かめられます。</td></tr>
+        <tr><th>支援</th><td>「ひだり・みぎの目印」をオンにすると、各問の行の両端に「ひだり」「みぎ」と出ます（印刷にも出ます）。左右の理解が難しいときは、片方の方向に絞って練習したり、机の左右に目印を置いたりします。詳しくは解答に付く支援のヒントのページもご覧ください。</td></tr>
+        <tr><th>用紙</th><td>A4縦向き、1枚に例題1問＋練習5問です。図形は白黒の線画です。方向の言葉（みぎ／ひだり）は色分けしていますが、文字そのもので判別できるので、白黒印刷でも使えます。プリント用紙には、学年や段階名は印刷されません。</td></tr>
       </table>
     </div>
   </section>
@@ -3667,7 +3780,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
 
   <section id="categories" class="home-only" aria-labelledby="cat-h">
     <h2 id="cat-h">教材一覧</h2>
-    <p class="section-lead">計算プリントと、さくらんぼ算プリント、ことばプリント「うえ？した？」、短文読解プリント「だれが わたす？」、ひらがなプリント「はじめの もじは？」「おなじ ことばは どれ？」（いずれも国語）、時計の読み方プリント、お金の数え方・計算プリント、数を数えるプリント（いずれも数・量）、点描写プリント、線の点描写プリント、みほんの つづきを かこうプリント、間違い探しプリント「おなじに なっているかな？」、線対称プリント「はんぶんを かこう」、数字の点つなぎプリント「すうじを つなごう」、同じもの探しプリント（いずれも図形・空間）、仲間分けプリント（仲間分け）、記号探しプリント（注意力）、見て・探して・数えるプリント8つ（まとめよう・さがそう・みわけよう・かぞえよう・おぼえよう・たどろう・うつそう・くるっと まわして さがそう）が使えます。</p>
+    <p class="section-lead">計算プリントと、さくらんぼ算プリント、ことばプリント「うえ？した？」、短文読解プリント「だれが わたす？」、ひらがなプリント「はじめの もじは？」「おなじ ことばは どれ？」（いずれも国語）、時計の読み方プリント、お金の数え方・計算プリント、数を数えるプリント（いずれも数・量）、点描写プリント、線の点描写プリント、みほんの つづきを かこうプリント、間違い探しプリント「おなじに なっているかな？」、線対称プリント「はんぶんを かこう」、数字の点つなぎプリント「すうじを つなごう」、同じもの探しプリント（いずれも図形・空間）、仲間分けプリント（仲間分け）、記号探しプリント（注意力）、見て・探して・数えるプリント9つ（まとめよう・さがそう・みわけよう・かぞえよう・おぼえよう・たどろう・うつそう・くるっと まわして さがそう・すぐ みぎ？ すぐ ひだり？）が使えます。</p>
     <div class="mat-list">
       <a class="mat-row" href="#groups">
         <span class="mat-thumbs"><img class="mat-thumb" src="/images/tashizan-hikizan.png" alt="足し算・引き算プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"><img class="mat-thumb" src="/images/kakezan.png" alt="かけ算（九九）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"><img class="mat-thumb" src="/images/hosu.png" alt="補数「あといくつで10・5」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
@@ -3837,6 +3950,12 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <span class="desc">左の見本（マスを辺でつないだ形）を裏返さずに頭の中で回して、選択肢のうちどれとぴったり重なるかを探し、番号に丸をつけるプリントです。1枚に3問入りで、下には見本を原寸で切り取れる切り取り帯が付いています。A入門＝4マス・回転は左右90度だけ、B基本＝5マス・180度もあり選択肢に裏返した形が1つ、C挑戦＝6マス・Bと同じ条件、の3段階で、正解は必ず1つだけです。形と並びは作るたびにランダムに変わります。作る枚数（1／5／10枚）が選べて、解答（正解の番号と回し方）つきです。問題ごとに照合番号が付きます。</span>
         <span class="state">利用できます</span>
       </a>
+      <a class="mat-row" href="#sugu">
+        <span class="mat-thumbs"><img class="mat-thumb" src="/images/sugu-migi-hidari.png" alt="「すぐ みぎ？ すぐ ひだり？」（見て・探して・数える）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+        <span class="name">すぐ みぎ？ すぐ ひだり？（見て・探して・数える／位置・方向／自動生成）</span>
+        <span class="desc">4つの図形（まる・さんかく・しかく・ほし）の並びを見て、「○○の すぐ みぎ」「○○の すぐ ひだり」の図形に○をつけるプリントです。1枚は例題1問＋練習5問で、並びと問題は作るたびにランダムに変わり、1枚の中で同じ並びは繰り返しません。みぎとひだりの問題は1枚の中で3問と2問に分かれます。段階分けはなく、作る枚数（1／5／10枚）が選べて、行の両端の「ひだり・みぎ」の目印の表示も切り替えられます。解答（答えと「左から○番目」）と支援のヒントつきです。シートごとに照合番号が付きます。</span>
+        <span class="state">利用できます</span>
+      </a>
       <div class="mat-row">
         <span class="name">ことば・読み書き（そのほか）</span>
         <span class="desc">ひらがな、カタカナ、ことば集めなど。</span>
@@ -3972,7 +4091,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </details>
     <details>
       <summary>「見て・探して・数える」とは、どんなプリントですか。</summary>
-      <p>見て探す力と数える力を育てる8つのプリントのセットです。「まとめよう」は星を決まった数ずつ丸で囲んで組数と総数を書く課題、「さがそう」は見本と同じ形を全部丸で囲む課題、「みわけよう」は見本と同じ向きの矢印を全部丸で囲む課題、「かぞえよう」は形ごとの数を数えて枠に書く課題、「おぼえよう」は黒丸の場所を覚えて見本を隠してから同じ場所に丸を描く課題、「たどろう」は番号順に点を線で結ぶ課題、「うつそう」は左の見本を見て右の同じ場所に形を描く課題、「くるっと まわして さがそう」は見本を裏返さずに頭の中で回して、選択肢から重なる形を探す課題です。どのプリントも段階はA入門・B基本・C挑戦の3段階で、作る枚数（1／5／10枚）が選べます。段階名（A・B・C）は画面にだけ表示され、プリント用紙には印刷されません。問題ごとに短い照合番号が付いていて、問題と解答は同じ番号で照らし合わせられます。解答は、画面では折りたたみ式（先生・保護者用）で見られるほか、印刷の末尾に付けるかどうかも選べます。児童用の画面・印刷には、答えや選んでいる総数は表示されません。教材一覧の「まとめよう」「さがそう」「みわけよう」「かぞえよう」「おぼえよう」「たどろう」「うつそう」「くるっと まわして さがそう」から開けます。支援するときの要点は、初めは1行だけ見せて残りを紙で隠すこと、丸付けでは見落としと、別のものへの印（間違い）を分けて確認すること、「おぼえよう」では見本を隠す前に見る時間をしっかり確保すること、「うつそう」などの模写では線のゆがみは問わないこと、「くるっと まわして さがそう」でつまずいたら、切り取り帯の見本を切り離して実際に手で回して確かめることです。</p>
+      <p>見て探す力と数える力を育てる9つのプリントのセットです。「まとめよう」は星を決まった数ずつ丸で囲んで組数と総数を書く課題、「さがそう」は見本と同じ形を全部丸で囲む課題、「みわけよう」は見本と同じ向きの矢印を全部丸で囲む課題、「かぞえよう」は形ごとの数を数えて枠に書く課題、「おぼえよう」は黒丸の場所を覚えて見本を隠してから同じ場所に丸を描く課題、「たどろう」は番号順に点を線で結ぶ課題、「うつそう」は左の見本を見て右の同じ場所に形を描く課題、「くるっと まわして さがそう」は見本を裏返さずに頭の中で回して、選択肢から重なる形を探す課題、「すぐ みぎ？ すぐ ひだり？」は4つの図形の並びを見て、指定した図形のすぐ右・すぐ左の図形に丸をつける課題（位置・方向）です。「すぐ みぎ？ すぐ ひだり？」以外のプリントは段階がA入門・B基本・C挑戦の3段階で、どのプリントも作る枚数（1／5／10枚）が選べます。段階名（A・B・C）は画面にだけ表示され、プリント用紙には印刷されません。問題ごとに短い照合番号が付いていて、問題と解答は同じ番号で照らし合わせられます。解答は、画面では折りたたみ式（先生・保護者用）で見られるほか、印刷の末尾に付けるかどうかも選べます。児童用の画面・印刷には、答えや選んでいる総数は表示されません。教材一覧の「まとめよう」「さがそう」「みわけよう」「かぞえよう」「おぼえよう」「たどろう」「うつそう」「くるっと まわして さがそう」「すぐ みぎ？ すぐ ひだり？」から開けます。支援するときの要点は、初めは1行だけ見せて残りを紙で隠すこと、丸付けでは見落としと、別のものへの印（間違い）を分けて確認すること、「おぼえよう」では見本を隠す前に見る時間をしっかり確保すること、「うつそう」などの模写では線のゆがみは問わないこと、「くるっと まわして さがそう」でつまずいたら、切り取り帯の見本を切り離して実際に手で回して確かめることです。</p>
     </details>
     <details>
       <summary>「まとめよう」とは、どんなプリントですか。</summary>
@@ -4001,6 +4120,10 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     <details>
       <summary>「くるっと まわして さがそう」とは、どんなプリントですか。</summary>
       <p>左の見本（マスを辺でつないだ形）を、裏返さずに頭の中で回して、右の3つの選択肢のうちどれとぴったり重なるかを探し、番号に丸をつけるプリントです（心の中での回転の課題）。1枚に3問入りで、段階は、A入門＝4マスの形で回転は右・左の90度だけ、B基本＝5マスの形で180度も使い選択肢に左右を裏返した形が1つ入る、C挑戦＝6マスの形でBと同じ条件、の3段階です。回しても重ならない形や、裏返さないと重ならない形が選択肢に入っていて、正解は必ず1つだけです。用紙の下には切り取り帯があり、3問分の見本が見本・選択肢と同じ大きさ（Aは1マス約9.9mm、B・Cは約8.1mm）で並んでいるので、切り離して実際に手で回して重ねて確かめることもできます。解答には、正解の番号と回し方（右90°／左90°／180°）が入ります。プリント用紙には段階名も学年も印刷されません。</p>
+    </details>
+    <details>
+      <summary>「すぐ みぎ？ すぐ ひだり？」とは、どんなプリントですか。</summary>
+      <p>4つの図形（まる・さんかく・しかく・ほし）の並びを見て、「○○の すぐ みぎ」「○○の すぐ ひだり」の図形に丸をつける、「見て・探して・数える」の位置・方向のプリントです。1枚は例題1問＋練習5問で、例題は固定です（さんかくの すぐ ひだり、答えは ほし。答えに薄い丸と矢印の手がかりが付いています）。練習の並びと問題は作るたびにランダムに変わり、1枚の中で同じ並びは繰り返しません。みぎを聞く問題とひだりを聞く問題は、1枚の中で3問と2問に分かれます（どちらが3問かはランダムです）。答えは聞かれた方向の隣で必ず1つに決まります。段階分けはありません。各問の行の両端に出る「ひだり・みぎ」の目印は、ボタンで表示・非表示を切り替えられ、はじめは非表示です（表示したときは印刷にも出ます）。作る枚数（1／5／10枚）が選べて、解答つきです。解答には、各問の答え（答えの図形と「左から○番目」）と、取り組み方・支援の工夫が入ります。シートごとに4けたの照合番号が付きます。教材一覧の「すぐ みぎ？ すぐ ひだり？」から開けます。プリント用紙には学年は印刷されません。紙面を見る本人の左右を扱い、対面の左右は扱いません。</p>
     </details>
     <details>
       <summary>解答だけを印刷できますか。</summary>
@@ -4074,6 +4197,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <li><a href="#tadoru">たどろう（見て・探して・数える）</a></li>
         <li><a href="#utsusu">うつそう（見て・探して・数える）</a></li>
         <li><a href="#mawashi">くるっと まわして さがそう（見て・探して・数える）</a></li>
+        <li><a href="#sugu">すぐ みぎ？ すぐ ひだり？（見て・探して・数える）</a></li>
         <li><a href="#lines">線の点描写「せんを うつそう」</a></li>
         <li><a href="#continue">みほんの つづきを かこう</a></li>
         <li><a href="#machigai">おなじに なっているかな？（間違い探し）</a></li>
@@ -4598,13 +4722,14 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     ".hb-sheet{justify-content:flex-start}.hb-main{flex:1;display:flex;flex-direction:column;min-height:0}.hb-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.4%;font-size:clamp(1rem,4cqw,1.45rem)}.hb-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:0 5%;min-height:0}.hb-q{display:flex;flex-direction:column;border-bottom:2px dashed #cfd4da;padding:2% 0 2.4%;min-height:0;min-width:0}.hb-q:nth-last-child(-n+2){border-bottom:0}.hb-qnum{font-weight:900;color:#111;font-size:clamp(.9rem,3.4cqw,1.2rem);line-height:1.3;margin-bottom:1%}.hb-q svg{width:100%;height:auto;display:block}",
     ".su-sheet{justify-content:flex-start}.su-main{flex:1;display:flex;flex-direction:column;min-height:0}.su-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}.su-fig{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}.su-fig svg{width:100%;height:auto;max-height:100%;display:block}",
     ".gr-svg{display:block;width:100%;height:auto}",
+    ".sg-sheet{justify-content:flex-start}.sg-main{flex:1;display:flex;flex-direction:column;min-height:0}.sg-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}.sg-qs{flex:1;display:flex;flex-direction:column;min-height:0}.sg-q{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;border-bottom:2px dashed #cfd4da;padding:1.2% 0;min-height:0;min-width:0}.sg-q:last-child{border-bottom:0}.sg-qtext{font-weight:900;color:#111;line-height:1.5;letter-spacing:.03em;margin:0 0 1%;font-size:clamp(1.05rem,4.4cqw,1.65rem)}.sg-qtext .sg-qnum{display:inline-block;min-width:1.7em;color:#666}.sg-qtext .dir-migi{color:#1565c0}.sg-qtext .dir-hidari{color:#6a1b9a}.sg-row{display:flex;align-items:center;gap:6px}.sg-end-label{display:none;flex:0 0 2.9em;text-align:center;font-size:clamp(.78rem,3cqw,1rem);font-weight:700;color:#78909c;white-space:nowrap}.sg-sheet.show-ends .sg-end-label{display:block}.sg-cells{flex:1;display:grid;grid-template-columns:repeat(4,1fr);position:relative}.sg-cell{display:flex;justify-content:center;align-items:center;padding:4px 0;position:relative}.sg-shape{width:clamp(44px,11.5cqw,66px);height:auto;display:block}.sg-shape .ln{fill:#fff;stroke:#263238;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}.sg-cell.hint::after,.sg-sheet.show-ans .sg-cell.ans::after,.sg-sheet.sg-anssheet .sg-cell.ans::after{content:'';position:absolute;left:50%;top:50%;width:clamp(56px,14.5cqw,84px);height:clamp(56px,14.5cqw,84px);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}.sg-cell.hint::after{border:4px solid rgba(216,67,21,.45)}.sg-sheet.show-ans .sg-cell.ans::after,.sg-sheet.sg-anssheet .sg-cell.ans::after{border:4px solid #c62828}.sg-arrow{position:absolute;left:0;top:-8px;width:100%;height:26px;pointer-events:none;overflow:visible}@media screen and (max-width:600px){.sg-sheet{aspect-ratio:auto}.sg-q{flex:none}}",
     "@page{size:A4 portrait;margin:12mm}",
     "@media print{",
     "body{background:#fff}",
     ".toolbar{display:none}",
     ".sheet{border:0;box-shadow:none;width:100%;height:270mm;aspect-ratio:auto;padding:4mm 2mm 2mm 6mm;margin:0;overflow:hidden;page-break-after:auto;break-after:auto;page-break-inside:avoid;break-inside:avoid}",
     ".sheet + .sheet{page-break-before:always;break-before:page}",
-    ".t-problem,.k-problem,.o-problem,.c-problem,.d-problem,.f-problem,.n-problem,.w-problem,.vs-uprob{page-break-inside:avoid;break-inside:avoid}",
+    ".t-problem,.k-problem,.o-problem,.c-problem,.d-problem,.f-problem,.n-problem,.w-problem,.vs-uprob,.sg-q{page-break-inside:avoid;break-inside:avoid}",
     ".cols-1 .problem{font-size:31pt}.cols-1.digits-3 .problem{font-size:29pt}",
     ".cols-2 .problem{font-size:24pt}.cols-2.digits-3 .problem{font-size:20pt}.cols-2.digits-1 .problem{font-size:27pt}",
     ".cols-3 .problem{font-size:18pt}.cols-3.digits-3 .problem{font-size:15.5pt}.cols-3.digits-1 .problem{font-size:20pt}",
@@ -4628,6 +4753,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     ".vs-inst{font-size:16pt}.vs-fill{font-size:17pt}.vs-ansline{font-size:16pt}.vs-note{font-size:11.5pt}",
     ".ok-sheet .ok-q{gap:3%}.ok-sheet .ok-qno{min-width:1.9em}.ok-sheet .ok-sample{font-size:4.9cqw;letter-spacing:.08em;padding:.26em .42em .26em .5em}.ok-sheet .ok-choice{font-size:4.5cqw;letter-spacing:.08em;padding:.2em .24em .2em .32em}",
     ".gr-svg{width:174mm;height:auto}",
+    ".sg-qtext{font-size:13.5pt}.sg-shape{width:21mm;height:21mm}.sg-cell.hint::after,.sg-sheet.show-ans .sg-cell.ans::after,.sg-sheet.sg-anssheet .sg-cell.ans::after{width:26mm;height:26mm}.sg-sheet.show-ans .sg-cell.ans::after{display:none}.sg-cell.hint::after{display:block}.sg-end-label{font-size:10.5pt}",
     ".p-scenario{font-size:16.5pt}.p-sec-title{font-size:16pt}.p-est-row{font-size:15.5pt}.p-table th{font-size:12pt}.p-table td.p-order{font-size:15pt}.p-judge .p-opt{font-size:17pt}.p-change-q{font-size:14.5pt}",
     ".s-intro{font-size:16pt}.s-sec-title{font-size:15.5pt}.s-group-label{font-size:12pt}.s-item{font-size:15pt}.s-reasons .s-item{font-size:13.5pt}.s-amount-row{font-size:16pt}.s-judge .s-opt{font-size:16.5pt}.s-note{font-size:11pt}",
     ".t-clock{width:24%;max-width:150px}",
@@ -10986,6 +11112,170 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
   for(var oki = 0; oki < okmb.length; oki++) okmb[oki].addEventListener("click", function(){ okOpenPrint(this.getAttribute("data-okprint")); });
   // ==== end onaji kotoba ====
 
+  // ==== sugu migi hidari (mite / sagashite / kazoeru - position & direction) ====
+  // 生成ロジックは単体版（sugu-migi-hidari.html）の GEN 区間をそのまま移植したもの。
+  // 既存メーカーの変数と名前が重ならないようクロージャの中に置いているが、ロジック自体は変更していない。
+  var SG_GEN = (function(){
+  // === GEN START ===
+  const SHAPES=["maru","sankaku","shikaku","hoshi"];
+  const NAMES={maru:"まる",sankaku:"さんかく",shikaku:"しかく",hoshi:"ほし"};
+  function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  // 答えの位置が4か所に均等に散るよう、基準の位置に重みをつける。
+  // みぎを聞くとき基準は左寄り3か所（重み .2/.3/.5）、ひだりはその鏡。
+  function pickBaseIdx(dir){
+    const r=Math.random();
+    if(dir==="migi"){return r<0.2?0:(r<0.5?1:2);}
+    return r<0.5?1:(r<0.8?2:3);
+  }
+  function makeQuestion(dir){
+    const order=shuffle(SHAPES);
+    const baseIdx=pickBaseIdx(dir);
+    const ansIdx=dir==="migi"?baseIdx+1:baseIdx-1;
+    return {order:order,base:order[baseIdx],baseIdx:baseIdx,dir:dir,answer:order[ansIdx],ansIdx:ansIdx};
+  }
+  function makeSheet(){
+    const three=Math.random()<0.5?"migi":"hidari";
+    const other=three==="migi"?"hidari":"migi";
+    const dirs=shuffle([three,three,three,other,other]); // 方向は3問と2問に配分
+    const used=new Set(),qs=[];
+    for(let i=0;i<5;i++){
+      let q=null,tries=0;
+      do{q=makeQuestion(dirs[i]);tries++;}while(used.has(q.order.join(","))&&tries<60);
+      used.add(q.order.join(","));
+      qs.push(q);
+    }
+    return {questions:qs,code:1000+Math.floor(Math.random()*9000)};
+  }
+  // 例題は固定：さんかくの すぐ ひだり（答えは ほし）。答えに薄い○と矢印の手がかりを付ける。
+  const EXAMPLE={order:["maru","hoshi","sankaku","shikaku"],base:"sankaku",baseIdx:2,dir:"hidari",answer:"hoshi",ansIdx:1};
+  // === GEN END ===
+    return { SHAPES:SHAPES, NAMES:NAMES, makeSheet:makeSheet, EXAMPLE:EXAMPLE };
+  })();
+  var SG_NAMES = SG_GEN.NAMES;
+  var SG_INNER = {
+    maru:'<circle class="ln" cx="50" cy="50" r="39"/>',
+    sankaku:'<polygon class="ln" points="50,11 90,85 10,85"/>',
+    shikaku:'<rect class="ln" x="13" y="13" width="74" height="74" rx="4"/>',
+    hoshi:'<polygon class="ln" points="50,8 59.9,36.4 89.9,37 66,55.2 74.7,84 50,66.8 25.3,84 34,55.2 10.1,37 40.1,36.4"/>'
+  };
+  function sgShapeSVG(key){ return '<svg class="sg-shape" viewBox="0 0 100 100" aria-label="' + SG_NAMES[key] + '">' + SG_INNER[key] + '</svg>'; }
+  function sgDirWord(d){ return d === "migi" ? "みぎ" : "ひだり"; }
+  function sgRowHTML(q, isExample){
+    var cells = "", i;
+    for(i = 0; i < q.order.length; i++){
+      var cls = "sg-cell";
+      if(isExample && i === q.ansIdx) cls += " hint";
+      if(!isExample && i === q.ansIdx) cls += " ans";
+      cells += '<div class="' + cls + '">' + sgShapeSVG(q.order[i]) + '</div>';
+    }
+    var arrow = "";
+    if(isExample){
+      var x1 = q.baseIdx * 100 + 50, x2 = q.ansIdx * 100 + 50;
+      arrow = '<svg class="sg-arrow" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true">'
+        + '<defs><marker id="sgah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d84315"/></marker></defs>'
+        + '<path d="M' + x1 + ',20 Q' + ((x1 + x2) / 2) + ',2 ' + x2 + ',20" fill="none" stroke="#d84315" stroke-width="2.5" marker-end="url(#sgah)"/></svg>';
+    }
+    return '<div class="sg-row"><div class="sg-end-label">ひだり</div><div class="sg-cells">' + arrow + cells + '</div><div class="sg-end-label">みぎ</div></div>';
+  }
+  function sgQTextHTML(num, q){
+    return '<p class="sg-qtext"><span class="sg-qnum">' + num + '</span>' + SG_NAMES[q.base] + 'の すぐ <span class="dir-' + q.dir + '">' + sgDirWord(q.dir) + '</span>は？</p>';
+  }
+  var sgState = { copies:1, withAns:false, showAns:false, showEnds:false, sheetsData:[], lastSig:"", sheetNo:0 };
+  function sgSheetHTML(sheet, showAnswers, forPrint){
+    var cls = "sheet sg-sheet";
+    if(showAnswers) cls += " sg-anssheet";
+    else if(sgState.showAns && !forPrint) cls += " show-ans";
+    if(sgState.showEnds) cls += " show-ends";
+    var html = '<div class="' + cls + '">';
+    html += vsHeadHTML("すぐ みぎ？ すぐ ひだり？", sheet.code, showAnswers);
+    html += '<div class="sg-main">';
+    html += '<p class="sg-inst">かみを みて、すぐ となりの かたちに ○を つけよう。</p>';
+    html += '<div class="sg-qs">';
+    html += '<div class="sg-q">' + sgQTextHTML("れい", SG_GEN.EXAMPLE) + sgRowHTML(SG_GEN.EXAMPLE, true) + '</div>';
+    for(var i = 0; i < sheet.questions.length; i++){
+      html += '<div class="sg-q">' + sgQTextHTML(String(i + 1), sheet.questions[i]) + sgRowHTML(sheet.questions[i], false) + '</div>';
+    }
+    html += '</div></div>';
+    html += vsFootHTML(showAnswers);
+    html += '</div>';
+    return html;
+  }
+  function sgGuideHTML(sheet){
+    var html = '<div class="sheet guide-sheet">';
+    html += '<div class="guide-title">こたえと 支援のヒント（先生・保護者用）</div>';
+    html += '<p style="margin:0">照合番号 ' + sheet.code + ' のプリントの解答です。各問の答えは「基準の図形の すぐ みぎ／ひだり → 答え（左から○番目）」の形で示しています。</p>';
+    html += '<ol class="guide-list">';
+    for(var i = 0; i < sheet.questions.length; i++){
+      var q = sheet.questions[i];
+      html += '<li>' + SG_NAMES[q.base] + 'の すぐ ' + sgDirWord(q.dir) + ' → ' + SG_NAMES[q.answer] + '（左から' + (q.ansIdx + 1) + '番目）</li>';
+    }
+    html += '</ol>';
+    html += '<h4>取り組み方</h4><p>まず「まる・さんかく・しかく・ほし」の呼び方を確認します。紙を同じ向きで見て、基準の図形を指さしてから隣へ移ります。書くことが難しければ、指さしやシールで答えても構いません。</p>';
+    html += '<h4>支援の工夫</h4><p>必要に応じて例題の矢印や、机の左右に置いた目印を使います。左右の理解が難しいときは、片方の方向に絞って練習します。読む負担を減らしたい場合は、支援者が指示を読み上げます。本課題では紙面を見る本人の左右を扱い、対面の左右は扱いません。</p>';
+    html += '<div class="sheet-foot"><span>こつこつ療育プリント</span><span>こたえ</span></div>';
+    html += '</div>';
+    return html;
+  }
+  function sgSig(sheet){
+    return sheet.code + ":" + sheet.questions.map(function(q){ return q.order.join(",") + ">" + q.dir; }).join("/");
+  }
+  function renderSgPreview(){
+    var wrap = document.getElementById("sgSheets");
+    if(!wrap) return;
+    var html = "";
+    for(var i = 0; i < sgState.sheetsData.length; i++){
+      html += sgSheetHTML(sgState.sheetsData[i], false);
+      html += '<details class="vs-ans"><summary>こたえを見る（先生・保護者用）｜照合番号 ' + sgState.sheetsData[i].code + '</summary>' + sgSheetHTML(sgState.sheetsData[i], true) + sgGuideHTML(sgState.sheetsData[i]) + '</details>';
+    }
+    wrap.innerHTML = html;
+  }
+  function generateSg(){
+    var tries = 0, sig = "";
+    do {
+      sgState.sheetsData = [];
+      for(var s = 0; s < sgState.copies; s++) sgState.sheetsData.push(SG_GEN.makeSheet());
+      sig = sgState.sheetsData.map(sgSig).join("/");
+      tries++;
+    } while(sig === sgState.lastSig && tries < 10);
+    sgState.lastSig = sig;
+    sgState.sheetNo++;
+    renderSgPreview();
+    var el = document.getElementById("sgStatus");
+    if(el) el.textContent = "すぐ みぎ？ すぐ ひだり？・" + sgState.copies + "枚のプリントを作りました（通算" + sgState.sheetNo + "回目）。図形の並びと問題はランダムです。";
+    var hn = document.getElementById("sgPreviewHeadNote");
+    if(hn) hn.textContent = "いま表示しているのは「すぐ みぎ？ すぐ ひだり？」・" + sgState.copies + "枚のプリントです。開いた時点で生成済みで、そのまま印刷できます。";
+  }
+  function sgSheetsFor(kind){
+    var q = "", a = "", i;
+    for(i = 0; i < sgState.sheetsData.length; i++){
+      q += sgSheetHTML(sgState.sheetsData[i], false, true);
+      a += sgSheetHTML(sgState.sheetsData[i], true) + sgGuideHTML(sgState.sheetsData[i]);
+    }
+    if(kind === "a") return a;
+    if(kind === "both") return q + a;
+    return sgState.withAns ? q + a : q;
+  }
+  function sgOpenPrint(kind){ vsPrintDoc("すぐ みぎ？ すぐ ひだり？プリント（" + KIND_LABEL[kind] + "）", sgSheetsFor(kind), kind); }
+  vsSeg("sgCopySeg", "data-sgcopies", function(v){ sgState.copies = parseInt(v, 10); generateSg(); });
+  var sgTgEl = document.getElementById("sgToggleGroup");
+  if(sgTgEl) sgTgEl.addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if(!btn) return;
+    var k = btn.getAttribute("data-sgtoggle");
+    sgState[k] = !sgState[k];
+    btn.setAttribute("aria-pressed", sgState[k] ? "true" : "false");
+    if(k !== "withAns") renderSgPreview();
+  });
+  var sgRegenEl = document.getElementById("sgRegenBtn");
+  if(sgRegenEl) sgRegenEl.addEventListener("click", generateSg);
+  var sgQ = document.getElementById("sgPrintQ"), sgA = document.getElementById("sgPrintA"), sgB = document.getElementById("sgPrintBoth");
+  if(sgQ) sgQ.addEventListener("click", function(){ sgOpenPrint("q"); });
+  if(sgA) sgA.addEventListener("click", function(){ sgOpenPrint("a"); });
+  if(sgB) sgB.addEventListener("click", function(){ sgOpenPrint("both"); });
+  var sgmb = document.querySelectorAll("[data-sgprint]");
+  for(var sgi = 0; sgi < sgmb.length; sgi++) sgmb[sgi].addEventListener("click", function(){ sgOpenPrint(this.getAttribute("data-sgprint")); });
+  // ==== end sugu migi hidari ====
+
   // ==== end mite / sagashite / kazoeru package ====
 
   // ---- page routing: home (entrance) / group pages (2 stages each) / all-in-one ----
@@ -11014,6 +11304,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     var isTadoru = (h === "#tadoru" || h === "#tadoru-maker");
     var isUtsusu = (h === "#utsusu" || h === "#utsusu-maker");
     var isMawashi = (h === "#mawashi" || h === "#mawashi-maker");
+    var isSugu = (h === "#sugu" || h === "#sugu-migi-hidari" || h === "#sugu-maker");
     var isMachigai = (h === "#machigai" || h === "#machigai-maker");
     var isHanbun = (h === "#hanbun" || h === "#hanbun-maker");
     var isWatasu = (h === "#watasu" || h === "#watasu-maker");
@@ -11034,6 +11325,9 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     } else if(isMawashi){
       key = "mawashi";
       state.view = "mawashi";
+    } else if(isSugu){
+      key = "sugu";
+      state.view = "sugu";
     } else if(isMachigai){
       key = "machigai";
       state.view = "machigai";
@@ -11116,7 +11410,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     }
     entering = (key !== currentRouteKey);
     document.body.classList.toggle("view-home", state.view === "home");
-    document.body.classList.toggle("view-maker", state.view !== "home" && state.view !== "kotoba" && state.view !== "clock" && state.view !== "money" && state.view !== "count" && state.view !== "plan" && state.view !== "dots" && state.view !== "shop" && state.view !== "shapes" && state.view !== "nakama" && state.view !== "lines" && state.view !== "cont" && state.view !== "symbols" && state.view !== "matome" && state.view !== "sagasou" && state.view !== "miwake" && state.view !== "kazoe" && state.view !== "oboe" && state.view !== "tadoru" && state.view !== "utsusu" && state.view !== "mawashi" && state.view !== "machigai" && state.view !== "hanbun" && state.view !== "watasu" && state.view !== "hajime" && state.view !== "onaji-kotoba" && state.view !== "suuji" && state.view !== "sakuranbo");
+    document.body.classList.toggle("view-maker", state.view !== "home" && state.view !== "kotoba" && state.view !== "clock" && state.view !== "money" && state.view !== "count" && state.view !== "plan" && state.view !== "dots" && state.view !== "shop" && state.view !== "shapes" && state.view !== "nakama" && state.view !== "lines" && state.view !== "cont" && state.view !== "symbols" && state.view !== "matome" && state.view !== "sagasou" && state.view !== "miwake" && state.view !== "kazoe" && state.view !== "oboe" && state.view !== "tadoru" && state.view !== "utsusu" && state.view !== "mawashi" && state.view !== "machigai" && state.view !== "hanbun" && state.view !== "watasu" && state.view !== "hajime" && state.view !== "onaji-kotoba" && state.view !== "suuji" && state.view !== "sakuranbo" && state.view !== "sugu");
     document.body.classList.toggle("view-kotoba", state.view === "kotoba");
     document.body.classList.toggle("view-clock", state.view === "clock");
     document.body.classList.toggle("view-money", state.view === "money");
@@ -11144,6 +11438,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     document.body.classList.toggle("view-onaji-kotoba", state.view === "onaji-kotoba");
     document.body.classList.toggle("view-suuji", state.view === "suuji");
     document.body.classList.toggle("view-sakuranbo", state.view === "sakuranbo");
+    document.body.classList.toggle("view-sugu", state.view === "sugu");
     if(window.__updateSide) window.__updateSide();
     if(state.view === "oboe"){
       document.getElementById("crumb").innerHTML = '<a href="#top">トップ</a> ＞ 見て・探して・数える ＞ おぼえよう';
@@ -11201,6 +11496,20 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         }, 0);
       } else {
         renderGrPreview();
+      }
+      currentRouteKey = key;
+      return;
+    }
+    if(state.view === "sugu"){
+      document.getElementById("crumb").innerHTML = '<a href="#top">トップ</a> ＞ 見て・探して・数える ＞ すぐ みぎ？ すぐ ひだり？';
+      if(entering){
+        generateSg();
+        setTimeout(function(){
+          var sg2 = document.getElementById("sugu-maker");
+          if(sg2) sg2.scrollIntoView({ block:"start" });
+        }, 0);
+      } else {
+        renderSgPreview();
       }
       currentRouteKey = key;
       return;
@@ -11672,6 +11981,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
   generateDw();
   generateHj();
   generateOk();
+  generateSg();
   applyRoute();
 })();
 </script>
@@ -11703,7 +12013,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     ["view-matome","matome"],["view-sagasou","sagasou"],
     ["view-miwake","miwake"],["view-kazoe","kazoe"],
     ["view-oboe","oboe"],["view-tadoru","tadoru"],["view-utsusu","utsusu"],
-    ["view-mawashi","mawashi"],
+    ["view-mawashi","mawashi"],["view-sugu","sugu"],
     ["view-machigai","machigai"],
     ["view-hanbun","hanbun"],
     ["view-watasu","watasu"],
