@@ -594,6 +594,58 @@ body.view-home #plan-maker,body.view-maker #plan-maker,body.view-kotoba #plan-ma
   .guide-sheet:has(.p-table) p,.guide-sheet:has(.p-table) li{font-size:9.5pt;line-height:1.5}
   .guide-sheet:has(.p-table) .p-table th,.guide-sheet:has(.p-table) .p-table td{padding:3px 6px;font-size:9.5pt}
 }
+/* ---------- fixed-scene plan sheets (kimatta bamen, pf-) ---------- */
+#plan-maker .controls.pf-fixed-mode .p-flex-ctl{display:none}
+.pf-sheet{justify-content:flex-start;gap:2.2%}
+.pf-scenario{font-weight:700;color:#111;line-height:1.8;letter-spacing:.02em;margin:0;
+  font-size:clamp(1rem,4.1cqw,1.5rem)}
+.pf-question{background:#fff8e1;border:2.5px solid #ffb300;border-radius:10px;text-align:center;
+  font-weight:900;color:#111;padding:1.8% 3%;line-height:1.4;font-size:clamp(1.05rem,4.4cqw,1.65rem)}
+.pf-sec{margin:0}
+.pf-sec-title{font-weight:900;color:#111;line-height:1.4;margin:0 0 1.2%;
+  font-size:clamp(1rem,4.2cqw,1.55rem)}
+.pf-sec-title .pf-no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border:2.5px solid #111;border-radius:50%;
+  font-size:.82em;margin-right:.35em;vertical-align:.08em}
+.pf-lead{font-weight:700;color:#111;line-height:1.6;margin:0 0 1.2%;font-size:clamp(.9rem,3.5cqw,1.2rem)}
+.pf-est{display:grid;gap:2.5%}
+.pf-est-row{display:flex;align-items:flex-end;gap:.6em;font-weight:900;color:#111;line-height:1.4;
+  font-size:clamp(.98rem,4cqw,1.5rem)}
+.pf-est-row .pf-task{flex:1 1 auto}
+.pf-write{display:inline-block;width:5.2em;border-bottom:2.5px solid #555;height:1.2em;vertical-align:bottom}
+.pf-band{width:100%;height:auto;display:block}
+.pf-table{width:100%;border-collapse:collapse;color:#111}
+.pf-table th,.pf-table td{border:2px solid #111;padding:1.4% 2%;text-align:left;vertical-align:middle}
+.pf-table th{font-weight:900;font-size:clamp(.85rem,3.4cqw,1.15rem);background:#f0f0f0;text-align:center}
+.pf-table td{height:2.9em}
+.pf-table td.pf-num{width:2.4em;text-align:center;font-weight:900;color:#333;font-size:clamp(1rem,4cqw,1.4rem)}
+.pf-table th.pf-time{width:24%}
+.pf-table .pf-hint{color:#b0bec5}
+.pf-judge{display:flex;gap:6%;margin:1% 0 2%}
+.pf-judge .pf-opt{flex:1 1 0;text-align:center;border:2.5px solid #111;border-radius:12px;padding:2.2% 0;
+  font-weight:900;color:#111;font-size:clamp(1.05rem,4.4cqw,1.65rem);line-height:1.3}
+.pf-change-q{font-weight:900;color:#111;font-size:clamp(.95rem,3.8cqw,1.4rem);margin:0 0 1%}
+.pf-line{border-bottom:2px solid #999;height:2.1em}
+.pf-line + .pf-line{margin-top:.4em}
+.pf-miniband{width:100%;height:auto;display:block;margin:2px 0}
+@media print{
+  .pf-sheet{height:270mm;gap:1.4%}
+  .pf-scenario{font-size:12.5pt;line-height:1.6}
+  .pf-question{font-size:14pt;padding:1.2% 3%}
+  .pf-sec-title{font-size:13pt;margin-bottom:.8%}
+  .pf-lead{font-size:11pt;margin-bottom:.8%}
+  .pf-est{gap:5px}
+  .pf-est-row{font-size:13pt}
+  .pf-sheet .pf-table th{font-size:11pt;padding:1% 2%;white-space:nowrap;line-height:1.35}
+  .pf-sheet .pf-table td{height:1.7em;padding:1% 2%;line-height:1.35}
+  .pf-sheet .pf-table td.pf-num{font-size:13pt}
+  .pf-judge{margin:.5% 0 1%}
+  .pf-judge .pf-opt{font-size:14.5pt;padding:1.4% 0}
+  .pf-change-q{font-size:13pt}
+  .pf-line{height:1.8em}
+  .guide-sheet:has(.pf-miniband){gap:6px}
+  .guide-sheet:has(.pf-miniband) h4{font-size:11.5pt;line-height:1.3;margin:4px 0 2px}
+  .guide-sheet:has(.pf-miniband) p,.guide-sheet:has(.pf-miniband) li{font-size:10.5pt;line-height:1.65}
+}
 /* On narrow screens the fixed A4 ratio would clip the lower part of the
    plan sheets (the child sheet around question 3, the guide sheet at the
    bottom), so the on-screen preview grows with its content, like the
@@ -1045,6 +1097,50 @@ body.view-sugu #sugu-maker{display:block}
   .sg-end-label{font-size:10.5pt}
 }
 
+/* ---------- ookii kazu (suu / ryou - kazu no daishou) sheets ---------- */
+body.view-ookii-kazu .home-only{display:none}
+body.view-ookii-kazu #maker,body.view-ookii-kazu #kotoba-maker,body.view-ookii-kazu #clock-maker,body.view-ookii-kazu #money-maker,body.view-ookii-kazu #count-maker,body.view-ookii-kazu #dots-maker,body.view-ookii-kazu #shapes-maker,body.view-ookii-kazu #nakama-maker,body.view-ookii-kazu #plan-maker,body.view-ookii-kazu #shop-maker,body.view-ookii-kazu #lines-maker,body.view-ookii-kazu #cont-maker,body.view-ookii-kazu #symbols-maker,body.view-ookii-kazu #matome-maker,body.view-ookii-kazu #sagasou-maker,body.view-ookii-kazu #miwake-maker,body.view-ookii-kazu #kazoe-maker,body.view-ookii-kazu #oboe-maker,body.view-ookii-kazu #tadoru-maker,body.view-ookii-kazu #utsusu-maker,body.view-ookii-kazu #mawashi-maker,body.view-ookii-kazu #machigai-maker,body.view-ookii-kazu #hanbun-maker,body.view-ookii-kazu #watasu-maker,body.view-ookii-kazu #hajime-maker,body.view-ookii-kazu #suuji-maker,body.view-ookii-kazu #onaji-kotoba-maker,body.view-ookii-kazu #sakuranbo-maker,body.view-ookii-kazu #sugu-maker{display:none}
+#ookii-kazu-maker{display:none}
+body.view-ookii-kazu #ookii-kazu-maker{display:block}
+#okzTypeSeg button:disabled{opacity:.38;cursor:not-allowed}
+.okz-sheet{justify-content:flex-start}
+.okz-brand{font-size:clamp(.8rem,3cqw,.95rem);color:#455a64;letter-spacing:.15em;font-weight:700;margin-bottom:1%}
+.okz-main{flex:1;display:flex;flex-direction:column;min-height:0}
+.okz-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}
+.okz-example{background:#f4f4f4;border:1.5px solid #b0bec5;border-radius:8px;padding:1.2% 2%;margin:0 0 1%}
+.okz-ex-lbl{font-weight:900;color:#111;font-size:clamp(.85rem,3.2cqw,1.05rem);margin-bottom:.5%}
+.okz-qs{flex:1;display:flex;flex-direction:column;min-height:0}
+.okz-q{flex:1 1 0;display:flex;align-items:center;gap:3%;border-bottom:2px dashed #cfd4da;padding:1% 0;min-height:0;min-width:0}
+.okz-q:last-child{border-bottom:0}
+.okz-qno{flex:none;min-width:1.8em;font-weight:900;color:#666;font-size:clamp(.95rem,3.8cqw,1.35rem);text-align:center}
+.okz-nums{flex:1;display:grid;gap:2.5%;min-width:0}
+.okz-nums.n3{grid-template-columns:repeat(3,1fr)}
+.okz-nums.n4{grid-template-columns:repeat(4,1fr)}
+.okz-cell{display:flex;justify-content:center;align-items:center;position:relative;padding:1% 0}
+.okz-num{display:flex;justify-content:center;align-items:center;width:clamp(52px,13.5cqw,76px);height:clamp(52px,13.5cqw,76px);border:3px solid #263238;border-radius:12px;font-size:clamp(1.6rem,6.8cqw,2.4rem);font-weight:900;background:#fff;color:#111;line-height:1}
+.okz-nums.n4 .okz-num{width:clamp(44px,11.5cqw,64px);height:clamp(44px,11.5cqw,64px);font-size:clamp(1.35rem,5.8cqw,2rem)}
+.okz-cell.hint::after,.okz-sheet.show-ans .okz-cell.ans::after,.okz-sheet.okz-anssheet .okz-cell.ans::after{content:"";position:absolute;left:50%;top:50%;width:clamp(64px,16.5cqw,92px);height:clamp(64px,16.5cqw,92px);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
+.okz-nums.n4 .okz-cell.hint::after,.okz-nums.n4 .okz-cell.ans::after{width:clamp(54px,14cqw,78px);height:clamp(54px,14cqw,78px)}
+.okz-cell.hint::after{border:4px solid rgba(216,67,21,.45)}
+.okz-sheet.show-ans .okz-cell.ans::after,.okz-sheet.okz-anssheet .okz-cell.ans::after{border:4px solid #c62828}
+/* On narrow screens the fixed A4 ratio would squeeze the example box and
+   the five questions into each other, so the on-screen preview grows with
+   its content. Print output keeps the fixed A4 page. */
+@media screen and (max-width:600px){
+  #okzSheets .sheet{aspect-ratio:auto}
+  #okzSheets .okz-q{flex:none}
+}
+@media print{
+  .okz-sheet{height:270mm}
+  .okz-num{width:23mm;height:23mm;font-size:19pt;border-width:2.5px}
+  .okz-nums.n4 .okz-num{width:19.5mm;height:19.5mm;font-size:16.5pt}
+  .okz-cell.hint::after,.okz-sheet.show-ans .okz-cell.ans::after,.okz-sheet.okz-anssheet .okz-cell.ans::after{width:27.5mm;height:27.5mm}
+  .okz-nums.n4 .okz-cell.hint::after,.okz-nums.n4 .okz-cell.ans::after{width:23.5mm;height:23.5mm}
+  /* 画面で「こたえを表示」を押したまま印刷しても、子ども用シートに答えの○は出さない（例題の手がかりだけ出す） */
+  .okz-sheet.show-ans .okz-cell.ans::after{display:none}
+  .okz-cell.hint::after{display:block}
+}
+
 /* ---------- in-page print view (fallback when a new tab cannot open) ---------- */
 #printView{display:none}
 body.printing .wrap > *:not(#printAreaWrap){display:none}
@@ -1137,6 +1233,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <li><a href="#clock">時計の読み方</a></li>
         <li><a href="#money">お金の数え方・計算</a></li>
         <li><a href="#count">数を数える（1〜20）</a></li>
+        <li><a href="#ookii-kazu">おおきい かずは どれ？</a></li>
         <li><a href="#dots">点描写「てんを うつそう」</a></li>
         <li><a href="#shapes">同じもの探し「おなじ かたちを さがそう」</a></li>
         <li><a href="#nakama">仲間分け「なかまを さがそう」</a></li>
@@ -1190,6 +1287,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <li><a href="#clock" data-side="clock">時計の読み方</a></li>
         <li><a href="#money" data-side="money">お金の数え方・計算</a></li>
         <li><a href="#count" data-side="count">数を数える（1〜20）</a></li>
+        <li><a href="#ookii-kazu" data-side="ookii-kazu">おおきい かずは どれ？</a></li>
       </ul>
       <p class="side-cat">生活・自立</p>
       <ul>
@@ -1815,6 +1913,99 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
       <li>集中が続きにくいときは、まず1枚（5問）から始めてください。10問・15問は5問ずつの枚数に分かれるので、1枚ずつ渡せます。</li>
       <li>「10マス枠で表示」は、どの段階でもオン・オフできます。バラバラ配置で数えられるようになったら、枠をオフにして同じ数を数えるなど、同じ段階の中で見せ方を変える使い方もできます。</li>
     </ul>
+    <nav class="pager" aria-label="前後の教材">
+      <a href="#money">← お金の数え方・計算</a>
+      <a href="#top" class="pager-mid">トップ（教材一覧）に戻る</a>
+      <a href="#ookii-kazu">おおきい かずは どれ？ →</a>
+    </nav>
+  </section>
+
+  <section class="print-area" id="ookii-kazu-maker" aria-labelledby="ookii-kazu-h">
+    <h2 id="ookii-kazu-h">おおきい かずは どれ？｜数の大小を答えるプリントを作る（数・量）</h2>
+    <p class="section-lead" style="margin-bottom:12px">1〜10の数を3つ（または4つ）並べて、聞かれた条件（いちばん おおきい／いちばん ちいさい／まんなか／2ばんめに おおきい）に合う数に○をつけるプリントです。1枚は例題1問＋練習5問で、例題は聞き方・個数ごとに固定です。練習の並びは作るたびにランダムに変わり、1行の中の数はすべて異なり、答えは条件で必ず1つに決まります。「まんなか」は並んだ位置ではなく、大きさの順番での真ん中で、数の個数が3つのときだけ選べます。段階分けはありません。表示中のプリントが、そのまま印刷されます。シートごとに照合番号（4けたの数字）が付き、解答とはその番号で照らし合わせられます。</p>
+    <div class="maker">
+      <div class="maker-body">
+        <div class="controls-col">
+          <div class="controls">
+            <fieldset>
+              <legend>きく こと</legend>
+              <div class="seg" id="okzTypeSeg" role="group" aria-label="おおきい かずは どれ？の聞き方">
+                <button type="button" data-okztype="ookii" aria-pressed="true">いちばん おおきい</button>
+                <button type="button" data-okztype="chiisai" aria-pressed="false">いちばん ちいさい</button>
+                <button type="button" data-okztype="mannaka" id="okzMannakaBtn" aria-pressed="false">まんなか</button>
+                <button type="button" data-okztype="niban" aria-pressed="false">2ばんめに おおきい</button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>すうじの かず</legend>
+              <div class="seg" id="okzCountSeg" role="group" aria-label="おおきい かずは どれ？の数の個数">
+                <button type="button" data-okzcount="3" aria-pressed="true">3つ</button>
+                <button type="button" data-okzcount="4" aria-pressed="false">4つ</button>
+              </div>
+              <p class="hint">まんなかは 3つの ときだけ選べます。4つを選ぶと「まんなか」は選べなくなり、選んでいた場合は「いちばん おおきい」に自動で切り替わります。</p>
+            </fieldset>
+            <fieldset>
+              <legend>作る枚数</legend>
+              <div class="seg" id="okzCopySeg" role="group" aria-label="おおきい かずは どれ？の作る枚数">
+                <button type="button" data-okzcopies="1" aria-pressed="true">1枚</button>
+                <button type="button" data-okzcopies="5" aria-pressed="false">5枚</button>
+                <button type="button" data-okzcopies="10" aria-pressed="false">10枚</button>
+              </div>
+              <p class="hint">1枚は例題1問＋練習5問です。枚数ごとに、数の並びが変わります。</p>
+            </fieldset>
+            <fieldset>
+              <legend>表示・印刷</legend>
+              <div class="toggles" id="okzToggleGroup">
+                <button type="button" data-okztoggle="showAns" aria-pressed="false">こたえを表示（先生用）</button>
+                <button type="button" data-okztoggle="withAns" aria-pressed="false">解答つきで印刷する</button>
+              </div>
+              <p class="hint">「こたえを表示」は画面で答えを確かめるためのもので、オンのまま印刷しても、子ども用シートに答えの○は出ません（例題の手がかりの○だけ出ます）。「解答つきで印刷する」をオンにすると、「問題をPDFで開く」で印刷したときに、末尾に解答（照合番号つき）と支援のヒントが付きます。画面の解答は、各シートの下の折りたたみからも見られます。</p>
+            </fieldset>
+          </div>
+        </div>
+        <div class="preview-col">
+          <div class="preview-head">
+            <h3>こういうふうにプリントされます</h3>
+            <p id="okzPreviewHeadNote">開いた時点で、すでにランダム生成したプリントを表示しています。A4縦・なまえ・日付欄つきで、白黒印刷でも読める形です。</p>
+          </div>
+          <div class="sheets" id="okzSheets" aria-label="おおきい かずは どれ？プリントのプレビュー"></div>
+          <p class="status" id="okzStatus" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="okzRegenBtn">つくりなおす</button>
+          </div>
+          <div class="print-actions" role="group" aria-label="おおきい かずは どれ？プリントをPDFで開く・印刷">
+            <button type="button" class="pa-q" id="okzPrintQ">問題をPDFで開く<small>別タブで開いて印刷・保存</small></button>
+            <button type="button" class="pa-a" id="okzPrintA">解答をPDFで開く<small>先生・保護者用</small></button>
+            <button type="button" class="pa-both" id="okzPrintBoth">問題と解答を開く<small>まとめて両方</small></button>
+          </div>
+          <p class="hint">ボタンを押すと印刷用のページが新しいタブで開きます。開かない環境では、このページ内に印刷用表示を出します。解答には、照合番号つきで各問の答え（答えの数と「左から○番目」、例題分も）と、取り組み方・支援の工夫が入ります。</p>
+          <div class="mobile-printbar">
+            <button type="button" class="pa-q" data-okzprint="q">問題をPDFで開く</button>
+            <button type="button" class="pa-a" data-okzprint="a">解答をPDFで開く</button>
+            <button type="button" class="pa-both" data-okzprint="both">両方開く</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="maker-page-head">
+      <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
+      <p>同じ数・量のプリントは、<a href="#count">数を数える（1〜20）</a>、<a href="#money">お金の数え方・計算</a>、<a href="#clock">時計の読み方</a>からも作れます。</p>
+    </div>
+    <h3>このプリントについて（対象・ねらい・使い方）</h3>
+    <div class="maker-head">
+      <table class="meta">
+        <tr><th>対象</th><td>1〜10の数の大小を比べる練習をしているお子さん（放課後等デイサービス、特別支援学級・学校、ご家庭での学習を想定しています）</td></tr>
+        <tr><th>ねらい</th><td>並んだ3つ（または4つ）の数から、聞かれた条件（いちばん大きい・いちばん小さい・まんなか・2ばんめに大きい）に合う数を選ぶことを通して、1〜10の数の大小関係をつかむ</td></tr>
+        <tr><th>使い方</th><td>まず例題でやり方を確認します。並んだ数を見比べて、聞かれた条件に合う数に○をつけます。書くことが難しければ、指さしやシールで答えても構いません。上の設定で聞き方・数の個数・作る枚数を選ぶと、プレビューがその場で変わります。丸付けでは、各シート下の折りたたみ式の解答、または解答プリント（照合番号が問題と一致）で確かめられます。</td></tr>
+        <tr><th>用紙</th><td>A4縦向き、1枚に例題1問＋練習5問です。数は大きな枠の中の数字で示し、白黒印刷でも読めるよう黒を基調にしています。プリント用紙には、学年は印刷されません。</td></tr>
+        <tr><th>つまずきへの対応</th><td>聞き方に合わせて手がかりを変えます。「いちばん おおきい」では数の並び（1〜10）を別紙に示し、後ろの数ほど大きいことを確認します。「いちばん ちいさい」では、前の数ほど小さいことを確認します。「まんなか」は並んだ位置ではなく大きさの順番での真ん中なので、3つの数を小さい順に並べ替える練習を先にすると分かりやすくなります。「2ばんめに おおきい」では、まず一番大きい数を見つけて印をつけ、その次に大きい数を探す手順で取り組みます。難しければ、おはじき等を同じ間隔で並べ、量の差を確かめます。数の比較が安定するまでは、同数の問題は加えません。詳しくは解答に付く支援のヒントのページもご覧ください。</td></tr>
+      </table>
+    </div>
+    <nav class="pager" aria-label="前後の教材">
+      <a href="#count">← 数を数える（1〜20）</a>
+      <a href="#top" class="pager-mid">トップ（教材一覧）に戻る</a>
+      <a href="#dots">点描写「てんを うつそう」 →</a>
+    </nav>
   </section>
 
   <section class="print-area" id="dots-maker" aria-labelledby="dots-h">
@@ -1916,6 +2107,11 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
       <li>集中が続きにくいときは、まず1枚（4問）から始めてください。8問・12問は4問ずつの枚数に分かれるので、1枚ずつ渡せます。</li>
       <li>右のわくの薄い点は位置の目印です。見本の点がある場所の目印に重ねて、大きく点を書きます。書き終わったら、見本と1行ずつ見比べて確かめる習慣につなげられます。</li>
     </ul>
+    <nav class="pager" aria-label="前後の教材">
+      <a href="#ookii-kazu">← おおきい かずは どれ？</a>
+      <a href="#top" class="pager-mid">トップ（教材一覧）に戻る</a>
+      <a href="#shapes">同じもの探し「おなじ かたちを さがそう」 →</a>
+    </nav>
   </section>
 
   <section class="print-area" id="shapes-maker" aria-labelledby="shapes-h">
@@ -3599,6 +3795,13 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <div class="controls-col">
           <div class="controls">
             <fieldset>
+              <legend>シートの種類</legend>
+              <div class="seg" id="pKindSeg" role="group" aria-label="シートの種類">
+                <button type="button" data-pkind="flex" aria-pressed="true">変えられる シート</button>
+                <button type="button" data-pkind="fixed" aria-pressed="false">決まった 場面（4じ→5じ）</button>
+              </div>
+            </fieldset>
+            <fieldset class="p-flex-ctl">
               <legend>帰宅時刻（はじまり）</legend>
               <div class="seg" id="pArrSeg" role="group" aria-label="帰宅時刻">
                 <button type="button" data-parr="930" aria-pressed="false">ごご3じ30ふん</button>
@@ -3606,7 +3809,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
                 <button type="button" data-parr="990" aria-pressed="false">ごご4じ30ふん</button>
               </div>
             </fieldset>
-            <fieldset>
+            <fieldset class="p-flex-ctl">
               <legend>出発時刻（おわり）</legend>
               <div class="seg" id="pDepSeg" role="group" aria-label="出発時刻">
                 <button type="button" data-pdep="1020" aria-pressed="true">ごご5じ</button>
@@ -3615,7 +3818,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
               </div>
               <p class="hint">やることを終える期限は、出発の5分前です。最後の5分は「でかける よゆう」として、時間の帯でも区切って示します。使える時間が短くなりすぎる組み合わせでは、出発時刻を自動で調整します。</p>
             </fieldset>
-            <fieldset>
+            <fieldset class="p-flex-ctl">
               <legend>目標のあそび時間</legend>
               <div class="seg" id="pPlaySeg" role="group" aria-label="目標のあそび時間">
                 <button type="button" data-pplay="10" aria-pressed="false">10ぷん</button>
@@ -3624,7 +3827,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
               </div>
               <p class="hint">シナリオ文の「すきな あそびも ○ぷん できるかな？」と、支援者用ページの計画例に反映されます。</p>
             </fieldset>
-            <fieldset>
+            <fieldset class="p-flex-ctl">
               <legend>見やすさ・支援の工夫</legend>
               <div class="toggles" id="pToggleGroup">
                 <button type="button" data-ptoggle="name" aria-pressed="true">なまえ欄</button>
@@ -3677,6 +3880,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     <ul class="plain">
       <li>帰宅時刻・出発時刻を変えると、シナリオ文・時間の帯・支援者用ページの計画例（各タスクの所要時間と開始／終了時刻、残り時間）が、その場で計算し直されます。実際の生活の予定に近い時刻に合わせて使えます。</li>
       <li>計画例は2つ付きます。例Aは合計が多く遊べる時間が短い例、例Bは合計が少なく目標の遊び時間が取れる例で、子どもの計画と比べる材料にできます。</li>
+      <li>「決まった場面」のシートも選べます。帰宅はごご4じ、出発はごご5じ、目標のあそび時間は20ぷんに固定した、そのまま使えるシートです（子ども用と、計画の例2つ入りの支援者用がセットになっています）。時刻や目標を変えたいときは「変えられる シート」を選んでください。</li>
       <li>子ども用ページだけを印刷して渡し、支援者用ページは大人の手元に置く使い方がおすすめです。</li>
     </ul>
   </section>
@@ -3833,7 +4037,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
       <a class="mat-row" href="#plan">
         <span class="mat-thumbs"><img class="mat-thumb" src="/images/jikan-tsukaikata.png" alt="時間の使い方プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
         <span class="name">でかける まえに、なにが できる？｜出発までの予定を立てよう（生活・自立／時間の使い方）</span>
-        <span class="desc">帰宅してから出発するまでの時間で、おやつ・しゅくだい・もちものの じゅんびに何分かかるか自分で見積もって、時間の帯を見ながら順番と時間を決め、好きなあそびの時間が取れるか考えるプリントです。帰宅時刻・出発時刻・目標のあそび時間（10分／20分／30分）を変えられ、シナリオ文と時間の帯が連動して変わります。支援者用ページ（ねらい・計画例2つ・確かめ方・声かけの例）つきです。</span>
+        <span class="desc">帰宅してから出発するまでの時間で、おやつ・しゅくだい・もちものの じゅんびに何分かかるか自分で見積もって、時間の帯を見ながら順番と時間を決め、好きなあそびの時間が取れるか考えるプリントです。帰宅時刻・出発時刻・目標のあそび時間（10分／20分／30分）を変えられ、シナリオ文と時間の帯が連動して変わります。支援者用ページ（ねらい・計画例2つ・確かめ方・声かけの例）つきです。帰宅ごご4じ・出発ごご5じ・あそび20ぷんの「決まった場面」のシートも選べます。</span>
         <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#shop">
@@ -3846,6 +4050,12 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <span class="mat-thumbs"><img class="mat-thumb" src="/images/kazu-kazoeru.png" alt="数を数えるプリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
         <span class="name">数を数える（1〜20）（数・量／自動生成）</span>
         <span class="desc">まる・ほし・さんかくなどの図形を数えて、数を数字で書くプリントです。1〜5を整列で数える→1〜10を整列→1〜10をバラバラ配置→1〜20をバラバラ配置→10マス枠で10のまとまりを意識して数える、の5段階で、図形の数と配置は作るたびにランダムに変わります。問題数（5／10／15問）と文字の大きさが選べて、解答と支援ヒントつきです。</span>
+        <span class="state">利用できます</span>
+      </a>
+      <a class="mat-row" href="#ookii-kazu">
+        <span class="mat-thumbs"><img class="mat-thumb" src="/images/ookii-kazu.png" alt="数の大小「おおきい かずは どれ？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+        <span class="name">おおきい かずは どれ？（数・量／自動生成）</span>
+        <span class="desc">1〜10の数を3つ（または4つ）並べて、聞かれた条件（いちばん おおきい／いちばん ちいさい／まんなか／2ばんめに おおきい）に合う数に○をつけるプリントです。1枚は例題1問＋練習5問で、例題は聞き方・個数ごとに固定、練習の並びは作るたびにランダムに変わります。「まんなか」は数の個数が3つのときだけ選べます。作る枚数（1／5／10枚）が選べて、解答と支援ヒントつきです。</span>
         <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#dots">
@@ -4031,6 +4241,10 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     <details>
       <summary>数を数えるプリントとは、どんなプリントですか。</summary>
       <p>まる・ほし・さんかく・しかく・ひしがたの図形を数えて、いくつあるかを数字で書くプリントです。段階は、1〜5を整列で数える→1〜10を整列で数える→1〜10をバラバラ配置で数える→1〜20をバラバラ配置で数える→10マス枠で10のまとまりを意識して数える、の5段階のスモールステップです。図形の数と配置は作るたびにランダムに変わるので、位置を覚えて答えるのではなく、数える力そのものを何度でも練習できます。「10マス枠で表示」はどの段階でもオン・オフでき、段階5では自動でオンになります。問題数は5／10／15問（1枚5問で、5問ずつ渡せます）、文字の大きさと作る枚数も選べて、解答つきです。解答には数の一覧と支援のヒント（数え方のコツなど）のページが付き、10マス枠の問題では「10と あと○」の見方も示します。教材一覧の「数を数える（数・量）」から開けます。プリント用紙には段階名も学年も印刷されません。</p>
+    </details>
+    <details>
+      <summary>「おおきい かずは どれ？」とは、どんなプリントですか。</summary>
+      <p>1〜10の数を3つ（または4つ）並べて、聞かれた条件に合う数に○をつける、数の大小のプリントです。聞き方は、いちばん おおきい／いちばん ちいさい／まんなか／2ばんめに おおきいの4種で、「まんなか」は並んだ位置ではなく大きさの順番での真ん中で、数の個数が3つのときだけ選べます。1枚は例題1問＋練習5問で、例題は聞き方・個数ごとに固定、練習の並びは作るたびにランダムに変わり、1行の中の数はすべて異なるので答えは必ず1つに決まります。作る枚数（1／5／10枚）が選べて、解答つきです。解答には、照合番号つきで各問の答え（答えの数と「左から○番目」）と、取り組み方・支援の工夫が付きます。教材一覧の「おおきい かずは どれ？（数・量）」から開けます。プリント用紙には学年は印刷されません。</p>
     </details>
     <details>
       <summary>点描写プリントとは、どんなプリントですか。</summary>
@@ -4711,6 +4925,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     ".z-sheet{justify-content:flex-start}.z-main{position:relative;flex:1;display:flex;flex-direction:column;min-height:0}.z-times{display:flex;gap:2.5%;margin:0 0 1.6%}.z-time{flex:1 1 0;min-width:0;border:2.5px solid #111;border-radius:8px;padding:1.2% 2.5%;display:flex;align-items:center;gap:.35em;font-weight:900;color:#111;font-size:clamp(.78rem,3.1cqw,1.08rem)}.z-time .z-tlabel{white-space:nowrap}.z-time .z-tblank{flex:1 1 0;min-width:.8em;border-bottom:2px solid #555;height:1.15em}.z-time .z-tunit{white-space:nowrap;font-size:.88em}.z-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.4%;font-size:clamp(.95rem,3.8cqw,1.4rem)}.z-sheet.zsize-1 .z-inst{font-size:clamp(1.05rem,4.2cqw,1.55rem)}.z-sheet.zsize-2 .z-inst{font-size:clamp(1.15rem,4.6cqw,1.7rem)}.z-tsym,.z-csym{display:inline-block;width:1.18em;height:1.18em;vertical-align:-.22em}.z-tsym svg,.z-csym svg{width:100%;height:100%;display:block}.z-gridwrap{flex:1;min-height:0;border:3px solid #111;border-radius:12px;padding:1.4%;background:#fff}.z-gridwrap svg{width:100%;height:100%;display:block}.z-count{display:flex;align-items:center;justify-content:flex-end;gap:.45em;font-weight:900;color:#111;margin-top:1.6%;font-size:clamp(1.05rem,4.2cqw,1.6rem)}.z-sheet.zsize-1 .z-count{font-size:clamp(1.15rem,4.6cqw,1.75rem)}.z-sheet.zsize-2 .z-count{font-size:clamp(1.25rem,5cqw,1.9rem)}.z-count .z-cbox{display:inline-grid;place-items:center;min-width:2.4em;height:1.6em;border:3px solid #111;border-radius:.18em;padding:0 .3em;background:#fff;font-variant-numeric:tabular-nums}@container (max-width:520px){.z-time{flex-wrap:wrap;row-gap:2px}.z-time .z-tlabel{flex:1 1 100%}}",
     ".n-sheet{justify-content:flex-start}.n-problems{flex:1;display:flex;flex-direction:column;min-height:0}.n-problem{position:relative;display:flex;flex-direction:column;border-bottom:1px solid #ddd;padding:1.2% 1%;flex:1 1 0;min-height:0}.n-problem:last-child{border-bottom:0}.n-head{display:flex;align-items:center;gap:3%;margin-bottom:1.4%}.n-num{color:#666;font-weight:700;font-size:clamp(.85rem,3.2cqw,1.1rem);flex:none;width:1.2em}.n-sample{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:13%;padding:4px 8px;border:3px solid #111;border-radius:10px;background:#fffde7}.n-sample .n-emo{font-size:clamp(1.5rem,5.6cqw,2.3rem);line-height:1.15}.n-sample .n-nm{font-weight:900;color:#111;font-size:clamp(.72rem,2.8cqw,.95rem);line-height:1.3}.n-sheet.nsize-1 .n-sample .n-emo{font-size:clamp(1.7rem,6.4cqw,2.6rem)}.n-sheet.nsize-2 .n-sample .n-emo{font-size:clamp(1.9rem,7.2cqw,2.9rem)}.n-inst{font-weight:900;color:#111;line-height:1.45;font-size:clamp(.95rem,3.8cqw,1.4rem)}.n-sheet.nsize-1 .n-inst{font-size:clamp(1.05rem,4.2cqw,1.55rem)}.n-sheet.nsize-2 .n-inst{font-size:clamp(1.15rem,4.6cqw,1.7rem)}.n-grid{flex:1;min-height:0;display:grid;gap:2.2%}.n-cell{position:relative;border:2px solid #e3e7ea;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;padding:2px;text-align:center;min-height:0}.n-cell .n-emo{font-size:clamp(1.4rem,5.8cqw,2.4rem);line-height:1.2}.n-sheet.nsize-1 .n-cell .n-emo{font-size:clamp(1.55rem,6.6cqw,2.7rem)}.n-sheet.nsize-2 .n-cell .n-emo{font-size:clamp(1.7rem,7.4cqw,3rem)}.n-cell .n-nm{font-weight:700;color:#111;font-size:clamp(.78rem,3cqw,1.05rem);line-height:1.3;margin-top:1px}.n-cell.ans:after{content:\"\";position:absolute;inset:3px;border:4px solid #c62828;border-radius:50%;pointer-events:none}",
     ".p-sheet{justify-content:flex-start;gap:2.4%}.p-scenario{border:2.5px solid #111;padding:2.2% 3%;font-weight:900;color:#111;line-height:1.75;letter-spacing:.02em;font-size:clamp(1rem,4.3cqw,1.6rem)}.p-sec{margin:0}.p-sec-title{font-weight:900;color:#111;line-height:1.4;margin:0 0 1.2%;font-size:clamp(1rem,4.2cqw,1.55rem)}.p-sec-title .p-no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border:2.5px solid #111;border-radius:50%;font-size:.82em;margin-right:.35em;vertical-align:.08em}.p-est{display:grid;gap:2.5%}.p-est-row{display:flex;align-items:flex-end;gap:.6em;font-weight:900;color:#111;line-height:1.4;font-size:clamp(.98rem,4cqw,1.5rem)}.p-est-row .p-task{flex:1 1 auto}.p-write{display:inline-block;width:3.2em;border-bottom:2.5px solid #555;height:1.25em;vertical-align:bottom}.p-band-cap{display:flex;justify-content:space-between;gap:12px;font-size:clamp(.72rem,2.8cqw,.9rem);color:#333;font-weight:700;margin-bottom:2px}.p-band-cap .p-buf-label{text-align:right}.p-band{display:flex;border:2.5px solid #111;background:#fff}.p-cell{flex:1 1 0;height:30px;border-right:1px solid #c9c9c9}.p-cell:last-child{border-right:0}.p-cell.buf{background:#d8d8d8;border-left:3px solid #111}.p-band-labels{position:relative;height:1.5em;margin-top:2px;font-size:clamp(.7rem,2.7cqw,.88rem);color:#333;font-weight:700}.p-band-labels span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.p-band-labels span.first{transform:none}.p-band-labels span.last{transform:translateX(-100%)}.p-table{width:100%;border-collapse:collapse;color:#111}.p-table th,.p-table td{border:2px solid #111;padding:1.4% 2%;text-align:left;vertical-align:middle}.p-table th{font-weight:900;font-size:clamp(.85rem,3.4cqw,1.15rem);background:#f0f0f0}.p-table td{height:2.9em}.p-table td.p-order{width:3.2em;text-align:center;font-weight:900;font-size:clamp(1rem,4cqw,1.4rem)}.p-table th.p-time{width:27%}.p-judge{display:flex;gap:6%;margin:1% 0 2%}.p-judge .p-opt{flex:1 1 0;text-align:center;border:3px solid #111;border-radius:999px;padding:2.2% 0;font-weight:900;color:#111;font-size:clamp(1.05rem,4.4cqw,1.65rem);line-height:1.3}.p-change-q{font-weight:900;color:#111;font-size:clamp(.95rem,3.8cqw,1.4rem);margin:0 0 1%}.p-lines{border-bottom:2px solid #999;height:2.1em}.p-lines + .p-lines{margin-top:.4em}.guide-sheet .p-table th,.guide-sheet .p-table td{border:1.5px solid #111;padding:5px 8px;font-size:.88rem;height:auto}.guide-sheet .p-table td.p-order{width:auto;font-size:.88rem}",
+    ".pf-sheet{justify-content:flex-start;gap:2.2%}.pf-scenario{font-weight:700;color:#111;line-height:1.8;letter-spacing:.02em;margin:0;font-size:clamp(1rem,4.1cqw,1.5rem)}.pf-question{background:#fff8e1;border:2.5px solid #ffb300;border-radius:10px;text-align:center;font-weight:900;color:#111;padding:1.8% 3%;line-height:1.4;font-size:clamp(1.05rem,4.4cqw,1.65rem)}.pf-sec{margin:0}.pf-sec-title{font-weight:900;color:#111;line-height:1.4;margin:0 0 1.2%;font-size:clamp(1rem,4.2cqw,1.55rem)}.pf-sec-title .pf-no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border:2.5px solid #111;border-radius:50%;font-size:.82em;margin-right:.35em;vertical-align:.08em}.pf-lead{font-weight:700;color:#111;line-height:1.6;margin:0 0 1.2%;font-size:clamp(.9rem,3.5cqw,1.2rem)}.pf-est{display:grid;gap:2.5%}.pf-est-row{display:flex;align-items:flex-end;gap:.6em;font-weight:900;color:#111;line-height:1.4;font-size:clamp(.98rem,4cqw,1.5rem)}.pf-est-row .pf-task{flex:1 1 auto}.pf-write{display:inline-block;width:5.2em;border-bottom:2.5px solid #555;height:1.2em;vertical-align:bottom}.pf-band{width:100%;height:auto;display:block}.pf-table{width:100%;border-collapse:collapse;color:#111}.pf-table th,.pf-table td{border:2px solid #111;padding:1.4% 2%;text-align:left;vertical-align:middle}.pf-table th{font-weight:900;font-size:clamp(.85rem,3.4cqw,1.15rem);background:#f0f0f0;text-align:center}.pf-table td{height:2.9em}.pf-table td.pf-num{width:2.4em;text-align:center;font-weight:900;color:#333;font-size:clamp(1rem,4cqw,1.4rem)}.pf-table th.pf-time{width:24%}.pf-table .pf-hint{color:#b0bec5}.pf-judge{display:flex;gap:6%;margin:1% 0 2%}.pf-judge .pf-opt{flex:1 1 0;text-align:center;border:2.5px solid #111;border-radius:12px;padding:2.2% 0;font-weight:900;color:#111;font-size:clamp(1.05rem,4.4cqw,1.65rem);line-height:1.3}.pf-change-q{font-weight:900;color:#111;font-size:clamp(.95rem,3.8cqw,1.4rem);margin:0 0 1%}.pf-line{border-bottom:2px solid #999;height:2.1em}.pf-line + .pf-line{margin-top:.4em}.pf-miniband{width:100%;height:auto;display:block;margin:2px 0}",
     ".s-sheet{justify-content:flex-start;gap:2.2%}.s-intro{border:2.5px solid #111;padding:2.2% 3%;font-weight:900;color:#111;line-height:1.75;letter-spacing:.02em;font-size:clamp(1rem,4.3cqw,1.55rem)}.s-sec{margin:0}.s-sec-title{font-weight:900;color:#111;line-height:1.4;margin:0 0 1.2%;font-size:clamp(1rem,4.2cqw,1.5rem)}.s-sec-title .s-no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border:2.5px solid #111;border-radius:50%;font-size:.82em;margin-right:.35em;vertical-align:.08em}.s-group{margin:0 0 1.8%}.s-group:last-child{margin-bottom:0}.s-group-label{font-weight:900;color:#333;margin:0 0 .8%;line-height:1.4;font-size:clamp(.88rem,3.5cqw,1.15rem)}.s-items{display:flex;gap:3%}.s-item{flex:1 1 0;min-width:0;border:2.5px solid #111;border-radius:10px;background:#fff;color:#111;padding:2.4% 3%;display:flex;align-items:center;gap:.5em;text-align:left;font-weight:900;line-height:1.35;font-size:clamp(.98rem,4cqw,1.45rem)}.s-item .s-maru{flex:none;width:1.2em;height:1.2em;border:2.5px solid #111;border-radius:50%}.s-item .s-price{margin-left:auto;font-size:.76em;white-space:nowrap;font-weight:900}.s-amounts{display:grid;gap:14px}.s-amount-row{display:flex;align-items:center;gap:.6em;font-weight:900;color:#111;line-height:1.4;font-size:clamp(1rem,4.2cqw,1.55rem)}.s-amount-row .s-val{margin-left:auto;display:inline-grid;place-items:center;min-width:3.2em;height:1.6em;border:3px solid #111;border-radius:.18em;padding:0 .3em;background:#fff}.s-amount-row .s-write{margin-left:auto;display:inline-block;width:3.4em;border-bottom:2.5px solid #555;height:1.3em}.s-judge{display:flex;gap:6%;margin:.5% 0 0}.s-judge .s-opt{flex:1 1 0;text-align:center;border:3px solid #111;border-radius:999px;padding:2.2% 0;font-weight:900;color:#111;font-size:clamp(1.05rem,4.4cqw,1.6rem);line-height:1.3}.s-judge .s-opt.on{background:#111;color:#fff}.s-note{font-size:clamp(.82rem,3.1cqw,1rem);color:#333;margin:0 0 1.2%;font-weight:700}.s-reasons .s-item{font-size:clamp(.88rem,3.6cqw,1.28rem)}.guide-sheet .s-table{width:100%;border-collapse:collapse;color:#111}.guide-sheet .s-table th,.guide-sheet .s-table td{border:1.5px solid #111;padding:5px 8px;font-size:.88rem;text-align:left;vertical-align:middle}.guide-sheet .s-table th{background:#f0f0f0;font-weight:900}.guide-sheet .s-table td.num{text-align:right;white-space:nowrap}.guide-sheet .s-table tr.bad td{font-weight:900}",
     ".w-sheet{justify-content:flex-start}.w-problems{flex:1;display:flex;flex-direction:column;min-height:0}.w-problem{position:relative;display:flex;align-items:center;gap:3%;border-bottom:1px solid #ddd;padding:1.2% 1%;flex:1 1 0;min-height:0}.w-problem:last-child{border-bottom:0}.w-num{color:#666;font-weight:700;font-size:clamp(.85rem,3.2cqw,1.1rem);flex:none;width:1.2em}.w-pair{flex:1;display:flex;align-items:center;justify-content:center;gap:5%;align-self:stretch;min-height:0;min-width:0}.w-grid{aspect-ratio:1/1;height:86%;flex:none}.w-sheet.wsize-1 .w-grid{height:94%}.w-sheet.wsize-2 .w-grid{height:100%}.w-sheet.wbig .w-grid{height:37%}.w-grid svg{width:100%;height:100%;display:block}.w-arrow{font-weight:900;color:#555;font-size:clamp(1.1rem,4cqw,1.7rem);flex:none}.w-check{position:absolute;top:6px;right:8px;width:20px;height:20px;border:2.5px solid #111;background:#fff}.w-guide-figs{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 2px}.w-guide-fig{width:calc(25% - 9px);text-align:center;font-weight:700;font-size:.9rem}.w-guide-fig svg{width:100%;height:auto;display:block}",
         ".oj-sheet{justify-content:flex-start}.oj-main{flex:1;display:flex;flex-direction:column;min-height:0}.oj-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.4%;font-size:clamp(1rem,4cqw,1.45rem)}.oj-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:0 5%;min-height:0}.oj-q{display:flex;flex-direction:column;border-bottom:2px dashed #cfd4da;padding:2% 0 2.4%;min-height:0;min-width:0}.oj-q:nth-last-child(-n+2){border-bottom:0}.oj-qnum{font-weight:900;color:#111;font-size:clamp(.9rem,3.4cqw,1.2rem);line-height:1.3;margin-bottom:1%}.oj-figs{display:grid;grid-template-columns:1fr 1fr;gap:6%;flex:1;min-height:0;align-items:start}.oj-fig{text-align:center;min-width:0}.oj-fig .oj-cap{font-weight:900;color:#455a64;font-size:clamp(.78rem,3cqw,1rem);line-height:1.3;margin-bottom:2px}.oj-fig svg{width:100%;height:auto;display:block}.oj-choices{display:flex;gap:8%;justify-content:center;margin-top:2.5%}.oj-choice{position:relative;border:2.5px solid #b0bec5;border-radius:999px;padding:2px 14px 2px 10px;font-weight:900;color:#111;font-size:clamp(.9rem,3.6cqw,1.25rem);line-height:1.5;background:#fff;white-space:nowrap}.oj-choice .oj-mark{display:inline-block;width:1.05em;height:1.05em;border:2.5px solid #78909c;border-radius:50%;vertical-align:-.18em;margin-right:.35em}.oj-choice.ans{border-color:#c62828}.oj-choice.ans:after{content:'';position:absolute;inset:-6px;border:4px solid #c62828;border-radius:50%;pointer-events:none}",,
@@ -4723,13 +4938,14 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     ".su-sheet{justify-content:flex-start}.su-main{flex:1;display:flex;flex-direction:column;min-height:0}.su-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}.su-fig{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}.su-fig svg{width:100%;height:auto;max-height:100%;display:block}",
     ".gr-svg{display:block;width:100%;height:auto}",
     ".sg-sheet{justify-content:flex-start}.sg-main{flex:1;display:flex;flex-direction:column;min-height:0}.sg-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}.sg-qs{flex:1;display:flex;flex-direction:column;min-height:0}.sg-q{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;border-bottom:2px dashed #cfd4da;padding:1.2% 0;min-height:0;min-width:0}.sg-q:last-child{border-bottom:0}.sg-qtext{font-weight:900;color:#111;line-height:1.5;letter-spacing:.03em;margin:0 0 1%;font-size:clamp(1.05rem,4.4cqw,1.65rem)}.sg-qtext .sg-qnum{display:inline-block;min-width:1.7em;color:#666}.sg-qtext .dir-migi{color:#1565c0}.sg-qtext .dir-hidari{color:#6a1b9a}.sg-row{display:flex;align-items:center;gap:6px}.sg-end-label{display:none;flex:0 0 2.9em;text-align:center;font-size:clamp(.78rem,3cqw,1rem);font-weight:700;color:#78909c;white-space:nowrap}.sg-sheet.show-ends .sg-end-label{display:block}.sg-cells{flex:1;display:grid;grid-template-columns:repeat(4,1fr);position:relative}.sg-cell{display:flex;justify-content:center;align-items:center;padding:4px 0;position:relative}.sg-shape{width:clamp(44px,11.5cqw,66px);height:auto;display:block}.sg-shape .ln{fill:#fff;stroke:#263238;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}.sg-cell.hint::after,.sg-sheet.show-ans .sg-cell.ans::after,.sg-sheet.sg-anssheet .sg-cell.ans::after{content:'';position:absolute;left:50%;top:50%;width:clamp(56px,14.5cqw,84px);height:clamp(56px,14.5cqw,84px);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}.sg-cell.hint::after{border:4px solid rgba(216,67,21,.45)}.sg-sheet.show-ans .sg-cell.ans::after,.sg-sheet.sg-anssheet .sg-cell.ans::after{border:4px solid #c62828}.sg-arrow{position:absolute;left:0;top:-8px;width:100%;height:26px;pointer-events:none;overflow:visible}@media screen and (max-width:600px){.sg-sheet{aspect-ratio:auto}.sg-q{flex:none}}",
+    ".okz-sheet{justify-content:flex-start}.okz-brand{font-size:clamp(.8rem,3cqw,.95rem);color:#455a64;letter-spacing:.15em;font-weight:700;margin-bottom:1%}.okz-main{flex:1;display:flex;flex-direction:column;min-height:0}.okz-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}.okz-example{background:#f4f4f4;border:1.5px solid #b0bec5;border-radius:8px;padding:1.2% 2%;margin:0 0 1%}.okz-ex-lbl{font-weight:900;color:#111;font-size:clamp(.85rem,3.2cqw,1.05rem);margin-bottom:.5%}.okz-qs{flex:1;display:flex;flex-direction:column;min-height:0}.okz-q{flex:1 1 0;display:flex;align-items:center;gap:3%;border-bottom:2px dashed #cfd4da;padding:1% 0;min-height:0;min-width:0}.okz-q:last-child{border-bottom:0}.okz-qno{flex:none;min-width:1.8em;font-weight:900;color:#666;font-size:clamp(.95rem,3.8cqw,1.35rem);text-align:center}.okz-nums{flex:1;display:grid;gap:2.5%;min-width:0}.okz-nums.n3{grid-template-columns:repeat(3,1fr)}.okz-nums.n4{grid-template-columns:repeat(4,1fr)}.okz-cell{display:flex;justify-content:center;align-items:center;position:relative;padding:1% 0}.okz-num{display:flex;justify-content:center;align-items:center;width:clamp(52px,13.5cqw,76px);height:clamp(52px,13.5cqw,76px);border:3px solid #263238;border-radius:12px;font-size:clamp(1.6rem,6.8cqw,2.4rem);font-weight:900;background:#fff;color:#111;line-height:1}.okz-nums.n4 .okz-num{width:clamp(44px,11.5cqw,64px);height:clamp(44px,11.5cqw,64px);font-size:clamp(1.35rem,5.8cqw,2rem)}.okz-cell.hint::after,.okz-sheet.show-ans .okz-cell.ans::after,.okz-sheet.okz-anssheet .okz-cell.ans::after{content:'';position:absolute;left:50%;top:50%;width:clamp(64px,16.5cqw,92px);height:clamp(64px,16.5cqw,92px);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}.okz-nums.n4 .okz-cell.hint::after,.okz-nums.n4 .okz-cell.ans::after{width:clamp(54px,14cqw,78px);height:clamp(54px,14cqw,78px)}.okz-cell.hint::after{border:4px solid rgba(216,67,21,.45)}.okz-sheet.show-ans .okz-cell.ans::after,.okz-sheet.okz-anssheet .okz-cell.ans::after{border:4px solid #c62828}@media screen and (max-width:600px){.okz-sheet{aspect-ratio:auto}.okz-q{flex:none}}",
     "@page{size:A4 portrait;margin:12mm}",
     "@media print{",
     "body{background:#fff}",
     ".toolbar{display:none}",
     ".sheet{border:0;box-shadow:none;width:100%;height:270mm;aspect-ratio:auto;padding:4mm 2mm 2mm 6mm;margin:0;overflow:hidden;page-break-after:auto;break-after:auto;page-break-inside:avoid;break-inside:avoid}",
     ".sheet + .sheet{page-break-before:always;break-before:page}",
-    ".t-problem,.k-problem,.o-problem,.c-problem,.d-problem,.f-problem,.n-problem,.w-problem,.vs-uprob,.sg-q{page-break-inside:avoid;break-inside:avoid}",
+    ".t-problem,.k-problem,.o-problem,.c-problem,.d-problem,.f-problem,.n-problem,.w-problem,.vs-uprob,.sg-q,.okz-q{page-break-inside:avoid;break-inside:avoid}",
     ".cols-1 .problem{font-size:31pt}.cols-1.digits-3 .problem{font-size:29pt}",
     ".cols-2 .problem{font-size:24pt}.cols-2.digits-3 .problem{font-size:20pt}.cols-2.digits-1 .problem{font-size:27pt}",
     ".cols-3 .problem{font-size:18pt}.cols-3.digits-3 .problem{font-size:15.5pt}.cols-3.digits-1 .problem{font-size:20pt}",
@@ -4754,11 +4970,13 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     ".ok-sheet .ok-q{gap:3%}.ok-sheet .ok-qno{min-width:1.9em}.ok-sheet .ok-sample{font-size:4.9cqw;letter-spacing:.08em;padding:.26em .42em .26em .5em}.ok-sheet .ok-choice{font-size:4.5cqw;letter-spacing:.08em;padding:.2em .24em .2em .32em}",
     ".gr-svg{width:174mm;height:auto}",
     ".sg-qtext{font-size:13.5pt}.sg-shape{width:21mm;height:21mm}.sg-cell.hint::after,.sg-sheet.show-ans .sg-cell.ans::after,.sg-sheet.sg-anssheet .sg-cell.ans::after{width:26mm;height:26mm}.sg-sheet.show-ans .sg-cell.ans::after{display:none}.sg-cell.hint::after{display:block}.sg-end-label{font-size:10.5pt}",
+    ".okz-num{width:23mm;height:23mm;font-size:19pt;border-width:2.5px}.okz-nums.n4 .okz-num{width:19.5mm;height:19.5mm;font-size:16.5pt}.okz-cell.hint::after,.okz-sheet.show-ans .okz-cell.ans::after,.okz-sheet.okz-anssheet .okz-cell.ans::after{width:27.5mm;height:27.5mm}.okz-nums.n4 .okz-cell.hint::after,.okz-nums.n4 .okz-cell.ans::after{width:23.5mm;height:23.5mm}.okz-sheet.show-ans .okz-cell.ans::after{display:none}.okz-cell.hint::after{display:block}",
     ".p-scenario{font-size:16.5pt}.p-sec-title{font-size:16pt}.p-est-row{font-size:15.5pt}.p-table th{font-size:12pt}.p-table td.p-order{font-size:15pt}.p-judge .p-opt{font-size:17pt}.p-change-q{font-size:14.5pt}",
     ".s-intro{font-size:16pt}.s-sec-title{font-size:15.5pt}.s-group-label{font-size:12pt}.s-item{font-size:15pt}.s-reasons .s-item{font-size:13.5pt}.s-amount-row{font-size:16pt}.s-judge .s-opt{font-size:16.5pt}.s-note{font-size:11pt}",
     ".t-clock{width:24%;max-width:150px}",
     ".k-problems{gap:1%}.k-problem{padding:.6% 0 1%}.k-choices{margin-top:.8%}.k-choice{padding:1.2% 3% .6%}.k-choice .k-label{font-size:11pt;line-height:1.15}.k-choice svg{width:38%;margin:0 auto}",
     ".p-sheet{gap:1.4%}.p-scenario{font-size:13.5pt;line-height:1.5;padding:1.4% 3%}.p-sec-title{font-size:13pt;margin-bottom:.8%}.p-est{gap:5px}.p-est-row{font-size:13pt}.p-band-cap{font-size:10pt}.p-cell{height:24px}.p-band-labels{font-size:10pt;height:1.35em}.p-sheet .p-table th{font-size:11pt;padding:1% 2%;white-space:nowrap;line-height:1.35}.p-sheet .p-table td{height:1.7em;padding:1% 2%;line-height:1.35}.p-sheet .p-table td.p-order{font-size:13pt}.p-judge{margin:.5% 0 1%}.p-judge .p-opt{font-size:14.5pt;padding:1.4% 0}.p-change-q{font-size:13pt}.p-lines{height:1.8em}",
+    ".pf-sheet{gap:1.4%}.pf-scenario{font-size:12.5pt;line-height:1.6}.pf-question{font-size:14pt;padding:1.2% 3%}.pf-sec-title{font-size:13pt;margin-bottom:.8%}.pf-lead{font-size:11pt;margin-bottom:.8%}.pf-est{gap:5px}.pf-est-row{font-size:13pt}.pf-sheet .pf-table th{font-size:11pt;padding:1% 2%;white-space:nowrap;line-height:1.35}.pf-sheet .pf-table td{height:1.7em;padding:1% 2%;line-height:1.35}.pf-sheet .pf-table td.pf-num{font-size:13pt}.pf-judge{margin:.5% 0 1%}.pf-judge .pf-opt{font-size:14.5pt;padding:1.4% 0}.pf-change-q{font-size:13pt}.pf-line{height:1.8em}.guide-sheet:has(.pf-miniband){gap:6px}.guide-sheet:has(.pf-miniband) h4{font-size:11.5pt;line-height:1.3;margin:4px 0 2px}.guide-sheet:has(.pf-miniband) p,.guide-sheet:has(.pf-miniband) li{font-size:10.5pt;line-height:1.65}",
     ".s-sheet{gap:1.5%}.s-intro{font-size:13.5pt;line-height:1.55;padding:1.8% 3%}.s-sec-title{font-size:13.5pt;margin-bottom:.8%}.s-group{margin-bottom:1.2%}.s-group-label{font-size:11pt}.s-item{font-size:13pt;padding:1.8% 3%}.s-reasons .s-item{font-size:12pt}.s-amounts{gap:10px}.s-amount-row{font-size:14pt}.s-judge .s-opt{font-size:14.5pt;padding:1.6% 0}.s-note{font-size:10.5pt}",
     ".guide-sheet:has(.p-table){gap:5px}.guide-sheet:has(.p-table) .guide-title{font-size:14.5pt}.guide-sheet:has(.p-table) h4{font-size:11pt;line-height:1.3;margin:2px 0 1px}.guide-sheet:has(.p-table) p,.guide-sheet:has(.p-table) li{font-size:9.5pt;line-height:1.5}.guide-sheet:has(.p-table) .p-table th,.guide-sheet:has(.p-table) .p-table td{padding:3px 6px;font-size:9.5pt}",
     "*{-webkit-print-color-adjust:exact;print-color-adjust:exact}",
@@ -6526,7 +6744,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
   for(var nm = 0; nm < nmb.length; nm++) nmb[nm].addEventListener("click", function(){ nOpenPrintTab(this.getAttribute("data-nprint")); });
 
   // ---- time-planning maker: jikan no tsukaikata ----
-  var pState = { arr:960, dep:1020, play:20, name:true, date:true, praise:true, sheetNo:0 };
+  var pState = { arr:960, dep:1020, play:20, name:true, date:true, praise:true, sheetNo:0, kind:"flex" };
   var P_TASKS = ["おやつ", "しゅくだい", "もちものの じゅんび"];
   function pFmtK(mins, withPeriod){
     var h24 = Math.floor(mins / 60), m = mins % 60;
@@ -6652,12 +6870,114 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     html += '<div class="sheet-foot"><span>こつこつ療育プリント</span><span>支援者用</span></div></div>';
     return html;
   }
+  // ---- fixed-scene sheets (kimatta bamen: home 4pm, leave 5pm, play 20min) ----
+  function pfBandSVG(){
+    return '<svg class="pf-band" viewBox="0 0 720 96" role="img" aria-label="4じから5じまでの じかんの おび">' +
+      '<defs><pattern id="pf-hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">' +
+      '<rect width="7" height="7" fill="#ffe082"/><line x1="0" y1="0" x2="0" y2="7" stroke="#fb8c00" stroke-width="2"/></pattern></defs>' +
+      '<text x="660" y="13" font-size="13.5" font-weight="700" fill="#e65100" text-anchor="end">4:55からは でかける よゆう</text>' +
+      '<rect x="60" y="24" width="550" height="34" fill="#e3f2fd" stroke="#263238" stroke-width="2"/>' +
+      '<rect x="610" y="24" width="50" height="34" fill="url(#pf-hatch)" stroke="#263238" stroke-width="2"/>' +
+      '<g stroke="#546e7a" stroke-width="1.5">' +
+      '<line x1="110" y1="50" x2="110" y2="58"/><line x1="160" y1="50" x2="160" y2="58"/>' +
+      '<line x1="260" y1="50" x2="260" y2="58"/><line x1="310" y1="50" x2="310" y2="58"/>' +
+      '<line x1="410" y1="50" x2="410" y2="58"/><line x1="460" y1="50" x2="460" y2="58"/>' +
+      '<line x1="560" y1="50" x2="560" y2="58"/></g>' +
+      '<g stroke="#263238" stroke-width="2.5">' +
+      '<line x1="60" y1="24" x2="60" y2="58"/><line x1="210" y1="24" x2="210" y2="58"/>' +
+      '<line x1="360" y1="24" x2="360" y2="58"/><line x1="510" y1="24" x2="510" y2="58"/>' +
+      '<line x1="610" y1="24" x2="610" y2="58"/><line x1="660" y1="24" x2="660" y2="58"/></g>' +
+      '<g font-size="16" font-weight="700" fill="#263238" text-anchor="middle">' +
+      '<text x="60" y="76">4:00</text><text x="210" y="76">4:15</text><text x="360" y="76">4:30</text>' +
+      '<text x="510" y="76">4:45</text><text x="610" y="76">4:55</text><text x="660" y="76">5:00</text></g>' +
+      '<text x="60" y="93" font-size="13" fill="#607d8b" text-anchor="middle">かえる</text>' +
+      '<text x="660" y="93" font-size="13" fill="#607d8b" text-anchor="middle">でかける</text></svg>';
+  }
+  function pfMiniBandA(){
+    return '<svg class="pf-miniband" viewBox="0 0 720 66" role="img" aria-label="計画の例Aの じかんの おび">' +
+      '<g font-size="14.5" font-weight="700" fill="#263238" text-anchor="middle">' +
+      '<rect x="10" y="6" width="116.7" height="30" fill="#e3f2fd" stroke="#263238" stroke-width="1.8"/>' +
+      '<rect x="126.7" y="6" width="291.6" height="30" fill="#e8f5e9" stroke="#263238" stroke-width="1.8"/>' +
+      '<rect x="418.3" y="6" width="116.7" height="30" fill="#fff3e0" stroke="#263238" stroke-width="1.8"/>' +
+      '<rect x="535" y="6" width="116.7" height="30" fill="#fce4ec" stroke="#263238" stroke-width="1.8"/>' +
+      '<rect x="651.7" y="6" width="58.3" height="30" fill="#eeeeee" stroke="#263238" stroke-width="1.8"/>' +
+      '<text x="68" y="27">おやつ 10分</text><text x="272" y="27">しゅくだい 25分</text>' +
+      '<text x="477" y="27">じゅんび 10分</text><text x="593" y="27">あそび 10分</text><text x="681" y="27">よゆう</text></g>' +
+      '<g font-size="13" fill="#607d8b" text-anchor="middle">' +
+      '<text x="10" y="56" text-anchor="start">16:00</text><text x="127" y="56">16:10</text>' +
+      '<text x="418" y="56">16:35</text><text x="535" y="56">16:45</text>' +
+      '<text x="652" y="56">16:55</text><text x="710" y="56" text-anchor="end">17:00</text></g></svg>';
+  }
+  function pfMiniBandB(){
+    return '<svg class="pf-miniband" viewBox="0 0 720 66" role="img" aria-label="計画の例Bの じかんの おび">' +
+      '<g font-size="14.5" font-weight="700" fill="#263238" text-anchor="middle">' +
+      '<rect x="10" y="6" width="58.3" height="30" fill="#e3f2fd" stroke="#263238" stroke-width="1.8"/>' +
+      '<rect x="68.3" y="6" width="233.4" height="30" fill="#e8f5e9" stroke="#263238" stroke-width="1.8"/>' +
+      '<rect x="301.7" y="6" width="116.6" height="30" fill="#fff3e0" stroke="#263238" stroke-width="1.8"/>' +
+      '<rect x="418.3" y="6" width="233.4" height="30" fill="#fce4ec" stroke="#263238" stroke-width="1.8"/>' +
+      '<rect x="651.7" y="6" width="58.3" height="30" fill="#eeeeee" stroke="#263238" stroke-width="1.8"/>' +
+      '<text x="39" y="27" font-size="13">おやつ</text><text x="185" y="27">しゅくだい 20分</text>' +
+      '<text x="360" y="27">じゅんび 10分</text><text x="535" y="27">あそび 20分</text><text x="681" y="27">よゆう</text></g>' +
+      '<g font-size="13" fill="#607d8b" text-anchor="middle">' +
+      '<text x="10" y="56" text-anchor="start">16:00</text><text x="68" y="56">16:05</text>' +
+      '<text x="302" y="56">16:25</text><text x="418" y="56">16:35</text>' +
+      '<text x="652" y="56">16:55</text><text x="710" y="56" text-anchor="end">17:00</text></g></svg>';
+  }
+  function pfChildSheetHTML(){
+    var html = '<div class="sheet pf-sheet">';
+    html += '<div class="sheet-head"><div class="sheet-title">でかける まえに、なにが できる？</div><div class="head-fields"><span class="name-field">なまえ <span class="blank"></span></span></div></div>';
+    html += '<p class="pf-scenario">ごご4じに かえってきました。ごご5じに でかけます。<br>4じ55ふんまでに やることを すませます。</p>';
+    html += '<div class="pf-question">すきな あそびも 20ぷん できるかな？</div>';
+    html += '<div class="pf-sec"><h3 class="pf-sec-title"><span class="pf-no">1</span>なんぷん かかりそう？</h3><div class="pf-est">';
+    for(var i = 0; i < P_TASKS.length; i++){
+      html += '<div class="pf-est-row"><span class="pf-task">' + P_TASKS[i] + '</span><span class="pf-write"></span><span>ふん</span></div>';
+    }
+    html += "</div></div>";
+    html += '<div class="pf-sec"><h3 class="pf-sec-title"><span class="pf-no">2</span>じゅんばんと じかんを きめよう</h3>';
+    html += '<p class="pf-lead">やることを 3つ かいて、あそべそうなら あそびも かこう。</p>';
+    html += pfBandSVG();
+    html += '<table class="pf-table"><tr><th></th><th>すること</th><th class="pf-time">はじめる じかん</th><th class="pf-time">おわる じかん</th></tr>';
+    for(var r = 1; r <= 3; r++) html += '<tr><td class="pf-num">' + r + "</td><td></td><td></td><td></td></tr>";
+    html += '<tr><td class="pf-num"></td><td><span class="pf-hint">あそび（できたら）</span></td><td></td><td></td></tr>';
+    html += "</table></div>";
+    html += '<div class="pf-sec"><h3 class="pf-sec-title"><span class="pf-no">3</span>20ぷん あそべる？</h3>';
+    html += '<p class="pf-lead">「あそべる」「むずかしい」の どちらかに まるを つけよう。</p>';
+    html += '<div class="pf-judge"><span class="pf-opt">あそべる</span><span class="pf-opt">むずかしい</span></div>';
+    html += '<p class="pf-change-q">むずかしい ときは、どう かえる？</p><div class="pf-line"></div><div class="pf-line"></div></div>';
+    html += '<div class="sheet-foot"><span>こつこつ療育プリント</span><span></span></div>';
+    html += "</div>";
+    return html;
+  }
+  function pfGuideSheetHTML(){
+    var html = '<div class="sheet guide-sheet">';
+    html += '<div class="guide-title">支援者用｜計画の例と見方</div>';
+    html += "<h4>ねらい</h4><p>自分なら何分かかるかを見積もり、出発前に好きなことができるか考えます。使えるのは16:00から16:55までの55分。最後の5分は出発の余裕です。</p>";
+    html += "<h4>計画の例 A｜10分なら遊べる</h4>";
+    html += "<p>おやつ10分 ＋ 宿題25分 ＋ 持ち物の準備10分 ＝ 45分。16:00–16:10 おやつ → 16:10–16:35 宿題 → 16:35–16:45 準備。残りは10分。16:45–16:55に10分遊ぶ、または後で遊ぶ。</p>";
+    html += pfMiniBandA();
+    html += "<h4>計画の例 B｜20分遊べる</h4>";
+    html += "<p>おやつ5分 ＋ 宿題20分 ＋ 持ち物の準備10分 ＝ 35分。16:00–16:05 おやつ → 16:05–16:25 宿題 → 16:25–16:35 準備。残りは20分。16:35–16:55に20分遊べる。</p>";
+    html += pfMiniBandB();
+    html += "<h4>どこを確かめる？</h4><p>見積もりや順番は一つに決めません。見積もった時間と予定が合っているか、予定が重なっていないか、必要な3つが16:55までに終わるかを確認します。好きなことに使える時間が0分なら、後で遊ぶ計画でも大丈夫です。</p>";
+    html += "<h4>声かけの例</h4><p>「いつものおやつは何分くらい？」「出発の前に何分残せそう？」迷ったら時間の帯を指さします。目盛りは5分ずつですが、見積もりは5分単位に丸めなくてかまいません。</p>";
+    html += '<div class="sheet-foot"><span>こつこつ療育プリント</span><span></span></div></div>';
+    return html;
+  }
   function renderPPreview(){
     var wrap = document.getElementById("pSheets");
     if(!wrap) return;
+    if(pState.kind === "fixed"){ wrap.innerHTML = pfChildSheetHTML() + pfGuideSheetHTML(); return; }
     wrap.innerHTML = pChildSheetHTML() + pGuideSheetHTML();
   }
   function generateP(){
+    if(pState.kind === "fixed"){
+      renderPPreview();
+      var fel = document.getElementById("pStatus");
+      if(fel) fel.textContent = "決まった場面（帰宅 ごご4じ・出発 ごご5じ・目標のあそび時間 20ぷん）のプリントを表示しています。場面は固定なので、設定を変えずにそのまま印刷できます。";
+      var fhn = document.getElementById("pPreviewHeadNote");
+      if(fhn) fhn.textContent = "いま表示しているのは、決まった場面（帰宅 ごご4じ・出発 ごご5じ・あそび 20ぷん）のプリントです（上が子ども用、下が支援者用）。そのまま印刷できます。";
+      return;
+    }
     pEnsureSpan();
     pState.sheetNo++;
     renderPPreview();
@@ -6669,6 +6989,11 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
   }
   function pSheetsFor(kind){
     var html = "";
+    if(pState.kind === "fixed"){
+      if(kind === "q" || kind === "both") html += pfChildSheetHTML();
+      if(kind === "a" || kind === "both") html += pfGuideSheetHTML();
+      return html;
+    }
     if(kind === "q" || kind === "both") html += pChildSheetHTML();
     if(kind === "a" || kind === "both") html += pGuideSheetHTML();
     return html;
@@ -6705,6 +7030,18 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     });
   }
   pSeg("pArrSeg", "data-parr", function(v){ pState.arr = v; });
+  var pKindSeg = document.getElementById("pKindSeg");
+  if(pKindSeg) pKindSeg.addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if(!btn) return;
+    var buttons = pKindSeg.querySelectorAll("button");
+    for(var i = 0; i < buttons.length; i++) buttons[i].setAttribute("aria-pressed", "false");
+    btn.setAttribute("aria-pressed", "true");
+    pState.kind = btn.getAttribute("data-pkind");
+    var ctl = document.querySelector("#plan-maker .controls");
+    if(ctl) ctl.classList.toggle("pf-fixed-mode", pState.kind === "fixed");
+    generateP();
+  });
   pSeg("pDepSeg", "data-pdep", function(v){ pState.dep = v; });
   pSeg("pPlaySeg", "data-pplay", function(v){ pState.play = v; });
   var pTg = document.getElementById("pToggleGroup");
@@ -11276,6 +11613,223 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
   for(var sgi = 0; sgi < sgmb.length; sgi++) sgmb[sgi].addEventListener("click", function(){ sgOpenPrint(this.getAttribute("data-sgprint")); });
   // ==== end sugu migi hidari ====
 
+  // ==== ookii kazu (suu / ryou - kazu no daishou) ====
+  // 生成ロジックは単体版（ookii-suuji.html）の GEN 区間をそのまま移植したもの。
+  // 既存メーカーの変数と名前が重ならないようクロージャの中に置いているが、ロジック自体は変更していない。
+  var OKZ_GEN = (function(){
+  // === GEN START ===
+  const MIN=1, MAX=10;
+  const TYPES={
+   ookii:{title:"おおきい ほうは どれ？",inst:"いちばん おおきい すうじに ○を つけましょう"},
+   chiisai:{title:"ちいさい ほうは どれ？",inst:"いちばん ちいさい すうじに ○を つけましょう"},
+   mannaka:{title:"まんなかは どれ？",inst:"まんなかの すうじに ○を つけましょう"},
+   niban:{title:"2ばんめに おおきいは どれ？",inst:"2ばんめに おおきい すうじに ○を つけましょう"}
+  };
+  function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  // 条件に合う数を1つ返す（行内の数はすべて異なる前提なので正解は必ず1つ）。
+  // mannaka は「値の大小での真ん中」で、並び位置ではない。個数が偶数では定まらないので3つのみ。
+  function answerOf(nums,type){
+    const sorted=nums.slice().sort(function(a,b){return a-b;});
+    if(type==="ookii")return sorted[sorted.length-1];
+    if(type==="chiisai")return sorted[0];
+    if(type==="niban")return sorted[sorted.length-2];
+    if(type==="mannaka"){
+      if(nums.length!==3)throw new Error("mannaka requires 3 numbers");
+      return sorted[1];
+    }
+    throw new Error("unknown type: "+type);
+  }
+  function makeQuestion(type,count){
+    if(type==="mannaka"&&count!==3)throw new Error("mannaka requires count 3");
+    const pool=[];for(let v=MIN;v<=MAX;v++)pool.push(v);
+    const nums=shuffle(pool).slice(0,count);
+    return {nums:nums,answer:answerOf(nums,type),ansIdx:nums.indexOf(answerOf(nums,type))};
+  }
+  function makeSheet(type,count){
+    if(type==="mannaka"&&count!==3)throw new Error("mannaka requires count 3");
+    const used=new Set(),qs=[];
+    for(let i=0;i<5;i++){
+      let q=null,tries=0;
+      do{q=makeQuestion(type,count);tries++;}while(used.has(q.nums.join(","))&&tries<80);
+      used.add(q.nums.join(","));
+      qs.push(q);
+    }
+    return {type:type,count:count,questions:qs,code:1000+Math.floor(Math.random()*9000)};
+  }
+  // 例題は聞き方・個数ごとに固定（正解には薄い○の印がつく）。
+  const EXAMPLES={
+   "ookii-3":{nums:[4,9,6]},
+   "ookii-4":{nums:[4,9,6,8]},
+   "chiisai-3":{nums:[7,2,10]},
+   "chiisai-4":{nums:[7,2,10,5]},
+   "mannaka-3":{nums:[8,3,5]},
+   "niban-3":{nums:[3,9,6]},
+   "niban-4":{nums:[3,9,6,5]}
+  };
+  function exampleOf(type,count){
+    const e=EXAMPLES[type+"-"+count];
+    return {nums:e.nums.slice(),answer:answerOf(e.nums,type),ansIdx:e.nums.indexOf(answerOf(e.nums,type))};
+  }
+  // === GEN END ===
+    return { MIN:MIN, MAX:MAX, TYPES:TYPES, makeSheet:makeSheet, exampleOf:exampleOf };
+  })();
+  var OKZ_TYPE_HINT = {
+   ookii:"数の並び（1〜10）を別紙に示し、後ろの数ほど大きいことを確認します。",
+   chiisai:"数の並び（1〜10）を別紙に示し、前の数ほど小さいことを確認します。",
+   mannaka:"「まんなか」は並んだ位置ではなく、大きさの順番での真ん中です。3つの数を小さい順に並べ替える練習を先にすると分かりやすくなります。",
+   niban:"まず一番大きい数を見つけて印をつけ、その次に大きい数を探す、という手順で取り組みます。"
+  };
+  var OKZ_TYPE_LABEL = { ookii:"いちばん おおきい", chiisai:"いちばん ちいさい", mannaka:"まんなか", niban:"2ばんめに おおきい" };
+  var okzState = { type:"ookii", count:3, copies:1, withAns:false, showAns:false, sheetsData:[], lastSig:"", sheetNo:0 };
+  function okzNumsHTML(q, isExample){
+    var cells = "", i;
+    for(i = 0; i < q.nums.length; i++){
+      var cls = "okz-cell";
+      if(isExample && i === q.ansIdx) cls += " hint";
+      if(!isExample && i === q.ansIdx) cls += " ans";
+      cells += '<div class="' + cls + '"><div class="okz-num">' + q.nums[i] + '</div></div>';
+    }
+    return '<div class="okz-nums n' + q.nums.length + '">' + cells + '</div>';
+  }
+  function okzSheetHTML(sheet, showAnswers, forPrint){
+    var cls = "sheet okz-sheet";
+    if(showAnswers) cls += " okz-anssheet";
+    else if(okzState.showAns && !forPrint) cls += " show-ans";
+    var T = OKZ_GEN.TYPES[sheet.type];
+    var ex = OKZ_GEN.exampleOf(sheet.type, sheet.count);
+    var html = '<div class="' + cls + '">';
+    html += '<div class="okz-brand">がくしゅう プリント</div>';
+    html += vsHeadHTML(T.title, sheet.code, showAnswers);
+    html += '<div class="okz-main">';
+    html += '<p class="okz-inst">' + T.inst + '</p>';
+    html += '<div class="okz-example"><div class="okz-ex-lbl">れい</div>' + okzNumsHTML(ex, true) + '</div>';
+    html += '<div class="okz-qs">';
+    for(var i = 0; i < sheet.questions.length; i++){
+      html += '<div class="okz-q"><div class="okz-qno">' + (i + 1) + '</div>' + okzNumsHTML(sheet.questions[i], false) + '</div>';
+    }
+    html += '</div></div>';
+    html += vsFootHTML(showAnswers);
+    html += '</div>';
+    return html;
+  }
+  function okzGuideHTML(sheet){
+    var T = OKZ_GEN.TYPES[sheet.type];
+    var ex = OKZ_GEN.exampleOf(sheet.type, sheet.count);
+    var html = '<div class="sheet guide-sheet">';
+    html += '<div class="guide-title">支援者用｜答えと使い方</div>';
+    html += '<p style="margin:0">照合番号 ' + sheet.code + ' のプリントの解答です（子ども用と同じ番号のものが対になります）。</p>';
+    html += '<p style="margin:0">聞き方：' + T.inst + '（数 ' + sheet.count + 'つ／範囲 ' + OKZ_GEN.MIN + '〜' + OKZ_GEN.MAX + '）</p>';
+    html += '<h4>答え</h4>';
+    html += '<p style="margin:0">れい： <strong>' + ex.answer + '</strong>（左から' + (ex.ansIdx + 1) + '番目）</p>';
+    html += '<ol class="guide-list">';
+    for(var i = 0; i < sheet.questions.length; i++){
+      var q = sheet.questions[i];
+      html += '<li><strong>' + q.answer + '</strong>（左から' + (q.ansIdx + 1) + '番目）</li>';
+    }
+    html += '</ol>';
+    html += '<h4>取り組み方</h4><p>数字の見た目の大きさではなく、数が表す量の大きさを比べます。例題を見てから取り組みます。書くことが難しければ、指さしやシールで答えても構いません。</p>';
+    html += '<h4>支援の工夫</h4><p>' + OKZ_TYPE_HINT[sheet.type] + '難しければ、おはじき等を同じ間隔で並べ、量の差を確かめます。数の比較が安定するまでは、同数の問題は加えません。</p>';
+    html += '<div class="sheet-foot"><span>こつこつ療育プリント</span><span>こたえ</span></div>';
+    html += '</div>';
+    return html;
+  }
+  function okzSig(sheet){
+    return sheet.code + ":" + sheet.type + ":" + sheet.count + ":" + sheet.questions.map(function(q){ return q.nums.join(","); }).join("/");
+  }
+  function okzSyncControls(){
+    var tb = document.querySelectorAll("#okzTypeSeg button"), i;
+    for(i = 0; i < tb.length; i++) tb[i].setAttribute("aria-pressed", tb[i].getAttribute("data-okztype") === okzState.type ? "true" : "false");
+    var mb = document.getElementById("okzMannakaBtn");
+    if(mb){
+      if(okzState.count === 4){ mb.disabled = true; mb.setAttribute("aria-disabled", "true"); }
+      else { mb.disabled = false; mb.removeAttribute("aria-disabled"); }
+    }
+    var cb = document.querySelectorAll("#okzCountSeg button");
+    for(i = 0; i < cb.length; i++) cb[i].setAttribute("aria-pressed", parseInt(cb[i].getAttribute("data-okzcount"), 10) === okzState.count ? "true" : "false");
+    var pb = document.querySelectorAll("#okzCopySeg button");
+    for(i = 0; i < pb.length; i++) pb[i].setAttribute("aria-pressed", parseInt(pb[i].getAttribute("data-okzcopies"), 10) === okzState.copies ? "true" : "false");
+  }
+  function renderOkzPreview(){
+    var wrap = document.getElementById("okzSheets");
+    if(!wrap) return;
+    var html = "";
+    for(var i = 0; i < okzState.sheetsData.length; i++){
+      html += okzSheetHTML(okzState.sheetsData[i], false);
+      html += '<details class="vs-ans"><summary>こたえを見る（先生・保護者用）｜照合番号 ' + okzState.sheetsData[i].code + '</summary>' + okzSheetHTML(okzState.sheetsData[i], true) + okzGuideHTML(okzState.sheetsData[i]) + '</details>';
+    }
+    wrap.innerHTML = html;
+  }
+  function generateOkz(){
+    var tries = 0, sig = "";
+    do {
+      okzState.sheetsData = [];
+      for(var s = 0; s < okzState.copies; s++) okzState.sheetsData.push(OKZ_GEN.makeSheet(okzState.type, okzState.count));
+      sig = okzState.sheetsData.map(okzSig).join("/");
+      tries++;
+    } while(sig === okzState.lastSig && tries < 10);
+    okzState.lastSig = sig;
+    okzState.sheetNo++;
+    okzSyncControls();
+    renderOkzPreview();
+    var el = document.getElementById("okzStatus");
+    if(el) el.textContent = "おおきい かずは どれ？・" + okzState.copies + "枚のプリントを作りました（通算" + okzState.sheetNo + "回目）。聞き方は「" + OKZ_TYPE_LABEL[okzState.type] + "」、数の個数は" + okzState.count + "つです。数の並びはランダムです。";
+    var hn = document.getElementById("okzPreviewHeadNote");
+    if(hn) hn.textContent = "いま表示しているのは「おおきい かずは どれ？」・" + okzState.copies + "枚のプリントです。開いた時点で生成済みで、そのまま印刷できます。";
+  }
+  function okzSheetsFor(kind){
+    var q = "", a = "", i;
+    for(i = 0; i < okzState.sheetsData.length; i++){
+      q += okzSheetHTML(okzState.sheetsData[i], false, true);
+      a += okzSheetHTML(okzState.sheetsData[i], true) + okzGuideHTML(okzState.sheetsData[i]);
+    }
+    if(kind === "a") return a;
+    if(kind === "both") return q + a;
+    return okzState.withAns ? q + a : q;
+  }
+  function okzOpenPrint(kind){ vsPrintDoc("おおきい かずは どれ？プリント（" + KIND_LABEL[kind] + "）", okzSheetsFor(kind), kind); }
+  var okzTypeSegEl = document.getElementById("okzTypeSeg");
+  if(okzTypeSegEl) okzTypeSegEl.addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if(!btn || btn.disabled) return;
+    var t = btn.getAttribute("data-okztype");
+    if(t === "mannaka" && okzState.count !== 3) return;
+    okzState.type = t;
+    generateOkz();
+  });
+  var okzCountSegEl = document.getElementById("okzCountSeg");
+  if(okzCountSegEl) okzCountSegEl.addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if(!btn) return;
+    okzState.count = parseInt(btn.getAttribute("data-okzcount"), 10);
+    if(okzState.type === "mannaka" && okzState.count !== 3) okzState.type = "ookii"; // 4つでは真ん中が定まらないため自動で切り替える
+    generateOkz();
+  });
+  var okzCopySegEl = document.getElementById("okzCopySeg");
+  if(okzCopySegEl) okzCopySegEl.addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if(!btn) return;
+    okzState.copies = parseInt(btn.getAttribute("data-okzcopies"), 10);
+    generateOkz();
+  });
+  var okzTgEl = document.getElementById("okzToggleGroup");
+  if(okzTgEl) okzTgEl.addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if(!btn) return;
+    var k = btn.getAttribute("data-okztoggle");
+    okzState[k] = !okzState[k];
+    btn.setAttribute("aria-pressed", okzState[k] ? "true" : "false");
+    if(k !== "withAns") renderOkzPreview();
+  });
+  var okzRegenEl = document.getElementById("okzRegenBtn");
+  if(okzRegenEl) okzRegenEl.addEventListener("click", generateOkz);
+  var okzQ = document.getElementById("okzPrintQ"), okzA = document.getElementById("okzPrintA"), okzB = document.getElementById("okzPrintBoth");
+  if(okzQ) okzQ.addEventListener("click", function(){ okzOpenPrint("q"); });
+  if(okzA) okzA.addEventListener("click", function(){ okzOpenPrint("a"); });
+  if(okzB) okzB.addEventListener("click", function(){ okzOpenPrint("both"); });
+  var okzmb = document.querySelectorAll("[data-okzprint]");
+  for(var okzi = 0; okzi < okzmb.length; okzi++) okzmb[okzi].addEventListener("click", function(){ okzOpenPrint(this.getAttribute("data-okzprint")); });
+  // ==== end ookii kazu ====
+
   // ==== end mite / sagashite / kazoeru package ====
 
   // ---- page routing: home (entrance) / group pages (2 stages each) / all-in-one ----
@@ -11305,6 +11859,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     var isUtsusu = (h === "#utsusu" || h === "#utsusu-maker");
     var isMawashi = (h === "#mawashi" || h === "#mawashi-maker");
     var isSugu = (h === "#sugu" || h === "#sugu-migi-hidari" || h === "#sugu-maker");
+    var isOokiiKazu = (h === "#ookii-kazu" || h === "#ookii-kazu-maker");
     var isMachigai = (h === "#machigai" || h === "#machigai-maker");
     var isHanbun = (h === "#hanbun" || h === "#hanbun-maker");
     var isWatasu = (h === "#watasu" || h === "#watasu-maker");
@@ -11370,6 +11925,9 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     } else if(isCont){
       key = "cont";
       state.view = "cont";
+    } else if(isOokiiKazu){
+      key = "ookii-kazu";
+      state.view = "ookii-kazu";
     } else if(isDots){
       key = "dots";
       state.view = "dots";
@@ -11410,7 +11968,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     }
     entering = (key !== currentRouteKey);
     document.body.classList.toggle("view-home", state.view === "home");
-    document.body.classList.toggle("view-maker", state.view !== "home" && state.view !== "kotoba" && state.view !== "clock" && state.view !== "money" && state.view !== "count" && state.view !== "plan" && state.view !== "dots" && state.view !== "shop" && state.view !== "shapes" && state.view !== "nakama" && state.view !== "lines" && state.view !== "cont" && state.view !== "symbols" && state.view !== "matome" && state.view !== "sagasou" && state.view !== "miwake" && state.view !== "kazoe" && state.view !== "oboe" && state.view !== "tadoru" && state.view !== "utsusu" && state.view !== "mawashi" && state.view !== "machigai" && state.view !== "hanbun" && state.view !== "watasu" && state.view !== "hajime" && state.view !== "onaji-kotoba" && state.view !== "suuji" && state.view !== "sakuranbo" && state.view !== "sugu");
+    document.body.classList.toggle("view-maker", state.view !== "home" && state.view !== "kotoba" && state.view !== "clock" && state.view !== "money" && state.view !== "count" && state.view !== "plan" && state.view !== "dots" && state.view !== "shop" && state.view !== "shapes" && state.view !== "nakama" && state.view !== "lines" && state.view !== "cont" && state.view !== "symbols" && state.view !== "matome" && state.view !== "sagasou" && state.view !== "miwake" && state.view !== "kazoe" && state.view !== "oboe" && state.view !== "tadoru" && state.view !== "utsusu" && state.view !== "mawashi" && state.view !== "machigai" && state.view !== "hanbun" && state.view !== "watasu" && state.view !== "hajime" && state.view !== "onaji-kotoba" && state.view !== "suuji" && state.view !== "sakuranbo" && state.view !== "sugu" && state.view !== "ookii-kazu");
     document.body.classList.toggle("view-kotoba", state.view === "kotoba");
     document.body.classList.toggle("view-clock", state.view === "clock");
     document.body.classList.toggle("view-money", state.view === "money");
@@ -11439,6 +11997,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     document.body.classList.toggle("view-suuji", state.view === "suuji");
     document.body.classList.toggle("view-sakuranbo", state.view === "sakuranbo");
     document.body.classList.toggle("view-sugu", state.view === "sugu");
+    document.body.classList.toggle("view-ookii-kazu", state.view === "ookii-kazu");
     if(window.__updateSide) window.__updateSide();
     if(state.view === "oboe"){
       document.getElementById("crumb").innerHTML = '<a href="#top">トップ</a> ＞ 見て・探して・数える ＞ おぼえよう';
@@ -11721,6 +12280,20 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
       currentRouteKey = key;
       return;
     }
+    if(state.view === "ookii-kazu"){
+      document.getElementById("crumb").innerHTML = '<a href="#top">トップ</a> ＞ 数・量 ＞ おおきい かずは どれ？';
+      if(entering){
+        generateOkz();
+        setTimeout(function(){
+          var okz2 = document.getElementById("ookii-kazu-maker");
+          if(okz2) okz2.scrollIntoView({ block:"start" });
+        }, 0);
+      } else {
+        renderOkzPreview();
+      }
+      currentRouteKey = key;
+      return;
+    }
     if(state.view === "dots"){
       document.getElementById("crumb").innerHTML = '<a href="#top">トップ</a> ＞ 図形・空間 ＞ 点描写';
       if(entering){
@@ -11982,6 +12555,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
   generateHj();
   generateOk();
   generateSg();
+  generateOkz();
   applyRoute();
 })();
 </script>
@@ -12006,7 +12580,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
   var VIEW_SIDE = [
     ["view-home","maker"],["view-maker","maker"],
     ["view-kotoba","kotoba"],["view-clock","clock"],
-    ["view-money","money"],["view-count","count"],["view-plan","plan"],
+    ["view-money","money"],["view-count","count"],["view-ookii-kazu","ookii-kazu"],["view-plan","plan"],
     ["view-shop","shop"],["view-dots","dots"],["view-lines","lines"],
     ["view-cont","cont"],["view-shapes","shapes"],["view-nakama","nakama"],
     ["view-symbols","symbols"],
