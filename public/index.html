@@ -271,6 +271,7 @@ details.advanced p.note{margin:0;font-size:.85rem;color:var(--sub)}
 body.view-kotoba .home-only{display:none}
 body.view-kotoba #maker{display:none}
 #kotoba-maker{display:none}
+body.view-kotoba #e-utsusou-maker{display:none}
 body.view-kotoba #kotoba-maker{display:block}
 body.view-home #kotoba-maker,body.view-maker #kotoba-maker{display:none}
 .k-sheet{justify-content:flex-start}
@@ -305,6 +306,7 @@ body.view-clock .home-only{display:none}
 body.view-clock #maker{display:none}
 body.view-clock #kotoba-maker{display:none}
 #clock-maker{display:none}
+body.view-clock #e-utsusou-maker{display:none}
 body.view-clock #clock-maker{display:block}
 body.view-home #clock-maker,body.view-maker #clock-maker,body.view-kotoba #clock-maker{display:none}
 .t-sheet{justify-content:flex-start}
@@ -338,6 +340,7 @@ body.view-money #maker{display:none}
 body.view-money #kotoba-maker{display:none}
 body.view-money #clock-maker{display:none}
 #money-maker{display:none}
+body.view-money #e-utsusou-maker{display:none}
 body.view-money #money-maker{display:block}
 body.view-home #money-maker,body.view-maker #money-maker,body.view-kotoba #money-maker,body.view-clock #money-maker{display:none}
 .o-sheet{justify-content:flex-start}
@@ -388,6 +391,7 @@ body.view-count #kotoba-maker{display:none}
 body.view-count #clock-maker{display:none}
 body.view-count #money-maker{display:none}
 #count-maker{display:none}
+body.view-count #e-utsusou-maker{display:none}
 body.view-count #count-maker{display:block}
 body.view-home #count-maker,body.view-maker #count-maker,body.view-kotoba #count-maker,body.view-clock #count-maker,body.view-money #count-maker{display:none}
 .c-sheet{justify-content:flex-start}
@@ -417,6 +421,7 @@ body.view-dots #money-maker{display:none}
 body.view-dots #count-maker{display:none}
 body.view-dots #plan-maker{display:none}
 #dots-maker{display:none}
+body.view-dots #e-utsusou-maker{display:none}
 body.view-dots #dots-maker{display:block}
 body.view-home #dots-maker,body.view-maker #dots-maker,body.view-kotoba #dots-maker,body.view-clock #dots-maker,body.view-money #dots-maker,body.view-count #dots-maker,body.view-plan #dots-maker,body.view-shop #dots-maker,body.view-shapes #dots-maker{display:none}
 .d-sheet{justify-content:flex-start}
@@ -451,6 +456,7 @@ body.view-shapes #dots-maker{display:none}
 body.view-shapes #plan-maker{display:none}
 body.view-shapes #shop-maker{display:none}
 #shapes-maker{display:none}
+body.view-shapes #e-utsusou-maker{display:none}
 body.view-shapes #shapes-maker{display:block}
 body.view-home #shapes-maker,body.view-maker #shapes-maker,body.view-kotoba #shapes-maker,body.view-clock #shapes-maker,body.view-money #shapes-maker,body.view-count #shapes-maker,body.view-dots #shapes-maker,body.view-plan #shapes-maker,body.view-shop #shapes-maker{display:none}
 .f-sheet{justify-content:flex-start}
@@ -492,6 +498,7 @@ body.view-nakama #shapes-maker{display:none}
 body.view-nakama #plan-maker{display:none}
 body.view-nakama #shop-maker{display:none}
 #nakama-maker{display:none}
+body.view-nakama #e-utsusou-maker{display:none}
 body.view-nakama #nakama-maker{display:block}
 body.view-home #nakama-maker,body.view-maker #nakama-maker,body.view-kotoba #nakama-maker,body.view-clock #nakama-maker,body.view-money #nakama-maker,body.view-count #nakama-maker,body.view-dots #nakama-maker,body.view-plan #nakama-maker,body.view-shop #nakama-maker,body.view-shapes #nakama-maker{display:none}
 .n-sheet{justify-content:flex-start}
@@ -532,6 +539,7 @@ body.view-plan #clock-maker{display:none}
 body.view-plan #money-maker{display:none}
 body.view-plan #count-maker{display:none}
 #plan-maker{display:none}
+body.view-plan #e-utsusou-maker{display:none}
 body.view-plan #plan-maker{display:block}
 body.view-home #plan-maker,body.view-maker #plan-maker,body.view-kotoba #plan-maker,body.view-clock #plan-maker,body.view-money #plan-maker,body.view-count #plan-maker,body.view-dots #plan-maker,body.view-shop #plan-maker,body.view-shapes #plan-maker{display:none}
 .p-sheet{justify-content:flex-start;gap:2.4%}
@@ -677,6 +685,7 @@ body.view-shop #count-maker{display:none}
 body.view-shop #dots-maker{display:none}
 body.view-shop #plan-maker{display:none}
 #shop-maker{display:none}
+body.view-shop #e-utsusou-maker{display:none}
 body.view-shop #shop-maker{display:block}
 body.view-home #shop-maker,body.view-maker #shop-maker,body.view-kotoba #shop-maker,body.view-clock #shop-maker,body.view-money #shop-maker,body.view-count #shop-maker,body.view-dots #shop-maker,body.view-plan #shop-maker,body.view-shapes #shop-maker{display:none}
 .s-sheet{justify-content:flex-start;gap:2.2%}
@@ -743,8 +752,8 @@ button.s-item[aria-pressed="true"] .s-maru{border-color:#fff;background:#fff}
 
 /* ---------- line-copy (sen wo utsusou / mihon no tsuzuki) sheets ---------- */
 body.view-lines .home-only,body.view-cont .home-only{display:none}
-body.view-lines #maker,body.view-lines #kotoba-maker,body.view-lines #clock-maker,body.view-lines #money-maker,body.view-lines #count-maker,body.view-lines #dots-maker,body.view-lines #shapes-maker,body.view-lines #nakama-maker,body.view-lines #plan-maker,body.view-lines #shop-maker,body.view-lines #cont-maker{display:none}
-body.view-cont #maker,body.view-cont #kotoba-maker,body.view-cont #clock-maker,body.view-cont #money-maker,body.view-cont #count-maker,body.view-cont #dots-maker,body.view-cont #shapes-maker,body.view-cont #nakama-maker,body.view-cont #plan-maker,body.view-cont #shop-maker,body.view-cont #lines-maker{display:none}
+body.view-lines #maker,body.view-lines #kotoba-maker,body.view-lines #clock-maker,body.view-lines #money-maker,body.view-lines #count-maker,body.view-lines #dots-maker,body.view-lines #shapes-maker,body.view-lines #nakama-maker,body.view-lines #plan-maker,body.view-lines #shop-maker,body.view-lines #cont-maker,body.view-lines #e-utsusou-maker{display:none}
+body.view-cont #maker,body.view-cont #kotoba-maker,body.view-cont #clock-maker,body.view-cont #money-maker,body.view-cont #count-maker,body.view-cont #dots-maker,body.view-cont #shapes-maker,body.view-cont #nakama-maker,body.view-cont #plan-maker,body.view-cont #shop-maker,body.view-cont #lines-maker,body.view-cont #e-utsusou-maker{display:none}
 #lines-maker{display:none}
 body.view-lines #lines-maker{display:block}
 #cont-maker{display:none}
@@ -776,7 +785,7 @@ body.view-cont #cont-maker{display:block}
 
 /* ---------- symbol search (kigou wo sagasou) sheets ---------- */
 body.view-symbols .home-only{display:none}
-body.view-symbols #maker,body.view-symbols #kotoba-maker,body.view-symbols #clock-maker,body.view-symbols #money-maker,body.view-symbols #count-maker,body.view-symbols #dots-maker,body.view-symbols #shapes-maker,body.view-symbols #nakama-maker,body.view-symbols #plan-maker,body.view-symbols #shop-maker,body.view-symbols #lines-maker,body.view-symbols #cont-maker{display:none}
+body.view-symbols #maker,body.view-symbols #kotoba-maker,body.view-symbols #clock-maker,body.view-symbols #money-maker,body.view-symbols #count-maker,body.view-symbols #dots-maker,body.view-symbols #shapes-maker,body.view-symbols #nakama-maker,body.view-symbols #plan-maker,body.view-symbols #shop-maker,body.view-symbols #lines-maker,body.view-symbols #cont-maker,body.view-symbols #e-utsusou-maker{display:none}
 #symbols-maker{display:none}
 body.view-symbols #symbols-maker{display:block}
 .z-sheet{justify-content:flex-start}
@@ -813,10 +822,10 @@ body.view-symbols #symbols-maker{display:block}
 
 /* ---------- mite / sagashite / kazoeru (ms package) sheets ---------- */
 body.view-matome .home-only,body.view-sagasou .home-only,body.view-miwake .home-only,body.view-kazoe .home-only,body.view-oboe .home-only,body.view-tadoru .home-only,body.view-utsusu .home-only{display:none}
-body.view-matome #maker,body.view-matome #kotoba-maker,body.view-matome #clock-maker,body.view-matome #money-maker,body.view-matome #count-maker,body.view-matome #dots-maker,body.view-matome #shapes-maker,body.view-matome #nakama-maker,body.view-matome #plan-maker,body.view-matome #shop-maker,body.view-matome #lines-maker,body.view-matome #cont-maker,body.view-matome #symbols-maker,body.view-matome #sagasou-maker,body.view-matome #miwake-maker,body.view-matome #kazoe-maker{display:none}
-body.view-sagasou #maker,body.view-sagasou #kotoba-maker,body.view-sagasou #clock-maker,body.view-sagasou #money-maker,body.view-sagasou #count-maker,body.view-sagasou #dots-maker,body.view-sagasou #shapes-maker,body.view-sagasou #nakama-maker,body.view-sagasou #plan-maker,body.view-sagasou #shop-maker,body.view-sagasou #lines-maker,body.view-sagasou #cont-maker,body.view-sagasou #symbols-maker,body.view-sagasou #matome-maker,body.view-sagasou #miwake-maker,body.view-sagasou #kazoe-maker{display:none}
-body.view-miwake #maker,body.view-miwake #kotoba-maker,body.view-miwake #clock-maker,body.view-miwake #money-maker,body.view-miwake #count-maker,body.view-miwake #dots-maker,body.view-miwake #shapes-maker,body.view-miwake #nakama-maker,body.view-miwake #plan-maker,body.view-miwake #shop-maker,body.view-miwake #lines-maker,body.view-miwake #cont-maker,body.view-miwake #symbols-maker,body.view-miwake #matome-maker,body.view-miwake #sagasou-maker,body.view-miwake #kazoe-maker{display:none}
-body.view-kazoe #maker,body.view-kazoe #kotoba-maker,body.view-kazoe #clock-maker,body.view-kazoe #money-maker,body.view-kazoe #count-maker,body.view-kazoe #dots-maker,body.view-kazoe #shapes-maker,body.view-kazoe #nakama-maker,body.view-kazoe #plan-maker,body.view-kazoe #shop-maker,body.view-kazoe #lines-maker,body.view-kazoe #cont-maker,body.view-kazoe #symbols-maker,body.view-kazoe #matome-maker,body.view-kazoe #sagasou-maker,body.view-kazoe #miwake-maker{display:none}
+body.view-matome #maker,body.view-matome #kotoba-maker,body.view-matome #clock-maker,body.view-matome #money-maker,body.view-matome #count-maker,body.view-matome #dots-maker,body.view-matome #shapes-maker,body.view-matome #nakama-maker,body.view-matome #plan-maker,body.view-matome #shop-maker,body.view-matome #lines-maker,body.view-matome #cont-maker,body.view-matome #symbols-maker,body.view-matome #sagasou-maker,body.view-matome #miwake-maker,body.view-matome #kazoe-maker,body.view-matome #e-utsusou-maker{display:none}
+body.view-sagasou #maker,body.view-sagasou #kotoba-maker,body.view-sagasou #clock-maker,body.view-sagasou #money-maker,body.view-sagasou #count-maker,body.view-sagasou #dots-maker,body.view-sagasou #shapes-maker,body.view-sagasou #nakama-maker,body.view-sagasou #plan-maker,body.view-sagasou #shop-maker,body.view-sagasou #lines-maker,body.view-sagasou #cont-maker,body.view-sagasou #symbols-maker,body.view-sagasou #matome-maker,body.view-sagasou #miwake-maker,body.view-sagasou #kazoe-maker,body.view-sagasou #e-utsusou-maker{display:none}
+body.view-miwake #maker,body.view-miwake #kotoba-maker,body.view-miwake #clock-maker,body.view-miwake #money-maker,body.view-miwake #count-maker,body.view-miwake #dots-maker,body.view-miwake #shapes-maker,body.view-miwake #nakama-maker,body.view-miwake #plan-maker,body.view-miwake #shop-maker,body.view-miwake #lines-maker,body.view-miwake #cont-maker,body.view-miwake #symbols-maker,body.view-miwake #matome-maker,body.view-miwake #sagasou-maker,body.view-miwake #kazoe-maker,body.view-miwake #e-utsusou-maker{display:none}
+body.view-kazoe #maker,body.view-kazoe #kotoba-maker,body.view-kazoe #clock-maker,body.view-kazoe #money-maker,body.view-kazoe #count-maker,body.view-kazoe #dots-maker,body.view-kazoe #shapes-maker,body.view-kazoe #nakama-maker,body.view-kazoe #plan-maker,body.view-kazoe #shop-maker,body.view-kazoe #lines-maker,body.view-kazoe #cont-maker,body.view-kazoe #symbols-maker,body.view-kazoe #matome-maker,body.view-kazoe #sagasou-maker,body.view-kazoe #miwake-maker,body.view-kazoe #e-utsusou-maker{display:none}
 #matome-maker{display:none}
 body.view-matome #matome-maker{display:block}
 #sagasou-maker{display:none}
@@ -825,9 +834,9 @@ body.view-sagasou #sagasou-maker{display:block}
 body.view-miwake #miwake-maker{display:block}
 #kazoe-maker{display:none}
 body.view-kazoe #kazoe-maker{display:block}
-body.view-oboe #maker,body.view-oboe #kotoba-maker,body.view-oboe #clock-maker,body.view-oboe #money-maker,body.view-oboe #count-maker,body.view-oboe #dots-maker,body.view-oboe #shapes-maker,body.view-oboe #nakama-maker,body.view-oboe #plan-maker,body.view-oboe #shop-maker,body.view-oboe #lines-maker,body.view-oboe #cont-maker,body.view-oboe #symbols-maker,body.view-oboe #matome-maker,body.view-oboe #sagasou-maker,body.view-oboe #miwake-maker,body.view-oboe #kazoe-maker,body.view-oboe #tadoru-maker,body.view-oboe #utsusu-maker{display:none}
-body.view-tadoru #maker,body.view-tadoru #kotoba-maker,body.view-tadoru #clock-maker,body.view-tadoru #money-maker,body.view-tadoru #count-maker,body.view-tadoru #dots-maker,body.view-tadoru #shapes-maker,body.view-tadoru #nakama-maker,body.view-tadoru #plan-maker,body.view-tadoru #shop-maker,body.view-tadoru #lines-maker,body.view-tadoru #cont-maker,body.view-tadoru #symbols-maker,body.view-tadoru #matome-maker,body.view-tadoru #sagasou-maker,body.view-tadoru #miwake-maker,body.view-tadoru #kazoe-maker,body.view-tadoru #oboe-maker,body.view-tadoru #utsusu-maker{display:none}
-body.view-utsusu #maker,body.view-utsusu #kotoba-maker,body.view-utsusu #clock-maker,body.view-utsusu #money-maker,body.view-utsusu #count-maker,body.view-utsusu #dots-maker,body.view-utsusu #shapes-maker,body.view-utsusu #nakama-maker,body.view-utsusu #plan-maker,body.view-utsusu #shop-maker,body.view-utsusu #lines-maker,body.view-utsusu #cont-maker,body.view-utsusu #symbols-maker,body.view-utsusu #matome-maker,body.view-utsusu #sagasou-maker,body.view-utsusu #miwake-maker,body.view-utsusu #kazoe-maker,body.view-utsusu #oboe-maker,body.view-utsusu #tadoru-maker{display:none}
+body.view-oboe #maker,body.view-oboe #kotoba-maker,body.view-oboe #clock-maker,body.view-oboe #money-maker,body.view-oboe #count-maker,body.view-oboe #dots-maker,body.view-oboe #shapes-maker,body.view-oboe #nakama-maker,body.view-oboe #plan-maker,body.view-oboe #shop-maker,body.view-oboe #lines-maker,body.view-oboe #cont-maker,body.view-oboe #symbols-maker,body.view-oboe #matome-maker,body.view-oboe #sagasou-maker,body.view-oboe #miwake-maker,body.view-oboe #kazoe-maker,body.view-oboe #tadoru-maker,body.view-oboe #utsusu-maker,body.view-oboe #e-utsusou-maker{display:none}
+body.view-tadoru #maker,body.view-tadoru #kotoba-maker,body.view-tadoru #clock-maker,body.view-tadoru #money-maker,body.view-tadoru #count-maker,body.view-tadoru #dots-maker,body.view-tadoru #shapes-maker,body.view-tadoru #nakama-maker,body.view-tadoru #plan-maker,body.view-tadoru #shop-maker,body.view-tadoru #lines-maker,body.view-tadoru #cont-maker,body.view-tadoru #symbols-maker,body.view-tadoru #matome-maker,body.view-tadoru #sagasou-maker,body.view-tadoru #miwake-maker,body.view-tadoru #kazoe-maker,body.view-tadoru #oboe-maker,body.view-tadoru #utsusu-maker,body.view-tadoru #e-utsusou-maker{display:none}
+body.view-utsusu #maker,body.view-utsusu #kotoba-maker,body.view-utsusu #clock-maker,body.view-utsusu #money-maker,body.view-utsusu #count-maker,body.view-utsusu #dots-maker,body.view-utsusu #shapes-maker,body.view-utsusu #nakama-maker,body.view-utsusu #plan-maker,body.view-utsusu #shop-maker,body.view-utsusu #lines-maker,body.view-utsusu #cont-maker,body.view-utsusu #symbols-maker,body.view-utsusu #matome-maker,body.view-utsusu #sagasou-maker,body.view-utsusu #miwake-maker,body.view-utsusu #kazoe-maker,body.view-utsusu #oboe-maker,body.view-utsusu #tadoru-maker,body.view-utsusu #e-utsusou-maker{display:none}
 #oboe-maker{display:none}
 body.view-oboe #oboe-maker{display:block}
 #tadoru-maker{display:none}
@@ -835,7 +844,7 @@ body.view-tadoru #tadoru-maker{display:block}
 #utsusu-maker{display:none}
 body.view-utsusu #utsusu-maker{display:block}
 body.view-mawashi .home-only{display:none}
-body.view-mawashi #maker,body.view-mawashi #kotoba-maker,body.view-mawashi #clock-maker,body.view-mawashi #money-maker,body.view-mawashi #count-maker,body.view-mawashi #dots-maker,body.view-mawashi #shapes-maker,body.view-mawashi #nakama-maker,body.view-mawashi #plan-maker,body.view-mawashi #shop-maker,body.view-mawashi #lines-maker,body.view-mawashi #cont-maker,body.view-mawashi #symbols-maker,body.view-mawashi #matome-maker,body.view-mawashi #sagasou-maker,body.view-mawashi #miwake-maker,body.view-mawashi #kazoe-maker,body.view-mawashi #oboe-maker,body.view-mawashi #tadoru-maker,body.view-mawashi #utsusu-maker{display:none}
+body.view-mawashi #maker,body.view-mawashi #kotoba-maker,body.view-mawashi #clock-maker,body.view-mawashi #money-maker,body.view-mawashi #count-maker,body.view-mawashi #dots-maker,body.view-mawashi #shapes-maker,body.view-mawashi #nakama-maker,body.view-mawashi #plan-maker,body.view-mawashi #shop-maker,body.view-mawashi #lines-maker,body.view-mawashi #cont-maker,body.view-mawashi #symbols-maker,body.view-mawashi #matome-maker,body.view-mawashi #sagasou-maker,body.view-mawashi #miwake-maker,body.view-mawashi #kazoe-maker,body.view-mawashi #oboe-maker,body.view-mawashi #tadoru-maker,body.view-mawashi #utsusu-maker,body.view-mawashi #e-utsusou-maker{display:none}
 #mawashi-maker{display:none}
 body.view-mawashi #mawashi-maker{display:block}
 /* 08 mawashi: problems + cut-out strip in one SVG, fixed mm cell size */
@@ -889,7 +898,7 @@ body.view-mawashi #mawashi-maker{display:block}
 
 /* ---------- onaji ni natteru kana (machigai sagashi) sheets ---------- */
 body.view-machigai .home-only{display:none}
-body.view-machigai #maker,body.view-machigai #kotoba-maker,body.view-machigai #clock-maker,body.view-machigai #money-maker,body.view-machigai #count-maker,body.view-machigai #dots-maker,body.view-machigai #shapes-maker,body.view-machigai #nakama-maker,body.view-machigai #plan-maker,body.view-machigai #shop-maker,body.view-machigai #lines-maker,body.view-machigai #cont-maker,body.view-machigai #symbols-maker,body.view-machigai #matome-maker,body.view-machigai #sagasou-maker,body.view-machigai #miwake-maker,body.view-machigai #kazoe-maker,body.view-machigai #oboe-maker,body.view-machigai #tadoru-maker,body.view-machigai #utsusu-maker,body.view-machigai #mawashi-maker{display:none}
+body.view-machigai #maker,body.view-machigai #kotoba-maker,body.view-machigai #clock-maker,body.view-machigai #money-maker,body.view-machigai #count-maker,body.view-machigai #dots-maker,body.view-machigai #shapes-maker,body.view-machigai #nakama-maker,body.view-machigai #plan-maker,body.view-machigai #shop-maker,body.view-machigai #lines-maker,body.view-machigai #cont-maker,body.view-machigai #symbols-maker,body.view-machigai #matome-maker,body.view-machigai #sagasou-maker,body.view-machigai #miwake-maker,body.view-machigai #kazoe-maker,body.view-machigai #oboe-maker,body.view-machigai #tadoru-maker,body.view-machigai #utsusu-maker,body.view-machigai #mawashi-maker,body.view-machigai #e-utsusou-maker{display:none}
 #machigai-maker{display:none}
 body.view-machigai #machigai-maker{display:block}
 .oj-sheet{justify-content:flex-start}
@@ -914,7 +923,7 @@ body.view-machigai #machigai-maker{display:block}
 
 /* ---------- hanbun wo kakou (line symmetry) sheets ---------- */
 body.view-hanbun .home-only{display:none}
-body.view-hanbun #maker,body.view-hanbun #kotoba-maker,body.view-hanbun #clock-maker,body.view-hanbun #money-maker,body.view-hanbun #count-maker,body.view-hanbun #dots-maker,body.view-hanbun #shapes-maker,body.view-hanbun #nakama-maker,body.view-hanbun #plan-maker,body.view-hanbun #shop-maker,body.view-hanbun #lines-maker,body.view-hanbun #cont-maker,body.view-hanbun #symbols-maker,body.view-hanbun #matome-maker,body.view-hanbun #sagasou-maker,body.view-hanbun #miwake-maker,body.view-hanbun #kazoe-maker,body.view-hanbun #oboe-maker,body.view-hanbun #tadoru-maker,body.view-hanbun #utsusu-maker,body.view-hanbun #mawashi-maker,body.view-hanbun #machigai-maker,body.view-hanbun #watasu-maker{display:none}
+body.view-hanbun #maker,body.view-hanbun #kotoba-maker,body.view-hanbun #clock-maker,body.view-hanbun #money-maker,body.view-hanbun #count-maker,body.view-hanbun #dots-maker,body.view-hanbun #shapes-maker,body.view-hanbun #nakama-maker,body.view-hanbun #plan-maker,body.view-hanbun #shop-maker,body.view-hanbun #lines-maker,body.view-hanbun #cont-maker,body.view-hanbun #symbols-maker,body.view-hanbun #matome-maker,body.view-hanbun #sagasou-maker,body.view-hanbun #miwake-maker,body.view-hanbun #kazoe-maker,body.view-hanbun #oboe-maker,body.view-hanbun #tadoru-maker,body.view-hanbun #utsusu-maker,body.view-hanbun #mawashi-maker,body.view-hanbun #machigai-maker,body.view-hanbun #watasu-maker,body.view-hanbun #e-utsusou-maker{display:none}
 #hanbun-maker{display:none}
 body.view-hanbun #hanbun-maker{display:block}
 .hb-sheet{justify-content:flex-start}
@@ -931,7 +940,7 @@ body.view-hanbun #hanbun-maker{display:block}
 
 /* ---------- suuji wo tsunagou (number dot-to-dot) sheets ---------- */
 body.view-suuji .home-only{display:none}
-body.view-suuji #maker,body.view-suuji #kotoba-maker,body.view-suuji #clock-maker,body.view-suuji #money-maker,body.view-suuji #count-maker,body.view-suuji #dots-maker,body.view-suuji #shapes-maker,body.view-suuji #nakama-maker,body.view-suuji #plan-maker,body.view-suuji #shop-maker,body.view-suuji #lines-maker,body.view-suuji #cont-maker,body.view-suuji #symbols-maker,body.view-suuji #matome-maker,body.view-suuji #sagasou-maker,body.view-suuji #miwake-maker,body.view-suuji #kazoe-maker,body.view-suuji #oboe-maker,body.view-suuji #tadoru-maker,body.view-suuji #utsusu-maker,body.view-suuji #mawashi-maker,body.view-suuji #machigai-maker,body.view-suuji #hanbun-maker,body.view-suuji #watasu-maker,body.view-suuji #hajime-maker{display:none}
+body.view-suuji #maker,body.view-suuji #kotoba-maker,body.view-suuji #clock-maker,body.view-suuji #money-maker,body.view-suuji #count-maker,body.view-suuji #dots-maker,body.view-suuji #shapes-maker,body.view-suuji #nakama-maker,body.view-suuji #plan-maker,body.view-suuji #shop-maker,body.view-suuji #lines-maker,body.view-suuji #cont-maker,body.view-suuji #symbols-maker,body.view-suuji #matome-maker,body.view-suuji #sagasou-maker,body.view-suuji #miwake-maker,body.view-suuji #kazoe-maker,body.view-suuji #oboe-maker,body.view-suuji #tadoru-maker,body.view-suuji #utsusu-maker,body.view-suuji #mawashi-maker,body.view-suuji #machigai-maker,body.view-suuji #hanbun-maker,body.view-suuji #watasu-maker,body.view-suuji #hajime-maker,body.view-suuji #e-utsusou-maker{display:none}
 #suuji-maker{display:none}
 body.view-suuji #suuji-maker{display:block}
 .su-sheet{justify-content:flex-start}
@@ -945,7 +954,7 @@ body.view-suuji #suuji-maker{display:block}
 
 /* ---------- darega watasu (kokugo / tanbun dokkai) sheets ---------- */
 body.view-watasu .home-only{display:none}
-body.view-watasu #maker,body.view-watasu #kotoba-maker,body.view-watasu #clock-maker,body.view-watasu #money-maker,body.view-watasu #count-maker,body.view-watasu #dots-maker,body.view-watasu #shapes-maker,body.view-watasu #nakama-maker,body.view-watasu #plan-maker,body.view-watasu #shop-maker,body.view-watasu #lines-maker,body.view-watasu #cont-maker,body.view-watasu #symbols-maker,body.view-watasu #matome-maker,body.view-watasu #sagasou-maker,body.view-watasu #miwake-maker,body.view-watasu #kazoe-maker,body.view-watasu #oboe-maker,body.view-watasu #tadoru-maker,body.view-watasu #utsusu-maker,body.view-watasu #mawashi-maker,body.view-watasu #machigai-maker{display:none}
+body.view-watasu #maker,body.view-watasu #kotoba-maker,body.view-watasu #clock-maker,body.view-watasu #money-maker,body.view-watasu #count-maker,body.view-watasu #dots-maker,body.view-watasu #shapes-maker,body.view-watasu #nakama-maker,body.view-watasu #plan-maker,body.view-watasu #shop-maker,body.view-watasu #lines-maker,body.view-watasu #cont-maker,body.view-watasu #symbols-maker,body.view-watasu #matome-maker,body.view-watasu #sagasou-maker,body.view-watasu #miwake-maker,body.view-watasu #kazoe-maker,body.view-watasu #oboe-maker,body.view-watasu #tadoru-maker,body.view-watasu #utsusu-maker,body.view-watasu #mawashi-maker,body.view-watasu #machigai-maker,body.view-watasu #e-utsusou-maker{display:none}
 #watasu-maker{display:none}
 body.view-watasu #watasu-maker{display:block}
 .dw-sheet{justify-content:flex-start}
@@ -971,7 +980,7 @@ body.view-watasu #watasu-maker{display:block}
 
 /* ---------- hajimeno moji (kokugo / hiragana - oto to moji) sheets ---------- */
 body.view-hajime .home-only{display:none}
-body.view-hajime #maker,body.view-hajime #kotoba-maker,body.view-hajime #clock-maker,body.view-hajime #money-maker,body.view-hajime #count-maker,body.view-hajime #dots-maker,body.view-hajime #shapes-maker,body.view-hajime #nakama-maker,body.view-hajime #plan-maker,body.view-hajime #shop-maker,body.view-hajime #lines-maker,body.view-hajime #cont-maker,body.view-hajime #symbols-maker,body.view-hajime #matome-maker,body.view-hajime #sagasou-maker,body.view-hajime #miwake-maker,body.view-hajime #kazoe-maker,body.view-hajime #oboe-maker,body.view-hajime #tadoru-maker,body.view-hajime #utsusu-maker,body.view-hajime #mawashi-maker,body.view-hajime #machigai-maker,body.view-hajime #hanbun-maker,body.view-hajime #watasu-maker{display:none}
+body.view-hajime #maker,body.view-hajime #kotoba-maker,body.view-hajime #clock-maker,body.view-hajime #money-maker,body.view-hajime #count-maker,body.view-hajime #dots-maker,body.view-hajime #shapes-maker,body.view-hajime #nakama-maker,body.view-hajime #plan-maker,body.view-hajime #shop-maker,body.view-hajime #lines-maker,body.view-hajime #cont-maker,body.view-hajime #symbols-maker,body.view-hajime #matome-maker,body.view-hajime #sagasou-maker,body.view-hajime #miwake-maker,body.view-hajime #kazoe-maker,body.view-hajime #oboe-maker,body.view-hajime #tadoru-maker,body.view-hajime #utsusu-maker,body.view-hajime #mawashi-maker,body.view-hajime #machigai-maker,body.view-hajime #hanbun-maker,body.view-hajime #watasu-maker,body.view-hajime #e-utsusou-maker{display:none}
 #hajime-maker{display:none}
 body.view-hajime #hajime-maker{display:block}
 .hj-sheet{justify-content:flex-start}
@@ -996,7 +1005,7 @@ body.view-hajime #hajime-maker{display:block}
 
 /* ---------- onaji kotoba (kokugo / hiragana - moji no narabikata) sheets ---------- */
 body.view-onaji-kotoba .home-only{display:none}
-body.view-onaji-kotoba #maker,body.view-onaji-kotoba #kotoba-maker,body.view-onaji-kotoba #clock-maker,body.view-onaji-kotoba #money-maker,body.view-onaji-kotoba #count-maker,body.view-onaji-kotoba #dots-maker,body.view-onaji-kotoba #shapes-maker,body.view-onaji-kotoba #nakama-maker,body.view-onaji-kotoba #plan-maker,body.view-onaji-kotoba #shop-maker,body.view-onaji-kotoba #lines-maker,body.view-onaji-kotoba #cont-maker,body.view-onaji-kotoba #symbols-maker,body.view-onaji-kotoba #matome-maker,body.view-onaji-kotoba #sagasou-maker,body.view-onaji-kotoba #miwake-maker,body.view-onaji-kotoba #kazoe-maker,body.view-onaji-kotoba #oboe-maker,body.view-onaji-kotoba #tadoru-maker,body.view-onaji-kotoba #utsusu-maker,body.view-onaji-kotoba #mawashi-maker,body.view-onaji-kotoba #machigai-maker,body.view-onaji-kotoba #hanbun-maker,body.view-onaji-kotoba #watasu-maker,body.view-onaji-kotoba #hajime-maker,body.view-onaji-kotoba #suuji-maker{display:none}
+body.view-onaji-kotoba #maker,body.view-onaji-kotoba #kotoba-maker,body.view-onaji-kotoba #clock-maker,body.view-onaji-kotoba #money-maker,body.view-onaji-kotoba #count-maker,body.view-onaji-kotoba #dots-maker,body.view-onaji-kotoba #shapes-maker,body.view-onaji-kotoba #nakama-maker,body.view-onaji-kotoba #plan-maker,body.view-onaji-kotoba #shop-maker,body.view-onaji-kotoba #lines-maker,body.view-onaji-kotoba #cont-maker,body.view-onaji-kotoba #symbols-maker,body.view-onaji-kotoba #matome-maker,body.view-onaji-kotoba #sagasou-maker,body.view-onaji-kotoba #miwake-maker,body.view-onaji-kotoba #kazoe-maker,body.view-onaji-kotoba #oboe-maker,body.view-onaji-kotoba #tadoru-maker,body.view-onaji-kotoba #utsusu-maker,body.view-onaji-kotoba #mawashi-maker,body.view-onaji-kotoba #machigai-maker,body.view-onaji-kotoba #hanbun-maker,body.view-onaji-kotoba #watasu-maker,body.view-onaji-kotoba #hajime-maker,body.view-onaji-kotoba #suuji-maker,body.view-onaji-kotoba #e-utsusou-maker{display:none}
 #onaji-kotoba-maker{display:none}
 body.view-onaji-kotoba #onaji-kotoba-maker{display:block}
 .ok-sheet{justify-content:flex-start}
@@ -1029,7 +1038,7 @@ body.view-onaji-kotoba #onaji-kotoba-maker{display:block}
 
 /* ---------- sakuranbo-zan (cherry calculation) sheets ---------- */
 body.view-sakuranbo .home-only{display:none}
-body.view-sakuranbo #maker,body.view-sakuranbo #kotoba-maker,body.view-sakuranbo #clock-maker,body.view-sakuranbo #money-maker,body.view-sakuranbo #count-maker,body.view-sakuranbo #dots-maker,body.view-sakuranbo #shapes-maker,body.view-sakuranbo #nakama-maker,body.view-sakuranbo #plan-maker,body.view-sakuranbo #shop-maker,body.view-sakuranbo #lines-maker,body.view-sakuranbo #cont-maker,body.view-sakuranbo #symbols-maker,body.view-sakuranbo #matome-maker,body.view-sakuranbo #sagasou-maker,body.view-sakuranbo #miwake-maker,body.view-sakuranbo #kazoe-maker,body.view-sakuranbo #oboe-maker,body.view-sakuranbo #tadoru-maker,body.view-sakuranbo #utsusu-maker,body.view-sakuranbo #mawashi-maker,body.view-sakuranbo #machigai-maker,body.view-sakuranbo #hanbun-maker,body.view-sakuranbo #watasu-maker,body.view-sakuranbo #hajime-maker,body.view-sakuranbo #suuji-maker,body.view-sakuranbo #onaji-kotoba-maker{display:none}
+body.view-sakuranbo #maker,body.view-sakuranbo #kotoba-maker,body.view-sakuranbo #clock-maker,body.view-sakuranbo #money-maker,body.view-sakuranbo #count-maker,body.view-sakuranbo #dots-maker,body.view-sakuranbo #shapes-maker,body.view-sakuranbo #nakama-maker,body.view-sakuranbo #plan-maker,body.view-sakuranbo #shop-maker,body.view-sakuranbo #lines-maker,body.view-sakuranbo #cont-maker,body.view-sakuranbo #symbols-maker,body.view-sakuranbo #matome-maker,body.view-sakuranbo #sagasou-maker,body.view-sakuranbo #miwake-maker,body.view-sakuranbo #kazoe-maker,body.view-sakuranbo #oboe-maker,body.view-sakuranbo #tadoru-maker,body.view-sakuranbo #utsusu-maker,body.view-sakuranbo #mawashi-maker,body.view-sakuranbo #machigai-maker,body.view-sakuranbo #hanbun-maker,body.view-sakuranbo #watasu-maker,body.view-sakuranbo #hajime-maker,body.view-sakuranbo #suuji-maker,body.view-sakuranbo #onaji-kotoba-maker,body.view-sakuranbo #e-utsusou-maker{display:none}
 #sakuranbo-maker{display:none}
 body.view-sakuranbo #sakuranbo-maker{display:block}
 @media print{
@@ -1055,7 +1064,7 @@ body.view-sakuranbo #sakuranbo-maker{display:block}
 
 /* ---------- sugu migi hidari (position / direction) sheets ---------- */
 body.view-sugu .home-only{display:none}
-body.view-sugu #maker,body.view-sugu #kotoba-maker,body.view-sugu #clock-maker,body.view-sugu #money-maker,body.view-sugu #count-maker,body.view-sugu #dots-maker,body.view-sugu #shapes-maker,body.view-sugu #nakama-maker,body.view-sugu #plan-maker,body.view-sugu #shop-maker,body.view-sugu #lines-maker,body.view-sugu #cont-maker,body.view-sugu #symbols-maker,body.view-sugu #matome-maker,body.view-sugu #sagasou-maker,body.view-sugu #miwake-maker,body.view-sugu #kazoe-maker,body.view-sugu #oboe-maker,body.view-sugu #tadoru-maker,body.view-sugu #utsusu-maker,body.view-sugu #mawashi-maker,body.view-sugu #machigai-maker,body.view-sugu #hanbun-maker,body.view-sugu #watasu-maker,body.view-sugu #hajime-maker,body.view-sugu #suuji-maker,body.view-sugu #onaji-kotoba-maker,body.view-sugu #sakuranbo-maker{display:none}
+body.view-sugu #maker,body.view-sugu #kotoba-maker,body.view-sugu #clock-maker,body.view-sugu #money-maker,body.view-sugu #count-maker,body.view-sugu #dots-maker,body.view-sugu #shapes-maker,body.view-sugu #nakama-maker,body.view-sugu #plan-maker,body.view-sugu #shop-maker,body.view-sugu #lines-maker,body.view-sugu #cont-maker,body.view-sugu #symbols-maker,body.view-sugu #matome-maker,body.view-sugu #sagasou-maker,body.view-sugu #miwake-maker,body.view-sugu #kazoe-maker,body.view-sugu #oboe-maker,body.view-sugu #tadoru-maker,body.view-sugu #utsusu-maker,body.view-sugu #mawashi-maker,body.view-sugu #machigai-maker,body.view-sugu #hanbun-maker,body.view-sugu #watasu-maker,body.view-sugu #hajime-maker,body.view-sugu #suuji-maker,body.view-sugu #onaji-kotoba-maker,body.view-sugu #sakuranbo-maker,body.view-sugu #e-utsusou-maker{display:none}
 #sugu-maker{display:none}
 body.view-sugu #sugu-maker{display:block}
 .sg-sheet{justify-content:flex-start}
@@ -1099,7 +1108,7 @@ body.view-sugu #sugu-maker{display:block}
 
 /* ---------- ookii kazu (suu / ryou - kazu no daishou) sheets ---------- */
 body.view-ookii-kazu .home-only{display:none}
-body.view-ookii-kazu #maker,body.view-ookii-kazu #kotoba-maker,body.view-ookii-kazu #clock-maker,body.view-ookii-kazu #money-maker,body.view-ookii-kazu #count-maker,body.view-ookii-kazu #dots-maker,body.view-ookii-kazu #shapes-maker,body.view-ookii-kazu #nakama-maker,body.view-ookii-kazu #plan-maker,body.view-ookii-kazu #shop-maker,body.view-ookii-kazu #lines-maker,body.view-ookii-kazu #cont-maker,body.view-ookii-kazu #symbols-maker,body.view-ookii-kazu #matome-maker,body.view-ookii-kazu #sagasou-maker,body.view-ookii-kazu #miwake-maker,body.view-ookii-kazu #kazoe-maker,body.view-ookii-kazu #oboe-maker,body.view-ookii-kazu #tadoru-maker,body.view-ookii-kazu #utsusu-maker,body.view-ookii-kazu #mawashi-maker,body.view-ookii-kazu #machigai-maker,body.view-ookii-kazu #hanbun-maker,body.view-ookii-kazu #watasu-maker,body.view-ookii-kazu #hajime-maker,body.view-ookii-kazu #suuji-maker,body.view-ookii-kazu #onaji-kotoba-maker,body.view-ookii-kazu #sakuranbo-maker,body.view-ookii-kazu #sugu-maker{display:none}
+body.view-ookii-kazu #maker,body.view-ookii-kazu #kotoba-maker,body.view-ookii-kazu #clock-maker,body.view-ookii-kazu #money-maker,body.view-ookii-kazu #count-maker,body.view-ookii-kazu #dots-maker,body.view-ookii-kazu #shapes-maker,body.view-ookii-kazu #nakama-maker,body.view-ookii-kazu #plan-maker,body.view-ookii-kazu #shop-maker,body.view-ookii-kazu #lines-maker,body.view-ookii-kazu #cont-maker,body.view-ookii-kazu #symbols-maker,body.view-ookii-kazu #matome-maker,body.view-ookii-kazu #sagasou-maker,body.view-ookii-kazu #miwake-maker,body.view-ookii-kazu #kazoe-maker,body.view-ookii-kazu #oboe-maker,body.view-ookii-kazu #tadoru-maker,body.view-ookii-kazu #utsusu-maker,body.view-ookii-kazu #mawashi-maker,body.view-ookii-kazu #machigai-maker,body.view-ookii-kazu #hanbun-maker,body.view-ookii-kazu #watasu-maker,body.view-ookii-kazu #hajime-maker,body.view-ookii-kazu #suuji-maker,body.view-ookii-kazu #onaji-kotoba-maker,body.view-ookii-kazu #sakuranbo-maker,body.view-ookii-kazu #sugu-maker,body.view-ookii-kazu #e-utsusou-maker{display:none}
 #ookii-kazu-maker{display:none}
 body.view-ookii-kazu #ookii-kazu-maker{display:block}
 #okzTypeSeg button:disabled{opacity:.38;cursor:not-allowed}
@@ -1139,6 +1148,38 @@ body.view-ookii-kazu #ookii-kazu-maker{display:block}
   /* 画面で「こたえを表示」を押したまま印刷しても、子ども用シートに答えの○は出さない（例題の手がかりだけ出す） */
   .okz-sheet.show-ans .okz-cell.ans::after{display:none}
   .okz-cell.hint::after{display:block}
+}
+
+/* ---------- e wo utsusou (picture copying on a dot grid) sheets ---------- */
+body.view-e-utsusou .home-only{display:none}
+body.view-e-utsusou #maker,body.view-e-utsusou #kotoba-maker,body.view-e-utsusou #clock-maker,body.view-e-utsusou #money-maker,body.view-e-utsusou #count-maker,body.view-e-utsusou #dots-maker,body.view-e-utsusou #shapes-maker,body.view-e-utsusou #nakama-maker,body.view-e-utsusou #plan-maker,body.view-e-utsusou #shop-maker,body.view-e-utsusou #lines-maker,body.view-e-utsusou #cont-maker,body.view-e-utsusou #symbols-maker,body.view-e-utsusou #matome-maker,body.view-e-utsusou #sagasou-maker,body.view-e-utsusou #miwake-maker,body.view-e-utsusou #kazoe-maker,body.view-e-utsusou #oboe-maker,body.view-e-utsusou #tadoru-maker,body.view-e-utsusou #utsusu-maker,body.view-e-utsusou #mawashi-maker,body.view-e-utsusou #machigai-maker,body.view-e-utsusou #hanbun-maker,body.view-e-utsusou #watasu-maker,body.view-e-utsusou #hajime-maker,body.view-e-utsusou #suuji-maker,body.view-e-utsusou #onaji-kotoba-maker,body.view-e-utsusou #sakuranbo-maker,body.view-e-utsusou #sugu-maker,body.view-e-utsusou #ookii-kazu-maker{display:none}
+#e-utsusou-maker{display:none}
+body.view-e-utsusou #e-utsusou-maker{display:block}
+.eu-sheet{justify-content:flex-start}
+.eu-main{flex:1;display:flex;flex-direction:column;min-height:0}
+.eu-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}
+.eu-qs{flex:1;display:flex;flex-direction:column;min-height:0}
+.eu-q{flex:1 1 0;display:flex;flex-direction:column;border-bottom:2px dashed #cfd4da;padding:1.2% 0 1.6%;min-height:0;min-width:0}
+.eu-q:last-child{border-bottom:0}
+.eu-qnum{font-weight:900;color:#111;font-size:clamp(.9rem,3.4cqw,1.2rem);line-height:1.3;margin-bottom:1%}
+.eu-pair{flex:1;display:flex;align-items:center;gap:4%;min-height:0}
+.eu-panel{flex:1 1 0;min-width:0}
+.eu-panel svg{width:100%;height:auto;display:block}
+.eu-arrow{font-weight:900;color:#90a4ae;font-size:clamp(1.1rem,4cqw,1.7rem);flex:none}
+.eu-redo{margin-top:4px;text-align:right}
+.eu-redo-btn{font-size:.72rem;line-height:1.25;padding:4px 10px;border:1px solid #aeb9c6;border-radius:999px;background:#fff;color:#4a5561;cursor:pointer;font-weight:700;letter-spacing:.02em}
+.eu-redo-btn:hover,.eu-redo-btn:focus-visible{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.eu-ans-pair{display:flex;gap:6%}
+.eu-ans-fig{flex:1 1 0;min-width:0;text-align:center}
+.eu-ans-fig svg{width:100%;height:auto;display:block}
+.eu-ans-cap{font-weight:700;margin-top:2px}
+@media screen and (max-width:600px){
+  #euSheets .sheet{aspect-ratio:auto}
+  #euSheets .eu-q{flex:none}
+}
+@media print{
+  .eu-sheet{height:270mm}
+  .eu-redo{display:none !important}
 }
 
 /* ---------- in-page print view (fallback when a new tab cannot open) ---------- */
@@ -1185,7 +1226,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
   /* 5問=1枚を厳守: 2枚目以降のシートは必ず新しいページから始める
      （時計・ことば・お金など複数枚に分かれるプリントのずれ防止） */
   .sheet + .sheet{page-break-before:always;break-before:page}
-  .t-problem,.k-problem,.o-problem,.c-problem,.d-problem,.w-problem,.sg-q{page-break-inside:avoid;break-inside:avoid}
+  .t-problem,.k-problem,.o-problem,.c-problem,.d-problem,.w-problem,.sg-q,.eu-q{page-break-inside:avoid;break-inside:avoid}
   .sheet.focus .col{display:flex !important;gap:0;padding:0 4.5%}
   .sheet.focus .col + .col{border-left:2.5px dashed #8a8a8a}
   .sheet.nofold .col + .col{border-left:2.5px solid transparent}
@@ -1252,6 +1293,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <li><a href="#machigai">おなじに なっているかな？（間違い探し）</a></li>
         <li><a href="#hanbun">はんぶんを かこう（線対称）</a></li>
         <li><a href="#suuji-tsunagou">すうじを つなごう（数字の点つなぎ）</a></li>
+        <li><a href="#e-utsusou">えを うつそう（見本を写す点描写）</a></li>
         <li><a href="#plan">時間の使い方（出発までの予定）</a></li>
         <li><a href="#shop">お金の使い方（バス代を残す買い物）</a></li>
         <li><a href="#faq">よくある質問</a></li>
@@ -1302,6 +1344,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <li><a href="#machigai" data-side="machigai">間違い探し「おなじに なっているかな？」</a></li>
         <li><a href="#hanbun" data-side="hanbun">線対称「はんぶんを かこう」</a></li>
         <li><a href="#suuji-tsunagou" data-side="suuji">数字の点つなぎ「すうじを つなごう」</a></li>
+        <li><a href="#e-utsusou" data-side="e-utsusou">点描写「えを うつそう」</a></li>
         <li><a href="#shapes" data-side="shapes">同じもの探し「おなじ かたちを さがそう」</a></li>
       </ul>
       <p class="side-cat">仲間分け</p>
@@ -3577,7 +3620,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </div>
     <div class="maker-page-head">
       <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
-      <p>図形・空間の他のプリントは、<a href="#dots">点描写「てんを うつそう」</a>、<a href="#lines">線の点描写「せんを うつそう」</a>、<a href="#continue">みほんの つづきを かこう</a>、<a href="#machigai">間違い探し「おなじに なっているかな？」</a>、<a href="#hanbun">線対称「はんぶんを かこう」</a>、<a href="#shapes">同じもの探し「おなじ かたちを さがそう」</a>から作れます。</p>
+      <p>図形・空間の他のプリントは、<a href="#dots">点描写「てんを うつそう」</a>、<a href="#lines">線の点描写「せんを うつそう」</a>、<a href="#continue">みほんの つづきを かこう</a>、<a href="#machigai">間違い探し「おなじに なっているかな？」</a>、<a href="#hanbun">線対称「はんぶんを かこう」</a>、<a href="#e-utsusou">点描写「えを うつそう」</a>、<a href="#shapes">同じもの探し「おなじ かたちを さがそう」</a>から作れます。</p>
     </div>
     <h3>このプリントについて（対象・ねらい・使い方）</h3>
     <div class="maker-head">
@@ -3590,6 +3633,86 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <tr><th>つまずきへの対応</th><td>次の数字が見つからないときは「つぎの すうじは どこかな？」、順番で迷うときは「いまの すうじの つぎは いくつかな？」と声をかけ、指でたどりながら探すと進めやすくなります。詳しくは解答に付く支援のヒントのページもご覧ください。</td></tr>
       </table>
     </div>
+  </section>
+
+  <section class="print-area" id="e-utsusou-maker" aria-labelledby="e-utsusou-h">
+    <h2 id="e-utsusou-h">えを うつそう｜見本の絵を点に写すプリントを作る（図形・空間）</h2>
+    <p class="section-lead" style="margin-bottom:12px">左の見本（点の上に線で描かれた絵）を見て、右の点へ同じ絵を写す点描写のプリントです。1枚に2問入りです。段階は、かんたん（4×4の点）→ふつう（5×5の点）→ちょっと むずかしい（6×6の点）の3段階で、絵は段階ごとに、かんたん6種・ふつう5種・ちょっと むずかしい5種の計16種類あり、作るたびに絵と左右の向きがランダムに変わります。「はじめの1本だけ手がかり」をオンにすると、最初の線分だけ薄い赤の点線で出ます（印刷にもそのまま入ります）。表示中のプリントが、そのまま印刷されます。シートごとに照合番号が付き、解答とはその番号で照らし合わせられます。</p>
+    <div class="maker">
+      <div class="maker-body">
+        <div class="controls-col">
+          <div class="controls">
+            <fieldset>
+              <legend>段階</legend>
+              <div class="seg levels" id="euLevelSeg" role="group" aria-label="えを うつそうの段階"></div>
+              <p class="hint" id="euLevelAim" aria-live="polite"></p>
+              <p class="hint">学年も段階名も、プリント用紙には印刷されません。</p>
+            </fieldset>
+            <fieldset>
+              <legend>作る枚数</legend>
+              <div class="seg" id="euCopySeg" role="group" aria-label="えを うつそうの作る枚数">
+                <button type="button" data-eucopies="1" aria-pressed="true">1枚</button>
+                <button type="button" data-eucopies="5" aria-pressed="false">5枚</button>
+                <button type="button" data-eucopies="10" aria-pressed="false">10枚</button>
+              </div>
+              <p class="hint">1枚は2問（見本と写す場所のペアが2つ）です。枚数ごとに、絵と向きが変わります。</p>
+            </fieldset>
+            <fieldset>
+              <legend>表示・印刷</legend>
+              <div class="toggles" id="euToggleGroup">
+                <button type="button" data-eutoggle="hint" aria-pressed="false">はじめの1本だけ手がかり</button>
+                <button type="button" data-eutoggle="withAns" aria-pressed="false">解答つきで印刷する</button>
+              </div>
+              <p class="hint">「はじめの1本だけ手がかり」は標準オフです。オンにすると、右側の点に最初の線分だけ薄い赤の点線で出て、印刷にもそのまま入ります。「解答つきで印刷する」をオンにすると、「問題をPDFで開く」で印刷したときに、末尾に解答（照合番号つき）と支援のヒントが付きます。画面の解答は、各シートの下の折りたたみから見られます。</p>
+            </fieldset>
+          </div>
+        </div>
+        <div class="preview-col">
+          <div class="preview-head">
+            <h3>こういうふうにプリントされます</h3>
+            <p id="euPreviewHeadNote">開いた時点で、すでにランダム生成したプリントを表示しています。A4縦・なまえ・日付欄つきで、白黒印刷でも読める形です。</p>
+          </div>
+          <div class="sheets" id="euSheets" aria-label="えを うつそうプリントのプレビュー"></div>
+          <p class="status" id="euStatus" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="euRegenBtn">作り直す</button>
+          </div>
+          <div class="print-actions" role="group" aria-label="えを うつそうプリントをPDFで開く・印刷">
+            <button type="button" class="pa-q" id="euPrintQ">問題をPDFで開く<small>別タブで開いて印刷・保存</small></button>
+            <button type="button" class="pa-a" id="euPrintA">解答をPDFで開く<small>先生・保護者用</small></button>
+            <button type="button" class="pa-both" id="euPrintBoth">問題と解答を開く<small>まとめて両方</small></button>
+          </div>
+          <p class="hint">ボタンを押すと印刷用のページが新しいタブで開きます。開かない環境では、このページ内に印刷用表示を出します。解答には、見本の絵をそのまま描いた答え図と、確かめ方と声かけ例を載せた支援のヒントのページが付きます。</p>
+          <div class="mobile-printbar">
+            <button type="button" class="pa-q" data-euprint="q">問題をPDFで開く</button>
+            <button type="button" class="pa-a" data-euprint="a">解答をPDFで開く</button>
+            <button type="button" class="pa-both" data-euprint="both">両方開く</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="maker-page-head">
+      <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
+      <p>図形・空間の他のプリントは、<a href="#dots">点描写「てんを うつそう」</a>、<a href="#lines">線の点描写「せんを うつそう」</a>、<a href="#continue">みほんの つづきを かこう</a>、<a href="#machigai">間違い探し「おなじに なっているかな？」</a>、<a href="#hanbun">線対称「はんぶんを かこう」</a>、<a href="#suuji-tsunagou">数字の点つなぎ「すうじを つなごう」</a>、<a href="#shapes">同じもの探し「おなじ かたちを さがそう」</a>から作れます。</p>
+    </div>
+    <h3>このプリントについて（対象・ねらい・使い方）</h3>
+    <div class="maker-head">
+      <table class="meta">
+        <tr><th>対象</th><td>見本の絵を見て、同じ絵を点の上に写す練習をしているお子さん（放課後等デイサービス、特別支援学級・学校、ご家庭での学習を想定しています）。線だけを写す「せんを うつそう」に慣れてきた子の、次の段階としても使えます。</td></tr>
+        <tr><th>ねらい</th><td>左の見本の絵を、右の点の上に同じに写すこと。線がどの点とどの点を結んでいるかを1本ずつ見比べて確かめながら手を動かす、位置の把握と目と手の協応の練習になります。</td></tr>
+        <tr><th>段階</th><td>段階1＝かんたん（4×4の点、絵6種・線4〜9本）、段階2＝ふつう（5×5の点、絵5種・線5〜12本）、段階3＝ちょっと むずかしい（6×6の点、絵5種・線11〜15本）の3段階です。絵は作るたびにランダムに変わり、一部の絵は左右反転でも出ます。1枚の2問で絵が重なることはありません。段階名は画面だけに表示され、プリント用紙には印刷されません。</td></tr>
+        <tr><th>使い方</th><td>見本の線がどの点とどの点を結んでいるか確かめてから、右の点に同じ線を引きます。上の設定で段階・作る枚数を選ぶと、プレビューがその場で変わります。気に入らない問題は、各問題の「この もんだいだけ かえる」ボタンで1問だけ作り直せます。丸付けでは、各シート下の折りたたみ式の解答、または解答プリント（照合番号が問題と一致）で、答えの図と見比べて確かめられます。</td></tr>
+        <tr><th>用紙</th><td>A4縦向き、1枚に2問です。点と線は黒を基調にし、白黒印刷でも読める形です。解答では、写す絵を赤で示します。</td></tr>
+        <tr><th>つまずきへの対応</th><td>書き始められないときは「はじめの1本だけ手がかり」をオンにすると、最初の線分だけ薄い赤の点線で出ます（印刷にも入ります）。点の位置が伝わりにくいときは「上から○番目、左から○番目の点から」と言葉で伝えると捉えやすくなります。詳しくは解答に付く支援のヒントのページもご覧ください。</td></tr>
+      </table>
+    </div>
+    <h3>使い方の補足</h3>
+    <ul class="plain">
+      <li>絵は作るたびに変わるため、同じ段階でも毎回ちがう問題が出ます。形を覚えて答えることができないので、見て確かめる力そのものを繰り返し練習できます。</li>
+      <li>まずは見本の線を指でなぞって、どの点とどの点を結んでいるか確かめてから描くと進めやすくなります。</li>
+      <li>印刷時は、2問で1枚（A4縦1ページ）に収まります。作る枚数を増やすと、その分だけ新しいページが続きます。</li>
+      <li>線が少しずれても、点と点が結べていれば「できた」として認めてあげてください。慣れてきたら、手がかりをオフにして取り組みます。</li>
+    </ul>
   </section>
 
   <section class="print-area" id="watasu-maker" aria-labelledby="watasu-h">
@@ -3984,7 +4107,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
 
   <section id="categories" class="home-only" aria-labelledby="cat-h">
     <h2 id="cat-h">教材一覧</h2>
-    <p class="section-lead">計算プリントと、さくらんぼ算プリント、ことばプリント「うえ？した？」、短文読解プリント「だれが わたす？」、ひらがなプリント「はじめの もじは？」「おなじ ことばは どれ？」（いずれも国語）、時計の読み方プリント、お金の数え方・計算プリント、数を数えるプリント（いずれも数・量）、点描写プリント、線の点描写プリント、みほんの つづきを かこうプリント、間違い探しプリント「おなじに なっているかな？」、線対称プリント「はんぶんを かこう」、数字の点つなぎプリント「すうじを つなごう」、同じもの探しプリント（いずれも図形・空間）、仲間分けプリント（仲間分け）、記号探しプリント（注意力）、見て・探して・数えるプリント9つ（まとめよう・さがそう・みわけよう・かぞえよう・おぼえよう・たどろう・うつそう・くるっと まわして さがそう・すぐ みぎ？ すぐ ひだり？）が使えます。</p>
+    <p class="section-lead">計算プリントと、さくらんぼ算プリント、ことばプリント「うえ？した？」、短文読解プリント「だれが わたす？」、ひらがなプリント「はじめの もじは？」「おなじ ことばは どれ？」（いずれも国語）、時計の読み方プリント、お金の数え方・計算プリント、数を数えるプリント（いずれも数・量）、点描写プリント、線の点描写プリント、みほんの つづきを かこうプリント、間違い探しプリント「おなじに なっているかな？」、線対称プリント「はんぶんを かこう」、数字の点つなぎプリント「すうじを つなごう」、絵を写す点描写プリント「えを うつそう」、同じもの探しプリント（いずれも図形・空間）、仲間分けプリント（仲間分け）、記号探しプリント（注意力）、見て・探して・数えるプリント9つ（まとめよう・さがそう・みわけよう・かぞえよう・おぼえよう・たどろう・うつそう・くるっと まわして さがそう・すぐ みぎ？ すぐ ひだり？）が使えます。</p>
     <div class="mat-list">
       <a class="mat-row" href="#groups">
         <span class="mat-thumbs"><img class="mat-thumb" src="/images/tashizan-hikizan.png" alt="足し算・引き算プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"><img class="mat-thumb" src="/images/kakezan.png" alt="かけ算（九九）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"><img class="mat-thumb" src="/images/hosu.png" alt="補数「あといくつで10・5」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
@@ -4092,6 +4215,12 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <span class="mat-thumbs"><img class="mat-thumb" src="/images/suuji-tsunagou.png" alt="数字の点つなぎ「すうじを つなごう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
         <span class="name">数字の点つなぎ「すうじを つなごう」（図形・空間／自動生成）</span>
         <span class="desc">数字を1から順に線でつないで絵を完成させる点つなぎのプリントです。1枚に大きな絵が1つ入り、はじめの「1」の点は丸で囲んで示します。1〜10→1〜20→1〜30→1〜50の4段階で、絵は段階ごとに3種類（1〜10はいえ・ほし・ハート、1〜20はふね・かさ・もみのき、1〜30はロケット・くるま・さかな、1〜50はおしろ・はな・さかな）あり、作るたびに絵と左右の向きがランダムに変わります。作る枚数（1／5／10枚）が選べて、解答（完成形の線を赤で表示）と支援ヒントつきです。</span>
+        <span class="state">利用できます</span>
+      </a>
+      <a class="mat-row" href="#e-utsusou">
+        <span class="mat-thumbs"><img class="mat-thumb" src="/images/e-utsusou.png" alt="点描写「えを うつそう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+        <span class="name">えを うつそう（図形・空間／自動生成）</span>
+        <span class="desc">左の見本（点の上に線で描かれた絵）を見て、右の点へ同じ絵を写す点描写のプリントです。1枚に2問入りで、段階は、かんたん（4×4の点・絵6種）→ふつう（5×5の点・絵5種）→ちょっと むずかしい（6×6の点・絵5種）の3段階、絵は全部で16種類あり、作るたびに絵と左右の向きがランダムに変わります。「はじめの1本だけ手がかり」（最初の線分だけ薄い赤の点線で表示し、印刷にも入ります）のオン・オフが選べて、作る枚数（1／5／10枚）が選べます。解答（見本の絵をそのまま描いた答え図）と支援ヒントつきで、シートごとに照合番号が付きます。</span>
         <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#shapes">
@@ -4284,6 +4413,10 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
       <p>数字を1から順に線でつないで、絵を完成させる点つなぎのプリントです。1枚に大きな絵が1つ入り、はじめの「1」の点は丸で囲んで示します。最後の数字までつないだら、1に戻って線を閉じます。段階は、1〜10→1〜20→1〜30→1〜50の4段階で、絵は段階ごとに3種類（1〜10はいえ・ほし・ハート、1〜20はふね・かさ・もみのき、1〜30はロケット・くるま・さかな、1〜50はおしろ・はな・さかな）あり、作るたびに絵と左右の向きがランダムに変わるので、絵を覚えて答えるのではなく、数字の順番をたどる力を何度でも練習できます。作る枚数（1／5／10枚）が選べて、解答つきです。解答では、完成形の線を赤で示します。教材一覧の「数字の点つなぎ『すうじを つなごう』」から開けます。プリント用紙には段階名も学年も印刷されません。</p>
     </details>
     <details>
+      <summary>「えを うつそう」とは、どんなプリントですか。</summary>
+      <p>左の見本（点の上に線で描かれた絵）を見て、右の点へ同じ絵を写す点描写のプリントです。1枚に2問入りです。段階は、かんたん（4×4の点）→ふつう（5×5の点）→ちょっと むずかしい（6×6の点）の3段階で、絵は段階ごとに、かんたん6種（はた・ふね・き・さかな・ふうとう・いえ）、ふつう5種（ほし・たいよう・ゆきだるま・かさ・ロケット）、ちょっと むずかしい5種（ふうせん・ねこ・くるま・おしろ・でんしゃ）の計16種類あり、作るたびに絵がランダムに変わり、一部の絵（はた・ふね・き・さかな・かさ・くるま）は左右反転でも出ます。1枚の2問で絵が重なることはありません。「はじめの1本だけ手がかり」をオンにすると、右側に最初の線分だけ薄い赤の点線で出て、印刷にもそのまま入ります（標準はオフ）。作る枚数（1／5／10枚）が選べて、解答つきです。解答には、見本の絵をそのまま描いた答え図（絵の名前と線の本数つき）と、取り組み方・声かけ例を載せた支援のヒントのページが付きます。教材一覧の「えを うつそう」から開けます。プリント用紙には段階名も学年も印刷されません。</p>
+    </details>
+    <details>
       <summary>短文読解「だれが わたす？」とは、どんなプリントですか。</summary>
       <p>文「○○が ○○に ○○を わたします。」を読んで、3つの絵から文に合うものを1つ選んで○をつける、国語の短文読解プリントです（指さしでも構いません）。3つの絵は、正解の絵と、同じ動物・同じ物で渡す側と受け取る側だけが逆になった絵と、渡す相手か物のどちらかが違う絵でできています。絵には物の動きを示す矢印と動物の名前が入っています。動物は6種（うさぎ・いぬ・ねこ・くま・りす・さる）、物は6種（りんご・コップ・ボール・はな・バナナ・ほん）で、文と絵の組み合わせは作るたびにランダムに変わり、1枚（4問）の中で文が重なることはありません。段階分けはなく、1枚に4問入りです。作る枚数（1／5／10枚）が選べて、解答つきです。解答には、各問の正解番号と「うさぎ → いぬ（りんご）」の形の答え、見ているところ、声かけ例（「わたすのは だれ？」「だれに わたす？」）を載せた支援のヒントのページが付きます。教材一覧の「短文読解『だれが わたす？』」から開けます。プリント用紙には学年は印刷されません。</p>
     </details>
@@ -4417,6 +4550,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <li><a href="#machigai">おなじに なっているかな？（間違い探し）</a></li>
         <li><a href="#hanbun">はんぶんを かこう（線対称）</a></li>
         <li><a href="#suuji-tsunagou">すうじを つなごう（数字の点つなぎ）</a></li>
+        <li><a href="#e-utsusou">えを うつそう（見本を写す点描写）</a></li>
         <li><a href="#plan">時間の使い方（出発までの予定）</a></li>
         <li><a href="#shop">お金の使い方（バス代を残す買い物）</a></li>
         <li><a href="#faq">よくある質問</a></li>
@@ -4936,6 +5070,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     ".vs-stack{flex:1;display:flex;flex-direction:column;min-height:0}.vs-half{flex:1 1 0;min-height:0;display:flex;flex-direction:column}.vs-glabel{font-weight:900;color:#111;margin:0 0 .6%;font-size:clamp(.95rem,3.6cqw,1.3rem)}.vs-mgrid{flex:1;min-height:0}.vs-mgrid svg{width:100%;height:100%;display:block}.vs-foldline{border-top:3px dashed #888;margin:1.6% 0 1.2%;position:relative;text-align:center}.vs-foldline span{display:inline-block;transform:translateY(-.72em);background:#fff;padding:0 .6em;color:#555;font-weight:700;font-size:clamp(.72rem,2.7cqw,.9rem)}.vs-tgrid{flex:1;min-height:0;border:3px solid #111;border-radius:12px;padding:1.2%;background:#fff}.vs-tgrid svg{width:100%;height:100%;display:block}.vs-uprobs{flex:1;display:flex;flex-direction:column;min-height:0}.vs-uprob{position:relative;display:flex;align-items:center;gap:3%;border-bottom:1px solid #ddd;padding:1.2% 1%;flex:1 1 0;min-height:0}.vs-uprob:last-child{border-bottom:0}.vs-unum{color:#666;font-weight:700;font-size:clamp(.85rem,3.2cqw,1.1rem);flex:none;width:1.2em}.vs-upair{flex:1;display:flex;align-items:center;justify-content:center;gap:5%;align-self:stretch;min-height:0;min-width:0}.vs-ugrid{aspect-ratio:1/1;height:94%;flex:none}.vs-ugrid svg{width:100%;height:100%;display:block}.vs-uarrow{font-weight:900;color:#555;font-size:clamp(1.1rem,4cqw,1.7rem);flex:none}",
     ".hb-sheet{justify-content:flex-start}.hb-main{flex:1;display:flex;flex-direction:column;min-height:0}.hb-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.4%;font-size:clamp(1rem,4cqw,1.45rem)}.hb-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:0 5%;min-height:0}.hb-q{display:flex;flex-direction:column;border-bottom:2px dashed #cfd4da;padding:2% 0 2.4%;min-height:0;min-width:0}.hb-q:nth-last-child(-n+2){border-bottom:0}.hb-qnum{font-weight:900;color:#111;font-size:clamp(.9rem,3.4cqw,1.2rem);line-height:1.3;margin-bottom:1%}.hb-q svg{width:100%;height:auto;display:block}",
     ".su-sheet{justify-content:flex-start}.su-main{flex:1;display:flex;flex-direction:column;min-height:0}.su-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}.su-fig{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}.su-fig svg{width:100%;height:auto;max-height:100%;display:block}",
+    ".eu-sheet{justify-content:flex-start}.eu-main{flex:1;display:flex;flex-direction:column;min-height:0}.eu-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}.eu-qs{flex:1;display:flex;flex-direction:column;min-height:0}.eu-q{flex:1 1 0;display:flex;flex-direction:column;border-bottom:2px dashed #cfd4da;padding:1.2% 0 1.6%;min-height:0;min-width:0}.eu-q:last-child{border-bottom:0}.eu-qnum{font-weight:900;color:#111;font-size:clamp(.9rem,3.4cqw,1.2rem);line-height:1.3;margin-bottom:1%}.eu-pair{flex:1;display:flex;align-items:center;gap:4%;min-height:0}.eu-panel{flex:1 1 0;min-width:0}.eu-panel svg{width:100%;height:auto;display:block}.eu-arrow{font-weight:900;color:#90a4ae;font-size:clamp(1.1rem,4cqw,1.7rem);flex:none}.eu-ans-pair{display:flex;gap:6%}.eu-ans-fig{flex:1 1 0;min-width:0;text-align:center}.eu-ans-fig svg{width:100%;height:auto;display:block}.eu-ans-cap{font-weight:700;margin-top:2px}@media screen and (max-width:600px){.eu-sheet{aspect-ratio:auto}.eu-q{flex:none}}",
     ".gr-svg{display:block;width:100%;height:auto}",
     ".sg-sheet{justify-content:flex-start}.sg-main{flex:1;display:flex;flex-direction:column;min-height:0}.sg-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}.sg-qs{flex:1;display:flex;flex-direction:column;min-height:0}.sg-q{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;border-bottom:2px dashed #cfd4da;padding:1.2% 0;min-height:0;min-width:0}.sg-q:last-child{border-bottom:0}.sg-qtext{font-weight:900;color:#111;line-height:1.5;letter-spacing:.03em;margin:0 0 1%;font-size:clamp(1.05rem,4.4cqw,1.65rem)}.sg-qtext .sg-qnum{display:inline-block;min-width:1.7em;color:#666}.sg-qtext .dir-migi{color:#1565c0}.sg-qtext .dir-hidari{color:#6a1b9a}.sg-row{display:flex;align-items:center;gap:6px}.sg-end-label{display:none;flex:0 0 2.9em;text-align:center;font-size:clamp(.78rem,3cqw,1rem);font-weight:700;color:#78909c;white-space:nowrap}.sg-sheet.show-ends .sg-end-label{display:block}.sg-cells{flex:1;display:grid;grid-template-columns:repeat(4,1fr);position:relative}.sg-cell{display:flex;justify-content:center;align-items:center;padding:4px 0;position:relative}.sg-shape{width:clamp(44px,11.5cqw,66px);height:auto;display:block}.sg-shape .ln{fill:#fff;stroke:#263238;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}.sg-cell.hint::after,.sg-sheet.show-ans .sg-cell.ans::after,.sg-sheet.sg-anssheet .sg-cell.ans::after{content:'';position:absolute;left:50%;top:50%;width:clamp(56px,14.5cqw,84px);height:clamp(56px,14.5cqw,84px);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}.sg-cell.hint::after{border:4px solid rgba(216,67,21,.45)}.sg-sheet.show-ans .sg-cell.ans::after,.sg-sheet.sg-anssheet .sg-cell.ans::after{border:4px solid #c62828}.sg-arrow{position:absolute;left:0;top:-8px;width:100%;height:26px;pointer-events:none;overflow:visible}@media screen and (max-width:600px){.sg-sheet{aspect-ratio:auto}.sg-q{flex:none}}",
     ".okz-sheet{justify-content:flex-start}.okz-brand{font-size:clamp(.8rem,3cqw,.95rem);color:#455a64;letter-spacing:.15em;font-weight:700;margin-bottom:1%}.okz-main{flex:1;display:flex;flex-direction:column;min-height:0}.okz-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}.okz-example{background:#f4f4f4;border:1.5px solid #b0bec5;border-radius:8px;padding:1.2% 2%;margin:0 0 1%}.okz-ex-lbl{font-weight:900;color:#111;font-size:clamp(.85rem,3.2cqw,1.05rem);margin-bottom:.5%}.okz-qs{flex:1;display:flex;flex-direction:column;min-height:0}.okz-q{flex:1 1 0;display:flex;align-items:center;gap:3%;border-bottom:2px dashed #cfd4da;padding:1% 0;min-height:0;min-width:0}.okz-q:last-child{border-bottom:0}.okz-qno{flex:none;min-width:1.8em;font-weight:900;color:#666;font-size:clamp(.95rem,3.8cqw,1.35rem);text-align:center}.okz-nums{flex:1;display:grid;gap:2.5%;min-width:0}.okz-nums.n3{grid-template-columns:repeat(3,1fr)}.okz-nums.n4{grid-template-columns:repeat(4,1fr)}.okz-cell{display:flex;justify-content:center;align-items:center;position:relative;padding:1% 0}.okz-num{display:flex;justify-content:center;align-items:center;width:clamp(52px,13.5cqw,76px);height:clamp(52px,13.5cqw,76px);border:3px solid #263238;border-radius:12px;font-size:clamp(1.6rem,6.8cqw,2.4rem);font-weight:900;background:#fff;color:#111;line-height:1}.okz-nums.n4 .okz-num{width:clamp(44px,11.5cqw,64px);height:clamp(44px,11.5cqw,64px);font-size:clamp(1.35rem,5.8cqw,2rem)}.okz-cell.hint::after,.okz-sheet.show-ans .okz-cell.ans::after,.okz-sheet.okz-anssheet .okz-cell.ans::after{content:'';position:absolute;left:50%;top:50%;width:clamp(64px,16.5cqw,92px);height:clamp(64px,16.5cqw,92px);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}.okz-nums.n4 .okz-cell.hint::after,.okz-nums.n4 .okz-cell.ans::after{width:clamp(54px,14cqw,78px);height:clamp(54px,14cqw,78px)}.okz-cell.hint::after{border:4px solid rgba(216,67,21,.45)}.okz-sheet.show-ans .okz-cell.ans::after,.okz-sheet.okz-anssheet .okz-cell.ans::after{border:4px solid #c62828}@media screen and (max-width:600px){.okz-sheet{aspect-ratio:auto}.okz-q{flex:none}}",
@@ -4945,7 +5080,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     ".toolbar{display:none}",
     ".sheet{border:0;box-shadow:none;width:100%;height:270mm;aspect-ratio:auto;padding:4mm 2mm 2mm 6mm;margin:0;overflow:hidden;page-break-after:auto;break-after:auto;page-break-inside:avoid;break-inside:avoid}",
     ".sheet + .sheet{page-break-before:always;break-before:page}",
-    ".t-problem,.k-problem,.o-problem,.c-problem,.d-problem,.f-problem,.n-problem,.w-problem,.vs-uprob,.sg-q,.okz-q{page-break-inside:avoid;break-inside:avoid}",
+    ".t-problem,.k-problem,.o-problem,.c-problem,.d-problem,.f-problem,.n-problem,.w-problem,.vs-uprob,.sg-q,.okz-q,.eu-q{page-break-inside:avoid;break-inside:avoid}",
     ".cols-1 .problem{font-size:31pt}.cols-1.digits-3 .problem{font-size:29pt}",
     ".cols-2 .problem{font-size:24pt}.cols-2.digits-3 .problem{font-size:20pt}.cols-2.digits-1 .problem{font-size:27pt}",
     ".cols-3 .problem{font-size:18pt}.cols-3.digits-3 .problem{font-size:15.5pt}.cols-3.digits-1 .problem{font-size:20pt}",
@@ -10501,6 +10636,251 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
   for(var sui=0;sui<sumb.length;sui++) sumb[sui].addEventListener("click", function(){ suOpenPrint(this.getAttribute("data-suprint")); });
   // ==== end suuji wo tsunagou ====
 
+  // ==== e wo utsusou (picture copying on a dot grid) ====
+  var EU_LEVEL_INFO = [
+    { t:"かんたん（4×4の点）", aim:"点は4×4です。絵は「はた」「ふね」「き」「さかな」「ふうとう」「いえ」の6種類から出て、線は4〜9本です。点描写の入門の段階です。" },
+    { t:"ふつう（5×5の点）", aim:"点は5×5です。絵は「ほし」「たいよう」「ゆきだるま」「かさ」「ロケット」の5種類から出て、線は5〜12本です。見本と写す場所を見比べる範囲が広がります。" },
+    { t:"ちょっと むずかしい（6×6の点）", aim:"点は6×6です。絵は「ふうせん」「ねこ」「くるま」「おしろ」「でんしゃ」の5種類から出て、線は11〜15本です。線が多く、最後まで見比べ続ける段階です。" }
+  ];
+  var euState = { level:1, copies:1, hint:false, withAns:false, sheetsData:[], lastSig:"", sheetNo:0 };
+  // 生成ロジックは単体版（e-wo-utsusou.html）の DATA 区間と pick / build / redoOne をそのまま移植したもの。
+  // 既存メーカーの関数・変数と名前が重ならないようクロージャの中に置いているが、ロジック自体は変更していない
+  // （build / redoOne の末尾の render() 呼び出しだけ、スペース側の描画に合わせて外に出している）。
+  var EU_GEN = (function(){
+// === DATA START ===
+// 点グリッド座標（x:右, y:下, 0始まり）。絵は折れ線（ストローク）の列で定義し、
+// 先頭ストロークの最初の線分が「はじめの1本」の手がかりになる。
+const STAGES=[
+ {label:"かんたん（4×4）",n:4},
+ {label:"ふつう（5×5）",n:5},
+ {label:"ちょっと むずかしい（6×6）",n:6}
+];
+const MOTIFS=[
+ // かんたん 4×4（線4〜9本）
+ [
+  {name:"はた",flip:true,strokes:[[[0,0],[0,3]],[[0,0],[3,0],[3,2],[0,2]]]},
+  {name:"ふね",flip:true,strokes:[[[1,2],[1,0],[3,2]],[[0,2],[1,3],[2,3],[3,2],[0,2]]]},
+  {name:"き",flip:true,strokes:[[[0,2],[1,0],[3,2],[0,2]],[[1,2],[1,3],[2,3],[2,2]]]},
+  {name:"さかな",flip:true,strokes:[[[3,1],[2,0],[1,1],[2,2],[3,1]],[[1,1],[0,0],[0,2],[1,1]]]},
+  {name:"ふうとう",strokes:[[[0,1],[3,1],[3,3],[0,3],[0,1]],[[0,1],[1,2],[2,2],[3,1]]]},
+  {name:"いえ",strokes:[[[0,1],[1,0],[2,0],[3,1],[3,3],[0,3],[0,1]],[[1,3],[1,2],[2,2],[2,3]]]}
+ ],
+ // ふつう 5×5（線5〜12本）
+ [
+  {name:"ほし",strokes:[[[2,0],[1,4],[4,1],[0,1],[3,4],[2,0]]]},
+  {name:"たいよう",strokes:[[[2,1],[3,2],[2,3],[1,2],[2,1]],[[2,1],[2,0]],[[2,3],[2,4]],[[1,2],[0,2]],[[3,2],[4,2]]]},
+  {name:"ゆきだるま",strokes:[[[1,0],[3,0],[3,2],[1,2],[1,0]],[[1,2],[0,4],[4,4],[3,2]],[[1,2],[0,1]],[[3,2],[4,1]]]},
+  {name:"かさ",flip:true,strokes:[[[0,2],[1,0],[3,0],[4,2]],[[0,2],[1,1],[2,2],[3,1],[4,2]],[[2,2],[2,4],[1,4],[1,3]]]},
+  {name:"ロケット",strokes:[[[1,3],[1,1],[2,0],[3,1],[3,3]],[[1,3],[3,3]],[[1,2],[0,3],[1,3]],[[3,2],[4,3],[3,3]],[[1,2],[3,2]],[[1,3],[2,4],[3,3]]]}
+ ],
+ // ちょっと むずかしい 6×6（線11〜15本）
+ [
+  {name:"ふうせん",strokes:[[[1,0],[4,0],[5,1],[5,3],[3,4],[2,4],[0,3],[0,1],[1,0]],[[2,4],[2,5]],[[3,4],[3,5]],[[2,5],[3,5]]]},
+  {name:"ねこ",strokes:[[[0,2],[0,0],[2,1],[3,1],[5,0],[5,2],[5,4],[4,5],[1,5],[0,4],[0,2]],[[1,3],[2,3]],[[3,3],[4,3]],[[2,4],[3,4]]]},
+  {name:"くるま",flip:true,strokes:[[[0,4],[5,4]],[[0,4],[0,3],[1,3],[2,2],[4,2],[5,3],[5,4]],[[2,3],[4,3]],[[0,4],[0,5],[1,5],[1,4]],[[4,4],[4,5],[5,5],[5,4]]]},
+  {name:"おしろ",strokes:[[[0,5],[0,1],[1,1],[1,2],[2,2],[2,1],[3,1],[3,2],[4,2],[4,1],[5,1],[5,5],[0,5]],[[2,5],[2,4],[3,4],[3,5]]]},
+  {name:"でんしゃ",strokes:[[[0,1],[5,1],[5,4],[0,4],[0,1]],[[1,2],[2,2],[2,3],[1,3],[1,2]],[[3,2],[4,2],[4,3],[3,3],[3,2]],[[1,4],[1,5]],[[4,4],[4,5]],[[0,5],[5,5]]]}
+ ]
+];
+function segmentsOf(motif,n,flip){
+ const segs=[];
+ for(const st of motif.strokes)
+  for(let i=0;i+1<st.length;i++){
+   const a=st[i],b=st[i+1];
+   segs.push(flip?[n-1-a[0],a[1],n-1-b[0],b[1]]:[a[0],a[1],b[0],b[1]]);
+  }
+ return segs;
+}
+// === DATA END ===
+  let stage=0,qs=[];
+function pick(exclude){
+ const pool=MOTIFS[stage];
+ let mi;
+ do{mi=Math.floor(Math.random()*pool.length)}while(exclude.includes(mi));
+ return{mi,flip:!!pool[mi].flip&&Math.random()<0.5};
+}
+function build(){const a=pick([]);qs=[a,pick([a.mi])]}
+function redoOne(i){qs[i]=pick([qs[1-i].mi,qs[i].mi])}
+  return {
+    STAGES:STAGES, MOTIFS:MOTIFS, segmentsOf:segmentsOf,
+    setStage:function(i){ stage=i; },
+    build:function(){ build(); return qs.slice(); },
+    redoOne:function(cur, i){ qs=cur.slice(); redoOne(i); return qs.slice(); }
+  };
+  })();
+  function euSegLine(s, attrs){
+    return '<line x1="' + s[0] + '" y1="' + s[1] + '" x2="' + s[2] + '" y2="' + s[3] + '" ' + attrs + "/>";
+  }
+  function euPanelSVG(n, lines){
+    var pad = 0.6;
+    var out = '<svg viewBox="' + (-pad) + " " + (-pad) + " " + (n - 1 + pad * 2) + " " + (n - 1 + pad * 2) + '" role="img" aria-label="てんの図">';
+    for(var x = 0; x < n; x++){
+      for(var y = 0; y < n; y++) out += '<circle cx="' + x + '" cy="' + y + '" r="0.06" fill="#78909c"/>';
+    }
+    out += lines;
+    return out + "</svg>";
+  }
+  function euSegs(sheet, qi){
+    var n = EU_GEN.STAGES[sheet.level - 1].n;
+    return EU_GEN.segmentsOf(EU_GEN.MOTIFS[sheet.level - 1][sheet.qs[qi].mi], n, sheet.qs[qi].flip);
+  }
+  function euLinesHTML(segs, attrs){
+    var out = "";
+    for(var i = 0; i < segs.length; i++) out += euSegLine(segs[i], attrs);
+    return out;
+  }
+  function euSheetHTML(sheet, showAnswers, withBtn, si){
+    var n = EU_GEN.STAGES[sheet.level - 1].n;
+    var html = '<div class="sheet eu-sheet">';
+    html += vsHeadHTML("えを うつそう", sheet.code, showAnswers);
+    html += '<div class="eu-main">';
+    html += '<p class="eu-inst">ひだりの えを みて、みぎに おなじ えを かこう。</p>';
+    html += '<div class="eu-qs">';
+    for(var qi = 0; qi < sheet.qs.length; qi++){
+      var segs = euSegs(sheet, qi);
+      var copy = "";
+      if(showAnswers) copy = euLinesHTML(segs, 'stroke="#c62828" stroke-width="0.09" stroke-linecap="round"');
+      else if(euState.hint && segs.length) copy = euSegLine(segs[0], 'stroke="#e57373" stroke-width="0.09" stroke-linecap="round" stroke-dasharray="0.2 0.13"');
+      html += '<div class="eu-q">';
+      html += '<div class="eu-qnum">' + (qi + 1) + ".</div>";
+      html += '<div class="eu-pair">';
+      html += '<div class="eu-panel">' + euPanelSVG(n, euLinesHTML(segs, 'stroke="#263238" stroke-width="0.09" stroke-linecap="round"')) + "</div>";
+      html += '<div class="eu-arrow">→</div>';
+      html += '<div class="eu-panel">' + euPanelSVG(n, copy) + "</div>";
+      html += "</div>";
+      if(withBtn && !showAnswers) html += '<div class="eu-redo"><button type="button" class="eu-redo-btn" data-euredo="' + si + ":" + qi + '">この もんだいだけ かえる</button></div>';
+      html += "</div>";
+    }
+    html += "</div></div>";
+    html += vsFootHTML(showAnswers);
+    html += "</div>";
+    return html;
+  }
+  function euGuideHTML(sheet){
+    var n = EU_GEN.STAGES[sheet.level - 1].n;
+    var html = '<div class="sheet guide-sheet">';
+    html += '<div class="guide-title">こたえと 支援のヒント（先生・保護者用）</div>';
+    html += '<p style="margin:0">照合番号 ' + sheet.code + ' のプリントの支援ページです。こたえは、見本の絵をそのまま描いた図で示しています。</p>';
+    html += '<div class="eu-ans-pair">';
+    for(var qi = 0; qi < sheet.qs.length; qi++){
+      var m = EU_GEN.MOTIFS[sheet.level - 1][sheet.qs[qi].mi];
+      var segs = euSegs(sheet, qi);
+      html += '<div class="eu-ans-fig">' + euPanelSVG(n, euLinesHTML(segs, 'stroke="#263238" stroke-width="0.09" stroke-linecap="round"')) + '<div class="eu-ans-cap">' + (qi + 1) + ". " + m.name + "（線 " + segs.length + "本）</div></div>";
+    }
+    html += "</div>";
+    html += "<h4>確かめ方</h4><ul>";
+    html += "<li>見本と写した絵を見比べて、どの点とどの点が結ばれているか確かめます。線の本数は、上のこたえの図の「（線 ○本）」が目安です。</li>";
+    html += "<li>線が少しずれても、点と点が結べていれば「できた」として認めてあげてください。</li>";
+    html += "</ul>";
+    html += "<h4>声かけ例</h4><ul>";
+    html += "<li>取り組み始めるときは ― 「まず見本の線を指でなぞって、どの点とどの点を結んでいるか確かめてから描こう」</li>";
+    html += "<li>点の位置を伝えるときは ― 「上から○番目、左から○番目の点から」など、点の位置を言葉で伝えると捉えやすくなります</li>";
+    html += "<li>つまずいたら ― 「はじめの1本だけ手がかり」をONにして、最初の線だけ見せてあげてください</li>";
+    html += "</ul>";
+    html += "<h4>ねらい</h4><p>左の見本の絵を、右の点の上に同じに写す点描写の課題です。見本と写す場所の点の対応を1本ずつ確かめながら線を引くことで、位置の把握と、目で見て手を動かす協応を練習します。絵は作るたびに変わるので、形を覚えて答えるのではなく、その場で見比べて写す力を使います。</p>";
+    html += '<div class="sheet-foot"><span>こつこつ療育プリント</span><span>こたえ</span></div>';
+    html += "</div>";
+    return html;
+  }
+  function euGenOne(){
+    EU_GEN.setStage(euState.level - 1);
+    return { code:vsCode("EU"), level:euState.level, qs:EU_GEN.build() };
+  }
+  function euSig(sheet){
+    return sheet.qs.map(function(q){ return q.mi + (q.flip ? "R" : "N"); }).join(",");
+  }
+  function renderEuPreview(){
+    var wrap = document.getElementById("euSheets");
+    if(!wrap) return;
+    var html = "";
+    for(var i = 0; i < euState.sheetsData.length; i++){
+      html += euSheetHTML(euState.sheetsData[i], false, true, i);
+      html += '<details class="vs-ans"><summary>こたえを見る（先生・保護者用）｜照合番号 ' + euState.sheetsData[i].code + "</summary>" + euSheetHTML(euState.sheetsData[i], true, false, i) + euGuideHTML(euState.sheetsData[i]) + "</details>";
+    }
+    wrap.innerHTML = html;
+  }
+  function generateEu(){
+    var tries = 0, sig = "";
+    do{
+      euState.sheetsData = [];
+      for(var s = 0; s < euState.copies; s++) euState.sheetsData.push(euGenOne());
+      sig = euState.sheetsData.map(euSig).join("/");
+      tries++;
+    } while(sig === euState.lastSig && tries < 10);
+    euState.lastSig = sig;
+    euState.sheetNo++;
+    renderEuPreview();
+    var d = EU_LEVEL_INFO[euState.level - 1];
+    var el = document.getElementById("euStatus");
+    if(el) el.textContent = "えを うつそう・段階" + euState.level + "「" + d.t + "」・" + euState.copies + "枚のプリントを作りました（通算" + euState.sheetNo + "回目）。絵と向きはランダムです。";
+    var hn = document.getElementById("euPreviewHeadNote");
+    if(hn) hn.textContent = "いま表示しているのは「えを うつそう・段階" + euState.level + "「" + d.t + "」・" + euState.copies + "枚のプリントです。開いた時点で生成済みで、そのまま印刷できます。";
+  }
+  function renderEuLevels(){
+    var seg = document.getElementById("euLevelSeg");
+    if(!seg) return;
+    var html = "";
+    for(var i = 0; i < EU_LEVEL_INFO.length; i++){
+      html += '<button type="button" data-eulevel="' + (i + 1) + '" aria-pressed="' + (euState.level === i + 1 ? "true" : "false") + '">段階' + (i + 1) + "<small>" + EU_LEVEL_INFO[i].t + "</small></button>";
+    }
+    seg.innerHTML = html;
+    var aim = document.getElementById("euLevelAim");
+    if(aim) aim.textContent = "段階" + euState.level + "のねらい：" + EU_LEVEL_INFO[euState.level - 1].aim;
+  }
+  function euSheetsFor(kind){
+    var q = "", a = "", i;
+    for(i = 0; i < euState.sheetsData.length; i++){
+      q += euSheetHTML(euState.sheetsData[i], false, false, i);
+      a += euSheetHTML(euState.sheetsData[i], true, false, i) + euGuideHTML(euState.sheetsData[i]);
+    }
+    if(kind === "a") return a;
+    if(kind === "both") return q + a;
+    return euState.withAns ? q + a : q;
+  }
+  function euOpenPrint(kind){ vsPrintDoc("えを うつそうプリント（" + KIND_LABEL[kind] + "）", euSheetsFor(kind), kind); }
+  function euRedoOne(si, qi){
+    var sheet = euState.sheetsData[si];
+    if(!sheet) return;
+    EU_GEN.setStage(sheet.level - 1);
+    sheet.qs = EU_GEN.redoOne(sheet.qs, qi);
+    euState.lastSig = euState.sheetsData.map(euSig).join("/");
+    renderEuPreview();
+  }
+  var euLevelSegEl = document.getElementById("euLevelSeg");
+  if(euLevelSegEl) euLevelSegEl.addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if(!btn) return;
+    euState.level = parseInt(btn.getAttribute("data-eulevel"), 10);
+    renderEuLevels();
+    generateEu();
+  });
+  vsSeg("euCopySeg", "data-eucopies", function(v){ euState.copies = parseInt(v, 10); generateEu(); });
+  var euTgEl = document.getElementById("euToggleGroup");
+  if(euTgEl) euTgEl.addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if(!btn) return;
+    var k = btn.getAttribute("data-eutoggle");
+    euState[k] = !euState[k];
+    btn.setAttribute("aria-pressed", euState[k] ? "true" : "false");
+    if(k !== "withAns") renderEuPreview();
+  });
+  var euRegenEl = document.getElementById("euRegenBtn");
+  if(euRegenEl) euRegenEl.addEventListener("click", generateEu);
+  var euSheetsEl = document.getElementById("euSheets");
+  if(euSheetsEl) euSheetsEl.addEventListener("click", function(e){
+    var btn = e.target.closest(".eu-redo-btn");
+    if(!btn) return;
+    var parts = btn.getAttribute("data-euredo").split(":");
+    euRedoOne(parseInt(parts[0], 10), parseInt(parts[1], 10));
+  });
+  var euQ = document.getElementById("euPrintQ"), euA = document.getElementById("euPrintA"), euB = document.getElementById("euPrintBoth");
+  if(euQ) euQ.addEventListener("click", function(){ euOpenPrint("q"); });
+  if(euA) euA.addEventListener("click", function(){ euOpenPrint("a"); });
+  if(euB) euB.addEventListener("click", function(){ euOpenPrint("both"); });
+  var eumb = document.querySelectorAll("[data-euprint]");
+  for(var eui = 0; eui < eumb.length; eui++) eumb[eui].addEventListener("click", function(){ euOpenPrint(this.getAttribute("data-euprint")); });
+  // ==== end e wo utsusou ====
+
   // ==== sakuranbo-zan (cherry calculation, standalone) ====
   // Addition only: 1-digit + 1-digit with carrying (answers 11-18).
   // Decomposition is identical to the verified cherryParts logic (kasu-bunkai):
@@ -11866,6 +12246,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     var isHajime = (h === "#hajime" || h === "#hajime-maker");
     var isOnajiKotoba = (h === "#onaji-kotoba" || h === "#onaji-kotoba-maker");
     var isSuuji = (h === "#suuji-tsunagou" || h === "#suuji" || h === "#suuji-maker" || h === "#suuji-tsunagou-maker");
+    var isEu = (h === "#e-utsusou" || h === "#e-utsusou-maker");
     var isSakuranbo = (h === "#sakuranbo-zan" || h === "#sakuranbo" || h === "#sakuranbo-maker");
     var key, entering = false;
     if(isOboe){
@@ -11904,6 +12285,9 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     } else if(isSuuji){
       key = "suuji";
       state.view = "suuji";
+    } else if(isEu){
+      key = "e-utsusou";
+      state.view = "e-utsusou";
     } else if(isMatome){
       key = "matome";
       state.view = "matome";
@@ -11968,7 +12352,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     }
     entering = (key !== currentRouteKey);
     document.body.classList.toggle("view-home", state.view === "home");
-    document.body.classList.toggle("view-maker", state.view !== "home" && state.view !== "kotoba" && state.view !== "clock" && state.view !== "money" && state.view !== "count" && state.view !== "plan" && state.view !== "dots" && state.view !== "shop" && state.view !== "shapes" && state.view !== "nakama" && state.view !== "lines" && state.view !== "cont" && state.view !== "symbols" && state.view !== "matome" && state.view !== "sagasou" && state.view !== "miwake" && state.view !== "kazoe" && state.view !== "oboe" && state.view !== "tadoru" && state.view !== "utsusu" && state.view !== "mawashi" && state.view !== "machigai" && state.view !== "hanbun" && state.view !== "watasu" && state.view !== "hajime" && state.view !== "onaji-kotoba" && state.view !== "suuji" && state.view !== "sakuranbo" && state.view !== "sugu" && state.view !== "ookii-kazu");
+    document.body.classList.toggle("view-maker", state.view !== "home" && state.view !== "kotoba" && state.view !== "clock" && state.view !== "money" && state.view !== "count" && state.view !== "plan" && state.view !== "dots" && state.view !== "shop" && state.view !== "shapes" && state.view !== "nakama" && state.view !== "lines" && state.view !== "cont" && state.view !== "symbols" && state.view !== "matome" && state.view !== "sagasou" && state.view !== "miwake" && state.view !== "kazoe" && state.view !== "oboe" && state.view !== "tadoru" && state.view !== "utsusu" && state.view !== "mawashi" && state.view !== "machigai" && state.view !== "hanbun" && state.view !== "watasu" && state.view !== "hajime" && state.view !== "onaji-kotoba" && state.view !== "suuji" && state.view !== "sakuranbo" && state.view !== "sugu" && state.view !== "ookii-kazu" && state.view !== "e-utsusou");
     document.body.classList.toggle("view-kotoba", state.view === "kotoba");
     document.body.classList.toggle("view-clock", state.view === "clock");
     document.body.classList.toggle("view-money", state.view === "money");
@@ -11998,6 +12382,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     document.body.classList.toggle("view-sakuranbo", state.view === "sakuranbo");
     document.body.classList.toggle("view-sugu", state.view === "sugu");
     document.body.classList.toggle("view-ookii-kazu", state.view === "ookii-kazu");
+    document.body.classList.toggle("view-e-utsusou", state.view === "e-utsusou");
     if(window.__updateSide) window.__updateSide();
     if(state.view === "oboe"){
       document.getElementById("crumb").innerHTML = '<a href="#top">トップ</a> ＞ 見て・探して・数える ＞ おぼえよう';
@@ -12171,6 +12556,21 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         }, 0);
       } else {
         renderSuPreview();
+      }
+      currentRouteKey = key;
+      return;
+    }
+    if(state.view === "e-utsusou"){
+      document.getElementById("crumb").innerHTML = '<a href="#top">トップ</a> ＞ 図形・空間 ＞ えを うつそう';
+      if(entering){
+        renderEuLevels();
+        generateEu();
+        setTimeout(function(){
+          var eu2 = document.getElementById("e-utsusou-maker");
+          if(eu2) eu2.scrollIntoView({ block:"start" });
+        }, 0);
+      } else {
+        renderEuPreview();
       }
       currentRouteKey = key;
       return;
@@ -12549,6 +12949,8 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
   generateHb();
   renderSuLevels();
   generateSu();
+  renderEuLevels();
+  generateEu();
   renderSkLevels();
   generateSk();
   generateDw();
@@ -12594,6 +12996,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     ["view-hajime","hajime"],
     ["view-onaji-kotoba","onaji-kotoba"],
     ["view-suuji","suuji"],
+    ["view-e-utsusou","e-utsusou"],
     ["view-sakuranbo","sakuranbo"]
   ];
   function updateSide(){
