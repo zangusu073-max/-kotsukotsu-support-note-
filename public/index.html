@@ -1229,6 +1229,46 @@ body.view-ookiku-utsusou #ookiku-utsusou-maker{display:block}
   body:not(.printing) #ookiku-utsusou-maker > ul.plain{display:none !important}
 }
 
+/* ---------- mawashite utsou (rotated copying on a dot grid) sheets ---------- */
+body.view-mawashite-utsusou .home-only{display:none}
+body.view-mawashite-utsusou .print-area:not(#mawashite-utsusou-maker){display:none}
+#mawashite-utsusou-maker{display:none}
+body.view-mawashite-utsusou #mawashite-utsusou-maker{display:block}
+.mu-sheet{justify-content:flex-start}
+.mu-main{flex:1;display:flex;flex-direction:column;min-height:0}
+.mu-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}
+.mu-qs{flex:1;display:flex;flex-direction:column;min-height:0}
+.mu-q{flex:1 1 0;display:flex;flex-direction:column;border-bottom:2px dashed #cfd4da;padding:1.2% 0 1.6%;min-height:0;min-width:0}
+.mu-q:last-child{border-bottom:0}
+.mu-qnum{font-weight:900;color:#111;font-size:clamp(.9rem,3.4cqw,1.2rem);line-height:1.3;margin-bottom:1%}
+.mu-pair{flex:1;display:flex;align-items:center;gap:2.5%;min-height:0;width:94%;margin:0 auto}
+.mu-panel{flex:1 1 0;min-width:0}
+.mu-panel svg{width:100%;height:auto;display:block}
+.mu-dir{flex:0 0 clamp(52px,13cqw,92px);text-align:center;color:#37474f}
+.mu-dir svg{width:clamp(36px,8cqw,58px);height:auto;display:block;margin:0 auto}
+.mu-dir-label{font-weight:900;line-height:1.35;margin-top:2px;font-size:clamp(.78rem,3.2cqw,1.1rem)}
+.mu-redo{margin-top:4px;text-align:right}
+.mu-redo-btn{font-size:.72rem;line-height:1.25;padding:4px 10px;border:1px solid #aeb9c6;border-radius:999px;background:#fff;color:#4a5561;cursor:pointer;font-weight:700;letter-spacing:.02em}
+.mu-redo-btn:hover,.mu-redo-btn:focus-visible{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.mu-ans-pair{display:flex;gap:6%}
+.mu-ans-fig{flex:1 1 0;min-width:0;text-align:center}
+.mu-ans-fig svg{width:100%;height:auto;display:block}
+.mu-ans-cap{font-weight:700;margin-top:2px}
+.mu-guide .mu-ans-pair{width:80%;margin:0 auto}
+@media screen and (max-width:600px){
+  #muSheets .sheet{aspect-ratio:auto}
+  #muSheets .mu-q{flex:none}
+}
+@media print{
+  body.view-mawashite-utsusou .layout{margin-top:0}
+  .mu-sheet{height:270mm}
+  .mu-redo{display:none !important}
+  body:not(.printing) #mawashite-utsusou-maker > h2,
+  body:not(.printing) #mawashite-utsusou-maker > .section-lead,
+  body:not(.printing) #mawashite-utsusou-maker > h3,
+  body:not(.printing) #mawashite-utsusou-maker > ul.plain{display:none !important}
+}
+
 /* ---------- bus jikoku (bus timetable reading) sheets ---------- */
 body.view-bus-jikoku .home-only{display:none}
 body.view-bus-jikoku #maker,body.view-bus-jikoku #kotoba-maker,body.view-bus-jikoku #clock-maker,body.view-bus-jikoku #money-maker,body.view-bus-jikoku #count-maker,body.view-bus-jikoku #dots-maker,body.view-bus-jikoku #shapes-maker,body.view-bus-jikoku #nakama-maker,body.view-bus-jikoku #plan-maker,body.view-bus-jikoku #shop-maker,body.view-bus-jikoku #lines-maker,body.view-bus-jikoku #cont-maker,body.view-bus-jikoku #symbols-maker,body.view-bus-jikoku #matome-maker,body.view-bus-jikoku #sagasou-maker,body.view-bus-jikoku #miwake-maker,body.view-bus-jikoku #kazoe-maker,body.view-bus-jikoku #oboe-maker,body.view-bus-jikoku #tadoru-maker,body.view-bus-jikoku #utsusu-maker,body.view-bus-jikoku #mawashi-maker,body.view-bus-jikoku #machigai-maker,body.view-bus-jikoku #hanbun-maker,body.view-bus-jikoku #watasu-maker,body.view-bus-jikoku #hajime-maker,body.view-bus-jikoku #suuji-maker,body.view-bus-jikoku #onaji-kotoba-maker,body.view-bus-jikoku #sakuranbo-maker,body.view-bus-jikoku #sugu-maker,body.view-bus-jikoku #ookii-kazu-maker,body.view-bus-jikoku #e-utsusou-maker,body.view-bus-jikoku #ookiku-utsusou-maker{display:none}
@@ -1340,7 +1380,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
   /* 5問=1枚を厳守: 2枚目以降のシートは必ず新しいページから始める
      （時計・ことば・お金など複数枚に分かれるプリントのずれ防止） */
   .sheet + .sheet{page-break-before:always;break-before:page}
-  .t-problem,.k-problem,.o-problem,.c-problem,.d-problem,.w-problem,.sg-q,.eu-q,.ou-q{page-break-inside:avoid;break-inside:avoid}
+  .t-problem,.k-problem,.o-problem,.c-problem,.d-problem,.w-problem,.sg-q,.eu-q,.ou-q,.mu-q{page-break-inside:avoid;break-inside:avoid}
   .sheet.focus .col{display:flex !important;gap:0;padding:0 4.5%}
   .sheet.focus .col + .col{border-left:2.5px dashed #8a8a8a}
   .sheet.nofold .col + .col{border-left:2.5px solid transparent}
@@ -1409,6 +1449,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <li><a href="#suuji-tsunagou">すうじを つなごう（数字の点つなぎ）</a></li>
         <li><a href="#e-utsusou">えを うつそう（見本を写す点描写）</a></li>
         <li><a href="#ookiku-utsusou">おおきく うつそう（拡大の点描写）</a></li>
+        <li><a href="#mawashite-utsusou">まわして うつそう（回転の点描写）</a></li>
         <li><a href="#plan">時間の使い方（出発までの予定）</a></li>
         <li><a href="#shop">お金の使い方（バス代を残す買い物）</a></li>
         <li><a href="#bus-jikoku">バスの じこくひょうを よもう</a></li>
@@ -1463,6 +1504,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <li><a href="#suuji-tsunagou" data-side="suuji">数字の点つなぎ「すうじを つなごう」</a></li>
         <li><a href="#e-utsusou" data-side="e-utsusou">点描写「えを うつそう」</a></li>
         <li><a href="#ookiku-utsusou" data-side="ookiku-utsusou">拡大「おおきく うつそう」</a></li>
+        <li><a href="#mawashite-utsusou" data-side="mawashite-utsusou">回転「まわして うつそう」</a></li>
         <li><a href="#shapes" data-side="shapes">同じもの探し「おなじ かたちを さがそう」</a></li>
       </ul>
       <p class="side-cat">仲間分け</p>
@@ -3495,7 +3537,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </div>
     <div class="maker-page-head">
       <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
-      <p>図形・空間の他のプリントは、<a href="#dots">点描写「てんを うつそう」</a>、<a href="#lines">線の点描写「せんを うつそう」</a>、<a href="#continue">みほんの つづきを かこう</a>、<a href="#hanbun">線対称「はんぶんを かこう」</a>、<a href="#suuji-tsunagou">数字の点つなぎ「すうじを つなごう」</a>、<a href="#e-utsusou">点描写「えを うつそう」</a>、<a href="#ookiku-utsusou">拡大「おおきく うつそう」</a>、<a href="#shapes">同じもの探し「おなじ かたちを さがそう」</a>から作れます。</p>
+      <p>図形・空間の他のプリントは、<a href="#dots">点描写「てんを うつそう」</a>、<a href="#lines">線の点描写「せんを うつそう」</a>、<a href="#continue">みほんの つづきを かこう</a>、<a href="#hanbun">線対称「はんぶんを かこう」</a>、<a href="#suuji-tsunagou">数字の点つなぎ「すうじを つなごう」</a>、<a href="#e-utsusou">点描写「えを うつそう」</a>、<a href="#ookiku-utsusou">拡大「おおきく うつそう」</a>、<a href="#mawashite-utsusou">回転「まわして うつそう」</a>、<a href="#shapes">同じもの探し「おなじ かたちを さがそう」</a>から作れます。</p>
     </div>
     <h3>このプリントについて（対象・ねらい・使い方）</h3>
     <div class="maker-head">
@@ -3567,7 +3609,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </div>
     <div class="maker-page-head">
       <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
-      <p>図形・空間の他のプリントは、<a href="#dots">点描写「てんを うつそう」</a>、<a href="#lines">線の点描写「せんを うつそう」</a>、<a href="#continue">みほんの つづきを かこう</a>、<a href="#machigai">間違い探し「おなじに なっているかな？」</a>、<a href="#suuji-tsunagou">数字の点つなぎ「すうじを つなごう」</a>、<a href="#e-utsusou">点描写「えを うつそう」</a>、<a href="#ookiku-utsusou">拡大「おおきく うつそう」</a>、<a href="#shapes">同じもの探し「おなじ かたちを さがそう」</a>から作れます。</p>
+      <p>図形・空間の他のプリントは、<a href="#dots">点描写「てんを うつそう」</a>、<a href="#lines">線の点描写「せんを うつそう」</a>、<a href="#continue">みほんの つづきを かこう</a>、<a href="#machigai">間違い探し「おなじに なっているかな？」</a>、<a href="#suuji-tsunagou">数字の点つなぎ「すうじを つなごう」</a>、<a href="#e-utsusou">点描写「えを うつそう」</a>、<a href="#ookiku-utsusou">拡大「おおきく うつそう」</a>、<a href="#mawashite-utsusou">回転「まわして うつそう」</a>、<a href="#shapes">同じもの探し「おなじ かたちを さがそう」</a>から作れます。</p>
     </div>
     <h3>このプリントについて（対象・ねらい・使い方）</h3>
     <div class="maker-head">
@@ -3738,7 +3780,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </div>
     <div class="maker-page-head">
       <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
-      <p>図形・空間の他のプリントは、<a href="#dots">点描写「てんを うつそう」</a>、<a href="#lines">線の点描写「せんを うつそう」</a>、<a href="#continue">みほんの つづきを かこう</a>、<a href="#machigai">間違い探し「おなじに なっているかな？」</a>、<a href="#hanbun">線対称「はんぶんを かこう」</a>、<a href="#e-utsusou">点描写「えを うつそう」</a>、<a href="#ookiku-utsusou">拡大「おおきく うつそう」</a>、<a href="#shapes">同じもの探し「おなじ かたちを さがそう」</a>から作れます。</p>
+      <p>図形・空間の他のプリントは、<a href="#dots">点描写「てんを うつそう」</a>、<a href="#lines">線の点描写「せんを うつそう」</a>、<a href="#continue">みほんの つづきを かこう</a>、<a href="#machigai">間違い探し「おなじに なっているかな？」</a>、<a href="#hanbun">線対称「はんぶんを かこう」</a>、<a href="#e-utsusou">点描写「えを うつそう」</a>、<a href="#ookiku-utsusou">拡大「おおきく うつそう」</a>、<a href="#mawashite-utsusou">回転「まわして うつそう」</a>、<a href="#shapes">同じもの探し「おなじ かたちを さがそう」</a>から作れます。</p>
     </div>
     <h3>このプリントについて（対象・ねらい・使い方）</h3>
     <div class="maker-head">
@@ -3811,7 +3853,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </div>
     <div class="maker-page-head">
       <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
-      <p>図形・空間の他のプリントは、<a href="#dots">点描写「てんを うつそう」</a>、<a href="#lines">線の点描写「せんを うつそう」</a>、<a href="#continue">みほんの つづきを かこう</a>、<a href="#machigai">間違い探し「おなじに なっているかな？」</a>、<a href="#hanbun">線対称「はんぶんを かこう」</a>、<a href="#suuji-tsunagou">数字の点つなぎ「すうじを つなごう」</a>、<a href="#ookiku-utsusou">拡大「おおきく うつそう」</a>、<a href="#shapes">同じもの探し「おなじ かたちを さがそう」</a>から作れます。</p>
+      <p>図形・空間の他のプリントは、<a href="#dots">点描写「てんを うつそう」</a>、<a href="#lines">線の点描写「せんを うつそう」</a>、<a href="#continue">みほんの つづきを かこう</a>、<a href="#machigai">間違い探し「おなじに なっているかな？」</a>、<a href="#hanbun">線対称「はんぶんを かこう」</a>、<a href="#suuji-tsunagou">数字の点つなぎ「すうじを つなごう」</a>、<a href="#ookiku-utsusou">拡大「おおきく うつそう」</a>、<a href="#mawashite-utsusou">回転「まわして うつそう」</a>、<a href="#shapes">同じもの探し「おなじ かたちを さがそう」</a>から作れます。</p>
     </div>
     <h3>このプリントについて（対象・ねらい・使い方）</h3>
     <div class="maker-head">
@@ -3891,7 +3933,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </div>
     <div class="maker-page-head">
       <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
-      <p>図形・空間の他のプリントは、<a href="#dots">点描写「てんを うつそう」</a>、<a href="#lines">線の点描写「せんを うつそう」</a>、<a href="#continue">みほんの つづきを かこう</a>、<a href="#machigai">間違い探し「おなじに なっているかな？」</a>、<a href="#hanbun">線対称「はんぶんを かこう」</a>、<a href="#suuji-tsunagou">数字の点つなぎ「すうじを つなごう」</a>、<a href="#e-utsusou">点描写「えを うつそう」</a>、<a href="#shapes">同じもの探し「おなじ かたちを さがそう」</a>から作れます。</p>
+      <p>図形・空間の他のプリントは、<a href="#dots">点描写「てんを うつそう」</a>、<a href="#lines">線の点描写「せんを うつそう」</a>、<a href="#continue">みほんの つづきを かこう</a>、<a href="#machigai">間違い探し「おなじに なっているかな？」</a>、<a href="#hanbun">線対称「はんぶんを かこう」</a>、<a href="#suuji-tsunagou">数字の点つなぎ「すうじを つなごう」</a>、<a href="#e-utsusou">点描写「えを うつそう」</a>、<a href="#mawashite-utsusou">回転「まわして うつそう」</a>、<a href="#shapes">同じもの探し「おなじ かたちを さがそう」</a>から作れます。</p>
     </div>
     <h3>このプリントについて（対象・ねらい・使い方）</h3>
     <div class="maker-head">
@@ -3908,6 +3950,86 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     <ul class="plain">
       <li>形は作るたびに変わるため、同じ段階でも毎回ちがう問題が出ます。形を覚えて答えることができないので、見て確かめる力そのものを繰り返し練習できます。</li>
       <li>まずは見本の頂点を指でたどって、どの点とどの点を結んでいるか確かめてから描くと進めやすくなります。</li>
+      <li>印刷時は、2問で1枚（A4縦1ページ）に収まります。作る枚数を増やすと、その分だけ新しいページが続きます。</li>
+      <li>線が少しずれても、対応する点と点が結べていれば「できた」として認めてあげてください。慣れてきたら、手がかりをオフにして取り組みます。</li>
+    </ul>
+  </section>
+
+  <section class="print-area" id="mawashite-utsusou-maker" aria-labelledby="mawashite-utsusou-h">
+    <h2 id="mawashite-utsusou-h">まわして うつそう｜見本の形を回して写すプリントを作る（図形・空間）</h2>
+    <p class="section-lead" style="margin-bottom:12px">左の見本（点と点を結んだ形）を、まんなかの矢印の向きに90度回して、右の点のところへ写す、回転の点描写プリントです。1枚に2問入りです。段階は、かんたん（3×3・みぎまわり）→ふつう（4×4・みぎまわり）→ちょっと むずかしい（4×4・ひだりまわり）の3段階で、形は作るたびにランダムに変わります。回しても同じに見える対称な形は出ません。「はじめの1本だけ手がかり」をオンにすると、回したあとの最初の線だけ薄い赤の点線で出ます（印刷にもそのまま入ります）。表示中のプリントが、そのまま印刷されます。シートごとに照合番号が付き、解答とはその番号で照らし合わせられます。</p>
+    <div class="maker">
+      <div class="maker-body">
+        <div class="controls-col">
+          <div class="controls">
+            <fieldset>
+              <legend>段階</legend>
+              <div class="seg levels" id="muLevelSeg" role="group" aria-label="まわして うつそうの段階"></div>
+              <p class="hint" id="muLevelAim" aria-live="polite"></p>
+              <p class="hint">学年も段階名も、プリント用紙には印刷されません。</p>
+            </fieldset>
+            <fieldset>
+              <legend>作る枚数</legend>
+              <div class="seg" id="muCopySeg" role="group" aria-label="まわして うつそうの作る枚数">
+                <button type="button" data-mucopies="1" aria-pressed="true">1枚</button>
+                <button type="button" data-mucopies="5" aria-pressed="false">5枚</button>
+                <button type="button" data-mucopies="10" aria-pressed="false">10枚</button>
+              </div>
+              <p class="hint">1枚は2問（見本と回して写す場所のペアが2つ）です。枚数ごとに、形が変わります。</p>
+            </fieldset>
+            <fieldset>
+              <legend>表示・印刷</legend>
+              <div class="toggles" id="muToggleGroup">
+                <button type="button" data-mutoggle="hint" aria-pressed="false">はじめの1本だけ手がかり</button>
+                <button type="button" data-mutoggle="withAns" aria-pressed="false">解答つきで印刷する</button>
+              </div>
+              <p class="hint">「はじめの1本だけ手がかり」は標準オフです。オンにすると、右側の点に回したあとの最初の線だけ薄い赤の点線で出て、印刷にもそのまま入ります。「解答つきで印刷する」をオンにすると、「問題をPDFで開く」で印刷したときに、末尾に解答（照合番号つき）と支援のヒントが付きます。画面の解答は、各シートの下の折りたたみから見られます。</p>
+            </fieldset>
+          </div>
+        </div>
+        <div class="preview-col">
+          <div class="preview-head">
+            <h3>こういうふうにプリントされます</h3>
+            <p id="muPreviewHeadNote">開いた時点で、すでにランダム生成したプリントを表示しています。A4縦・なまえ・日付欄つきで、白黒印刷でも読める形です。</p>
+          </div>
+          <div class="sheets" id="muSheets" aria-label="まわして うつそうプリントのプレビュー"></div>
+          <p class="status" id="muStatus" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="muRegenBtn">作り直す</button>
+          </div>
+          <div class="print-actions" role="group" aria-label="まわして うつそうプリントをPDFで開く・印刷">
+            <button type="button" class="pa-q" id="muPrintQ">問題をPDFで開く<small>別タブで開いて印刷・保存</small></button>
+            <button type="button" class="pa-a" id="muPrintA">解答をPDFで開く<small>先生・保護者用</small></button>
+            <button type="button" class="pa-both" id="muPrintBoth">問題と解答を開く<small>まとめて両方</small></button>
+          </div>
+          <p class="hint">ボタンを押すと印刷用のページが新しいタブで開きます。開かない環境では、このページ内に印刷用表示を出します。解答には、回した形を赤で示した答え図と、確かめ方と声かけ例を載せた支援のヒントのページが付きます。</p>
+          <div class="mobile-printbar">
+            <button type="button" class="pa-q" data-muprint="q">問題をPDFで開く</button>
+            <button type="button" class="pa-a" data-muprint="a">解答をPDFで開く</button>
+            <button type="button" class="pa-both" data-muprint="both">両方開く</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="maker-page-head">
+      <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
+      <p>図形・空間の他のプリントは、<a href="#dots">点描写「てんを うつそう」</a>、<a href="#lines">線の点描写「せんを うつそう」</a>、<a href="#continue">みほんの つづきを かこう</a>、<a href="#machigai">間違い探し「おなじに なっているかな？」</a>、<a href="#hanbun">線対称「はんぶんを かこう」</a>、<a href="#suuji-tsunagou">数字の点つなぎ「すうじを つなごう」</a>、<a href="#e-utsusou">点描写「えを うつそう」</a>、<a href="#ookiku-utsusou">拡大「おおきく うつそう」</a>、<a href="#shapes">同じもの探し「おなじ かたちを さがそう」</a>から作れます。</p>
+    </div>
+    <h3>このプリントについて（対象・ねらい・使い方）</h3>
+    <div class="maker-head">
+      <table class="meta">
+        <tr><th>対象</th><td>見本の形を見て、点の上に同じ形を写す練習をしているお子さん（放課後等デイサービス、特別支援学級・学校、ご家庭での学習を想定しています）。同じ向きで写す「えを うつそう」や、大きく写す「おおきく うつそう」に慣れてきた子の、次の段階としても使えます。</td></tr>
+        <tr><th>ねらい</th><td>左の見本を、矢印の向きに90度回した形で右へ写すこと。目印になる頂点が回したあとどこへ行くかを先に確かめ、残りの点を結ぶことで、向きが変わっても形は同じという見方と、頭の中で形を回す力を練習します。算数で学ぶ回転移動につながる基礎的な活動です。</td></tr>
+        <tr><th>段階</th><td>段階1＝かんたん（3×3マス・点4×4、みぎまわり、辺4〜5本）、段階2＝ふつう（4×4マス・点5×5、みぎまわり、辺5〜7本）、段階3＝ちょっと むずかしい（4×4マス・点5×5、ひだりまわり、辺5〜7本）の3段階です。形は自己交差しない閉じた折れ線で、作るたびにランダムに変わります。回しても同じに見える対称な形や、みぎまわりとひだりまわりで答えが同じになる形は出ません。1枚の2問で、回すと重なる形同士が出ることもありません。段階名は画面だけに表示され、プリント用紙には印刷されません。</td></tr>
+        <tr><th>使い方</th><td>見本の図形で目印になる頂点を1つ決め（例：一番上にある点）、回したあとその点がどこへ行くかを先に印をつけてから、残りの点を結ぶと進めやすくなります。上の設定で段階・作る枚数を選ぶと、プレビューがその場で変わります。気に入らない問題は、各問題の「この もんだいだけ かえる」ボタンで1問だけ作り直せます。丸付けでは、各シート下の折りたたみ式の解答、または解答プリント（照合番号が問題と一致）で、答えの図と見比べて確かめられます。</td></tr>
+        <tr><th>用紙</th><td>A4縦向き、1枚に2問です。点と線は黒を基調にし、白黒印刷でも読める形です。回す向きの矢印と「みぎまわり／ひだりまわり」は課題の指示として印刷されます。解答では、回した形を赤で示します。</td></tr>
+        <tr><th>つまずきへの対応</th><td>書き始められないときは「はじめの1本だけ手がかり」をオンにすると、回したあとの最初の線だけ薄い赤の点線で出ます（印刷にも入ります）。向きが捉えにくいときは、矢印を指でなぞりながら「とけいのはりと おなじ むきに、くるっと」と伝えたり、プリント自体を実際に90度回して見本の向きを確かめたりすると進めやすくなります。左右が反転した鏡写しになっていたら、回すことと裏返すことは違うことを、紙を回す／裏返す実演で比べてあげてください。詳しくは解答に付く支援のヒントのページもご覧ください。</td></tr>
+      </table>
+    </div>
+    <h3>使い方の補足</h3>
+    <ul class="plain">
+      <li>形は作るたびに変わるため、同じ段階でも毎回ちがう問題が出ます。形を覚えて答えることができないので、回した向きをその場で考える力そのものを繰り返し練習できます。</li>
+      <li>まずは矢印を指でなぞって、どちら向きに回すのか確かめてから描くと進めやすくなります。</li>
       <li>印刷時は、2問で1枚（A4縦1ページ）に収まります。作る枚数を増やすと、その分だけ新しいページが続きます。</li>
       <li>線が少しずれても、対応する点と点が結べていれば「できた」として認めてあげてください。慣れてきたら、手がかりをオフにして取り組みます。</li>
     </ul>
@@ -3964,7 +4086,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </div>
     <div class="maker-page-head">
       <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
-      <p>ことばのプリントは、<a href="#kotoba">ことば「うえ？ した？」</a>からも作れます。</p>
+      <p>国語・ことばのプリントは、<a href="#hajime">ひらがな「はじめの もじは？」</a>、<a href="#onaji-kotoba">ひらがな「おなじ ことばは どれ？」</a>、<a href="#kotoba">ことば「うえ？ した？」</a>からも作れます。</p>
     </div>
     <h3>このプリントについて（対象・ねらい・使い方）</h3>
     <div class="maker-head">
@@ -4029,7 +4151,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </div>
     <div class="maker-page-head">
       <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
-      <p>国語・ことばのプリントは、<a href="#watasu">短文読解「だれが わたす？」</a>、<a href="#kotoba">ことば「うえ？ した？」</a>からも作れます。</p>
+      <p>国語・ことばのプリントは、<a href="#watasu">短文読解「だれが わたす？」</a>、<a href="#onaji-kotoba">ひらがな「おなじ ことばは どれ？」</a>、<a href="#kotoba">ことば「うえ？ した？」</a>からも作れます。</p>
     </div>
     <h3>このプリントについて（対象・ねらい・使い方）</h3>
     <div class="maker-head">
@@ -4368,7 +4490,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
 
   <section id="categories" class="home-only" aria-labelledby="cat-h">
     <h2 id="cat-h">教材一覧</h2>
-    <p class="section-lead">計算プリントと、さくらんぼ算プリント、ことばプリント「うえ？した？」、短文読解プリント「だれが わたす？」、ひらがなプリント「はじめの もじは？」「おなじ ことばは どれ？」（いずれも国語）、時計の読み方プリント、お金の数え方・計算プリント、数を数えるプリント（いずれも数・量）、点描写プリント、線の点描写プリント、みほんの つづきを かこうプリント、間違い探しプリント「おなじに なっているかな？」、線対称プリント「はんぶんを かこう」、数字の点つなぎプリント「すうじを つなごう」、絵を写す点描写プリント「えを うつそう」、拡大の点描写プリント「おおきく うつそう」、同じもの探しプリント（いずれも図形・空間）、仲間分けプリント（仲間分け）、記号探しプリント（注意力）、見て・探して・数えるプリント9つ（まとめよう・さがそう・みわけよう・かぞえよう・おぼえよう・たどろう・うつそう・くるっと まわして さがそう・すぐ みぎ？ すぐ ひだり？）、バスの時刻表をよむプリント「バスの じこくひょうを よもう」（生活・自立）が使えます。</p>
+    <p class="section-lead">計算プリントと、さくらんぼ算プリント、ことばプリント「うえ？した？」、短文読解プリント「だれが わたす？」、ひらがなプリント「はじめの もじは？」「おなじ ことばは どれ？」（いずれも国語）、時計の読み方プリント、お金の数え方・計算プリント、数を数えるプリント（いずれも数・量）、点描写プリント、線の点描写プリント、みほんの つづきを かこうプリント、間違い探しプリント「おなじに なっているかな？」、線対称プリント「はんぶんを かこう」、数字の点つなぎプリント「すうじを つなごう」、絵を写す点描写プリント「えを うつそう」、拡大の点描写プリント「おおきく うつそう」、回転の点描写プリント「まわして うつそう」、同じもの探しプリント（いずれも図形・空間）、仲間分けプリント（仲間分け）、記号探しプリント（注意力）、見て・探して・数えるプリント9つ（まとめよう・さがそう・みわけよう・かぞえよう・おぼえよう・たどろう・うつそう・くるっと まわして さがそう・すぐ みぎ？ すぐ ひだり？）、バスの時刻表をよむプリント「バスの じこくひょうを よもう」（生活・自立）が使えます。</p>
     <div class="mat-list">
       <a class="mat-row" href="#groups">
         <span class="mat-thumbs"><img class="mat-thumb" src="/images/tashizan-hikizan.png" alt="足し算・引き算プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"><img class="mat-thumb" src="/images/kakezan.png" alt="かけ算（九九）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"><img class="mat-thumb" src="/images/hosu.png" alt="補数「あといくつで10・5」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
@@ -4494,6 +4616,12 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <span class="mat-thumbs"><img class="mat-thumb" src="/images/ookiku-utsusou.png" alt="拡大の点描写「おおきく うつそう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
         <span class="name">おおきく うつそう（図形・空間／自動生成）</span>
         <span class="desc">左の小さい見本（点と点を結んだ形）を見て、右の大きい点のところへ同じ形を大きく写す、拡大の点描写プリントです。1枚に2問入りで、段階は、かんたん（3×3→6×6・2倍）→ふつう（4×4→8×8・2倍）→ちょっと むずかしい（3×3→9×9・3倍）の3段階、形は自己交差しない閉じた折れ線で、作るたびにランダムに変わります。「はじめの1本だけ手がかり」（最初の線だけ薄い赤の点線で表示し、印刷にも入ります）のオン・オフが選べて、作る枚数（1／5／10枚）が選べます。解答（大きく写した形を赤で示した答え図）と支援ヒントつきで、シートごとに照合番号が付きます。</span>
+        <span class="state">利用できます</span>
+      </a>
+      <a class="mat-row" href="#mawashite-utsusou">
+        <span class="mat-thumbs"><img class="mat-thumb" src="/images/mawashite-utsusou.png" alt="回転の点描写「まわして うつそう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+        <span class="name">まわして うつそう（図形・空間／自動生成）</span>
+        <span class="desc">左の見本（点と点を結んだ形）を、まんなかの矢印の向きに90度回して、右の点のところへ写す、回転の点描写プリントです。1枚に2問入りで、段階は、かんたん（3×3・みぎまわり）→ふつう（4×4・みぎまわり）→ちょっと むずかしい（4×4・ひだりまわり）の3段階、形は自己交差しない閉じた折れ線で、作るたびにランダムに変わります。回しても同じに見える対称な形は出ません。「はじめの1本だけ手がかり」（回したあとの最初の線だけ薄い赤の点線で表示し、印刷にも入ります）のオン・オフが選べて、作る枚数（1／5／10枚）が選べます。解答（回した形を赤で示した答え図）と支援ヒントつきで、シートごとに照合番号が付きます。</span>
         <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#shapes">
@@ -4694,6 +4822,10 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
       <p>左の小さい見本（点と点を結んだ形）を見て、右の大きい点のところへ同じ形を大きく写す、拡大の点描写プリントです。1枚に2問入りです。段階は、かんたん（3×3→6×6・2倍）→ふつう（4×4→8×8・2倍）→ちょっと むずかしい（3×3→9×9・3倍）の3段階で、形は自己交差しない閉じた折れ線で、作るたびにランダムに変わります。1枚の2問で形が重なることはありません。点の間隔は左右で同じで、見本の点は、写し先では倍率の分だけ離れた点に対応します。「はじめの1本だけ手がかり」をオンにすると、右側に最初の線だけ薄い赤の点線で出て、印刷にもそのまま入ります（標準はオフ）。作る枚数（1／5／10枚）が選べて、解答つきです。解答には、大きく写した形を赤で示した答え図（倍率と辺の本数つき）と、取り組み方・声かけ例を載せた支援のヒントのページが付きます。教材一覧の「おおきく うつそう」から開けます。プリント用紙には段階名も学年も印刷されません。</p>
     </details>
     <details>
+      <summary>「まわして うつそう」とは、どんなプリントですか。</summary>
+      <p>左の見本（点と点を結んだ形）を、まんなかの矢印の向きに90度回して、右の点のところへ写す、回転の点描写プリントです。1枚に2問入りです。段階は、かんたん（3×3・みぎまわり）→ふつう（4×4・みぎまわり）→ちょっと むずかしい（4×4・ひだりまわり）の3段階で、形は自己交差しない閉じた折れ線で、作るたびにランダムに変わります。回しても同じに見える対称な形や、みぎまわりとひだりまわりで答えが同じになる形は出ません。1枚の2問で、回すと重なる形同士が出ることもありません。「はじめの1本だけ手がかり」をオンにすると、右側に回したあとの最初の線だけ薄い赤の点線で出て、印刷にもそのまま入ります（標準はオフ）。作る枚数（1／5／10枚）が選べて、解答つきです。解答には、回した形を赤で示した答え図（回す向きと辺の本数つき）と、取り組み方・声かけ例を載せた支援のヒントのページが付きます。教材一覧の「まわして うつそう」から開けます。プリント用紙には段階名も学年も印刷されません（回す向きの矢印と「みぎまわり／ひだりまわり」は課題の指示として印刷されます）。</p>
+    </details>
+    <details>
       <summary>短文読解「だれが わたす？」とは、どんなプリントですか。</summary>
       <p>文「○○が ○○に ○○を わたします。」を読んで、3つの絵から文に合うものを1つ選んで○をつける、国語の短文読解プリントです（指さしでも構いません）。3つの絵は、正解の絵と、同じ動物・同じ物で渡す側と受け取る側だけが逆になった絵と、渡す相手か物のどちらかが違う絵でできています。絵には物の動きを示す矢印と動物の名前が入っています。動物は6種（うさぎ・いぬ・ねこ・くま・りす・さる）、物は6種（りんご・コップ・ボール・はな・バナナ・ほん）で、文と絵の組み合わせは作るたびにランダムに変わり、1枚（4問）の中で文が重なることはありません。段階分けはなく、1枚に4問入りです。作る枚数（1／5／10枚）が選べて、解答つきです。解答には、各問の正解番号と「うさぎ → いぬ（りんご）」の形の答え、見ているところ、声かけ例（「わたすのは だれ？」「だれに わたす？」）を載せた支援のヒントのページが付きます。教材一覧の「短文読解『だれが わたす？』」から開けます。プリント用紙には学年は印刷されません。</p>
     </details>
@@ -4834,6 +4966,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <li><a href="#suuji-tsunagou">すうじを つなごう（数字の点つなぎ）</a></li>
         <li><a href="#e-utsusou">えを うつそう（見本を写す点描写）</a></li>
         <li><a href="#ookiku-utsusou">おおきく うつそう（拡大の点描写）</a></li>
+        <li><a href="#mawashite-utsusou">まわして うつそう（回転の点描写）</a></li>
         <li><a href="#plan">時間の使い方（出発までの予定）</a></li>
         <li><a href="#shop">お金の使い方（バス代を残す買い物）</a></li>
         <li><a href="#bus-jikoku">バスの じこくひょうを よもう</a></li>
@@ -5356,6 +5489,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     ".su-sheet{justify-content:flex-start}.su-main{flex:1;display:flex;flex-direction:column;min-height:0}.su-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}.su-fig{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}.su-fig svg{width:100%;height:auto;max-height:100%;display:block}",
     ".eu-sheet{justify-content:flex-start}.eu-main{flex:1;display:flex;flex-direction:column;min-height:0}.eu-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}.eu-qs{flex:1;display:flex;flex-direction:column;min-height:0}.eu-q{flex:1 1 0;display:flex;flex-direction:column;border-bottom:2px dashed #cfd4da;padding:1.2% 0 1.6%;min-height:0;min-width:0}.eu-q:last-child{border-bottom:0}.eu-qnum{font-weight:900;color:#111;font-size:clamp(.9rem,3.4cqw,1.2rem);line-height:1.3;margin-bottom:1%}.eu-pair{flex:1;display:flex;align-items:center;gap:4%;min-height:0}.eu-panel{flex:1 1 0;min-width:0}.eu-panel svg{width:100%;height:auto;display:block}.eu-arrow{font-weight:900;color:#90a4ae;font-size:clamp(1.1rem,4cqw,1.7rem);flex:none}.eu-ans-pair{display:flex;gap:6%}.eu-ans-fig{flex:1 1 0;min-width:0;text-align:center}.eu-ans-fig svg{width:100%;height:auto;display:block}.eu-ans-cap{font-weight:700;margin-top:2px}@media screen and (max-width:600px){.eu-sheet{aspect-ratio:auto}.eu-q{flex:none}}",
     ".ou-sheet{justify-content:flex-start}.ou-main{flex:1;display:flex;flex-direction:column;min-height:0}.ou-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}.ou-qs{flex:1;display:flex;flex-direction:column;min-height:0}.ou-q{flex:1 1 0;display:flex;flex-direction:column;border-bottom:2px dashed #cfd4da;padding:1.2% 0 1.6%;min-height:0;min-width:0}.ou-q:last-child{border-bottom:0}.ou-qnum{font-weight:900;color:#111;font-size:clamp(.9rem,3.4cqw,1.2rem);line-height:1.3;margin-bottom:1%}.ou-pair{flex:1;display:flex;align-items:center;gap:3%;min-height:0;width:88%;margin:0 auto}.ou-s3 .ou-pair{width:78%}.ou-panel{min-width:0}.ou-panel svg{width:100%;height:auto;display:block}.ou-arrow{font-weight:900;color:#90a4ae;font-size:clamp(1.1rem,4cqw,1.7rem);flex:none}.ou-ans-pair{display:flex;gap:6%}.ou-ans-fig{flex:1 1 0;min-width:0;text-align:center}.ou-ans-fig svg{width:100%;height:auto;display:block}.ou-ans-cap{font-weight:700;margin-top:2px}.ou-guide .ou-ans-pair{width:92%;margin:0 auto}@media screen and (max-width:600px){.ou-sheet{aspect-ratio:auto}.ou-q{flex:none}}",
+    ".mu-sheet{justify-content:flex-start}.mu-main{flex:1;display:flex;flex-direction:column;min-height:0}.mu-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}.mu-qs{flex:1;display:flex;flex-direction:column;min-height:0}.mu-q{flex:1 1 0;display:flex;flex-direction:column;border-bottom:2px dashed #cfd4da;padding:1.2% 0 1.6%;min-height:0;min-width:0}.mu-q:last-child{border-bottom:0}.mu-qnum{font-weight:900;color:#111;font-size:clamp(.9rem,3.4cqw,1.2rem);line-height:1.3;margin-bottom:1%}.mu-pair{flex:1;display:flex;align-items:center;gap:2.5%;min-height:0;width:94%;margin:0 auto}.mu-panel{flex:1 1 0;min-width:0}.mu-panel svg{width:100%;height:auto;display:block}.mu-dir{flex:0 0 clamp(52px,13cqw,92px);text-align:center;color:#37474f}.mu-dir svg{width:clamp(36px,8cqw,58px);height:auto;display:block;margin:0 auto}.mu-dir-label{font-weight:900;line-height:1.35;margin-top:2px;font-size:clamp(.78rem,3.2cqw,1.1rem)}.mu-ans-pair{display:flex;gap:6%}.mu-ans-fig{flex:1 1 0;min-width:0;text-align:center}.mu-ans-fig svg{width:100%;height:auto;display:block}.mu-ans-cap{font-weight:700;margin-top:2px}.mu-guide .mu-ans-pair{width:80%;margin:0 auto}@media screen and (max-width:600px){.mu-sheet{aspect-ratio:auto}.mu-q{flex:none}}",
     ".gr-svg{display:block;width:100%;height:auto}",
     ".sg-sheet{justify-content:flex-start}.sg-main{flex:1;display:flex;flex-direction:column;min-height:0}.sg-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}.sg-qs{flex:1;display:flex;flex-direction:column;min-height:0}.sg-q{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;border-bottom:2px dashed #cfd4da;padding:1.2% 0;min-height:0;min-width:0}.sg-q:last-child{border-bottom:0}.sg-qtext{font-weight:900;color:#111;line-height:1.5;letter-spacing:.03em;margin:0 0 1%;font-size:clamp(1.05rem,4.4cqw,1.65rem)}.sg-qtext .sg-qnum{display:inline-block;min-width:1.7em;color:#666}.sg-qtext .dir-migi{color:#1565c0}.sg-qtext .dir-hidari{color:#6a1b9a}.sg-row{display:flex;align-items:center;gap:6px}.sg-end-label{display:none;flex:0 0 2.9em;text-align:center;font-size:clamp(.78rem,3cqw,1rem);font-weight:700;color:#78909c;white-space:nowrap}.sg-sheet.show-ends .sg-end-label{display:block}.sg-cells{flex:1;display:grid;grid-template-columns:repeat(4,1fr);position:relative}.sg-cell{display:flex;justify-content:center;align-items:center;padding:4px 0;position:relative}.sg-shape{width:clamp(44px,11.5cqw,66px);height:auto;display:block}.sg-shape .ln{fill:#fff;stroke:#263238;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}.sg-cell.hint::after,.sg-sheet.show-ans .sg-cell.ans::after,.sg-sheet.sg-anssheet .sg-cell.ans::after{content:'';position:absolute;left:50%;top:50%;width:clamp(56px,14.5cqw,84px);height:clamp(56px,14.5cqw,84px);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}.sg-cell.hint::after{border:4px solid rgba(216,67,21,.45)}.sg-sheet.show-ans .sg-cell.ans::after,.sg-sheet.sg-anssheet .sg-cell.ans::after{border:4px solid #c62828}.sg-arrow{position:absolute;left:0;top:-8px;width:100%;height:26px;pointer-events:none;overflow:visible}@media screen and (max-width:600px){.sg-sheet{aspect-ratio:auto}.sg-q{flex:none}}",
     ".okz-sheet{justify-content:flex-start}.okz-brand{font-size:clamp(.8rem,3cqw,.95rem);color:#455a64;letter-spacing:.15em;font-weight:700;margin-bottom:1%}.okz-main{flex:1;display:flex;flex-direction:column;min-height:0}.okz-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}.okz-example{background:#f4f4f4;border:1.5px solid #b0bec5;border-radius:8px;padding:1.2% 2%;margin:0 0 1%}.okz-ex-lbl{font-weight:900;color:#111;font-size:clamp(.85rem,3.2cqw,1.05rem);margin-bottom:.5%}.okz-qs{flex:1;display:flex;flex-direction:column;min-height:0}.okz-q{flex:1 1 0;display:flex;align-items:center;gap:3%;border-bottom:2px dashed #cfd4da;padding:1% 0;min-height:0;min-width:0}.okz-q:last-child{border-bottom:0}.okz-qno{flex:none;min-width:1.8em;font-weight:900;color:#666;font-size:clamp(.95rem,3.8cqw,1.35rem);text-align:center}.okz-nums{flex:1;display:grid;gap:2.5%;min-width:0}.okz-nums.n3{grid-template-columns:repeat(3,1fr)}.okz-nums.n4{grid-template-columns:repeat(4,1fr)}.okz-cell{display:flex;justify-content:center;align-items:center;position:relative;padding:1% 0}.okz-num{display:flex;justify-content:center;align-items:center;width:clamp(52px,13.5cqw,76px);height:clamp(52px,13.5cqw,76px);border:3px solid #263238;border-radius:12px;font-size:clamp(1.6rem,6.8cqw,2.4rem);font-weight:900;background:#fff;color:#111;line-height:1}.okz-nums.n4 .okz-num{width:clamp(44px,11.5cqw,64px);height:clamp(44px,11.5cqw,64px);font-size:clamp(1.35rem,5.8cqw,2rem)}.okz-cell.hint::after,.okz-sheet.show-ans .okz-cell.ans::after,.okz-sheet.okz-anssheet .okz-cell.ans::after{content:'';position:absolute;left:50%;top:50%;width:clamp(64px,16.5cqw,92px);height:clamp(64px,16.5cqw,92px);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}.okz-nums.n4 .okz-cell.hint::after,.okz-nums.n4 .okz-cell.ans::after{width:clamp(54px,14cqw,78px);height:clamp(54px,14cqw,78px)}.okz-cell.hint::after{border:4px solid rgba(216,67,21,.45)}.okz-sheet.show-ans .okz-cell.ans::after,.okz-sheet.okz-anssheet .okz-cell.ans::after{border:4px solid #c62828}@media screen and (max-width:600px){.okz-sheet{aspect-ratio:auto}.okz-q{flex:none}}",
@@ -5366,7 +5500,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     ".toolbar{display:none}",
     ".sheet{border:0;box-shadow:none;width:100%;height:270mm;aspect-ratio:auto;padding:4mm 2mm 2mm 6mm;margin:0;overflow:hidden;page-break-after:auto;break-after:auto;page-break-inside:avoid;break-inside:avoid}",
     ".sheet + .sheet{page-break-before:always;break-before:page}",
-    ".t-problem,.k-problem,.o-problem,.c-problem,.d-problem,.f-problem,.n-problem,.w-problem,.vs-uprob,.sg-q,.okz-q,.eu-q,.ou-q{page-break-inside:avoid;break-inside:avoid}",
+    ".t-problem,.k-problem,.o-problem,.c-problem,.d-problem,.f-problem,.n-problem,.w-problem,.vs-uprob,.sg-q,.okz-q,.eu-q,.ou-q,.mu-q{page-break-inside:avoid;break-inside:avoid}",
     ".cols-1 .problem{font-size:31pt}.cols-1.digits-3 .problem{font-size:29pt}",
     ".cols-2 .problem{font-size:24pt}.cols-2.digits-3 .problem{font-size:20pt}.cols-2.digits-1 .problem{font-size:27pt}",
     ".cols-3 .problem{font-size:18pt}.cols-3.digits-3 .problem{font-size:15.5pt}.cols-3.digits-1 .problem{font-size:20pt}",
@@ -11533,6 +11667,302 @@ function genSheet(rng,stageIdx){
   for(var oui = 0; oui < oumb.length; oui++) oumb[oui].addEventListener("click", function(){ ouOpenPrint(this.getAttribute("data-ouprint")); });
   // ==== end ookiku utsusou ====
 
+  // ==== mawashite utsou (rotated copying on a dot grid) ====
+  var MU_LEVEL_INFO = [
+    { t:"かんたん（3×3・みぎまわり）", aim:"点は4×4（3×3マス）で、時計の針と同じ向き（みぎまわり）に90度回して写します。辺は4〜5本です。回転の入門の段階です。" },
+    { t:"ふつう（4×4・みぎまわり）", aim:"点は5×5（4×4マス）で、みぎまわりに90度回して写します。辺は5〜7本です。見本と写す場所を見比べる範囲が広がります。" },
+    { t:"ちょっと むずかしい（4×4・ひだりまわり）", aim:"点は5×5（4×4マス）で、時計の針と反対向き（ひだりまわり）に90度回して写します。辺は5〜7本です。回す量は90度のままで、向きだけが反対になる段階です。" }
+  ];
+  var muState = { level:1, copies:1, hint:false, withAns:false, sheetsData:[], lastSig:"", sheetNo:0 };
+  // 生成ロジックは単体版（mawashite.html）の CORE 区間をそのまま移植したもの。
+  // 既存メーカーの関数・変数と名前が重ならないようクロージャの中に置いているが、ロジック自体は変更していない。
+  var MU_GEN = (function(){
+// MU CORE BEGIN (mawashite.html)
+// === CORE START ===
+// 段階: m=点格子のマス数（点は m+1 個並ぶ正方形）, dir=回転方向（1=みぎまわり/時計回り,
+// -1=ひだりまわり/反時計回り、どちらも90度）, kmin/kmax=頂点（辺）の数。
+// 初歩から刻む: 小さい格子でみぎまわり → 格子を大きく → 向きだけ反対にする。
+const STAGES=[
+ {label:"かんたん（3×3・みぎまわり）",m:3,dir:1,kmin:4,kmax:5},
+ {label:"ふつう（4×4・みぎまわり）",m:4,dir:1,kmin:5,kmax:7},
+ {label:"ちょっと むずかしい（4×4・ひだりまわり）",m:4,dir:-1,kmin:5,kmax:7}
+];
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const cross=(o,p,q)=>(p[0]-o[0])*(q[1]-o[1])-(p[1]-o[1])*(q[0]-o[0]);
+// 線分abとcdが触れるか（交差・端点接触・重なりすべて含む）
+function segTouch(a,b,c,d){
+ const d1=cross(c,d,a),d2=cross(c,d,b),d3=cross(a,b,c),d4=cross(a,b,d);
+ if(((d1>0&&d2<0)||(d1<0&&d2>0))&&((d3>0&&d4<0)||(d3<0&&d4>0)))return true;
+ const on=(p,q,r)=>cross(p,q,r)===0&&Math.min(p[0],q[0])<=r[0]&&r[0]<=Math.max(p[0],q[0])&&Math.min(p[1],q[1])<=r[1]&&r[1]<=Math.max(p[1],q[1]);
+ return on(c,d,a)||on(c,d,b)||on(a,b,c)||on(a,b,d);
+}
+// 頂点列が単純な閉図形として使えるか
+function shapeOk(pts,m){
+ const k=pts.length;
+ let area2=0;for(let i=0;i<k;i++){const a=pts[i],b=pts[(i+1)%k];area2+=a[0]*b[1]-b[0]*a[1]}
+ if(Math.abs(area2)<(m===3?4:6))return false; // 面積が小さすぎる形は除く
+ const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+ if(Math.max(...xs)-Math.min(...xs)<m-1||Math.max(...ys)-Math.min(...ys)<m-1)return false;
+ for(let i=0;i<k;i++){
+  const a=pts[i],b=pts[(i+1)%k],c=pts[(i+2)%k];
+  if(gcd(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]))>1)return false; // 線の途中に点が乗る辺は除く
+  if(cross(a,b,c)===0)return false; // 連続3点が一直線（折れていない頂点）は除く
+  const ux=a[0]-b[0],uy=a[1]-b[1],vx=c[0]-b[0],vy=c[1]-b[1];
+  if(ux*vx+uy*vy>0.94*Math.hypot(ux,uy)*Math.hypot(vx,vy))return false; // 細いトゲ（頂点の角度20°未満）は除く
+ }
+ for(let i=0;i<k;i++)for(let j=i+1;j<k;j++){
+  if(j===i+1||(i===0&&j===k-1))continue; // 隣り合う辺は頂点を共有してよい
+  if(segTouch(pts[i],pts[(i+1)%k],pts[j],pts[(j+1)%k]))return false;
+ }
+ return true;
+}
+// 画面座標（x右・y下）で格子中心まわりに90度回す。dir=1: みぎまわり（時計回り）
+// 左上(0,0)→右上(m,0)。dir=-1: ひだりまわり。左上(0,0)→左下(0,m)。
+const rotPt=(p,m,dir)=>dir>0?[m-p[1],p[0]]:[p[1],m-p[0]];
+const rotPts=(pts,m,dir)=>pts.map(p=>rotPt(p,m,dir));
+// 辺の集合としてのキー（頂点の並び順・始点によらない見た目の同一性）
+function edgeKey(pts){
+ return pts.map((p,i)=>{
+  const a=p.join(","),b=pts[(i+1)%pts.length].join(",");
+  return a<b?a+"-"+b:b+"-"+a;
+ }).sort().join(";");
+}
+// 0/90/180/270度回した見た目がすべて異なるか（対称図形の除外）。
+// 90度回して同じ＝回転対称、180度で同じ＝みぎまわりとひだりまわりの答えが一致してしまう。
+function rotationsDistinct(pts,m){
+ const keys=new Set();let cur=pts;
+ for(let i=0;i<4;i++){keys.add(edgeKey(cur));cur=rotPts(cur,m,1)}
+ return keys.size===4;
+}
+// 回転で重なる形同士を同一とみなすキー（2問・複数枚の重複回避用）
+function canonKey(pts,m){
+ const keys=[];let cur=pts;
+ for(let i=0;i<4;i++){keys.push(edgeKey(cur));cur=rotPts(cur,m,1)}
+ return keys.sort()[0];
+}
+// ランダムな頂点列を試し、条件を満たす閉図形を返す（棄却サンプリング）
+function genShape(rng,stageIdx){
+ const st=STAGES[stageIdx],m=st.m;
+ const all=[];for(let x=0;x<=m;x++)for(let y=0;y<=m;y++)all.push([x,y]);
+ const k=st.kmin+Math.floor(rng()*(st.kmax-st.kmin+1));
+ for(let t=0;t<200000;t++){
+  const pool=all.slice();
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  const pts=pool.slice(0,k);
+  if(shapeOk(pts,m)&&rotationsDistinct(pts,m))return pts;
+ }
+ throw new Error("genShape: 生成できませんでした");
+}
+function genSheet(rng,stageIdx,avoid){
+ const m=STAGES[stageIdx].m,used=new Set(avoid||[]);
+ const out=[];
+ while(out.length<2){
+  const p=genShape(rng,stageIdx),key=canonKey(p,m);
+  if(used.has(key))continue;
+  used.add(key);out.push(p);
+ }
+ return out;
+}
+// === CORE END ===
+// MU CORE END
+  let rng=mulberry32((Math.random()*4294967296)>>>0);
+  return {
+    STAGES:STAGES, rotPts:rotPts, canonKey:canonKey,
+    buildSheets:function(stageIdx, copies){
+      const m=STAGES[stageIdx].m, avoid=[], out=[];
+      for(let i=0;i<copies;i++){
+        const sheet=genSheet(rng, stageIdx, avoid);
+        sheet.forEach(function(p){ avoid.push(canonKey(p, m)); });
+        out.push(sheet);
+      }
+      return out;
+    },
+    redoOne:function(allQs, stageIdx, si, qi){
+      const m=STAGES[stageIdx].m, avoid=[];
+      allQs.forEach(function(sheet, i){
+        sheet.forEach(function(p, j){ if(!(i===si && j===qi)) avoid.push(canonKey(p, m)); });
+      });
+      avoid.push(canonKey(allQs[si][qi], m));
+      let p; do{ p=genShape(rng, stageIdx); }while(avoid.includes(canonKey(p, m)));
+      const out=allQs[si].slice(); out[qi]=p; return out;
+    }
+  };
+  })();
+  function muPanelSVG(cells, lines){
+    var pad = 0.6, n = cells + 1;
+    var out = '<svg viewBox="' + (-pad) + " " + (-pad) + " " + (cells + pad * 2) + " " + (cells + pad * 2) + '" role="img" aria-label="てんの図">';
+    for(var x = 0; x < n; x++){
+      for(var y = 0; y < n; y++) out += '<circle cx="' + x + '" cy="' + y + '" r="0.06" fill="#78909c"/>';
+    }
+    out += lines;
+    return out + "</svg>";
+  }
+  function muSegLine(a, b, attrs){
+    return '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" ' + attrs + "/>";
+  }
+  function muPolyLines(pts, attrs){
+    var out = "";
+    for(var i = 0; i < pts.length; i++) out += muSegLine(pts[i], pts[(i + 1) % pts.length], attrs);
+    return out;
+  }
+  function muDirHTML(sheet){
+    var st = MU_GEN.STAGES[sheet.level - 1], cw = st.dir > 0;
+    var arc = cw ? "M24 38 A14 14 0 1 1 38 24" : "M24 38 A14 14 0 1 0 10 24";
+    var head = cw ? "38,33 31.5,22 44.5,22" : "10,33 3.5,22 16.5,22";
+    var label = cw ? "みぎ<br>まわり" : "ひだり<br>まわり";
+    return '<div class="mu-dir"><svg viewBox="0 0 48 48" role="img" aria-label="' + (cw ? "みぎまわり" : "ひだりまわり") + '"><path d="' + arc + '" fill="none" stroke="#37474f" stroke-width="4" stroke-linecap="round"/><polygon points="' + head + '" fill="#37474f"/></svg><div class="mu-dir-label">' + label + "</div></div>";
+  }
+  function muPairHTML(sheet, modelLines, copyLines){
+    var st = MU_GEN.STAGES[sheet.level - 1];
+    return '<div class="mu-pair"><div class="mu-panel">' + muPanelSVG(st.m, modelLines) + "</div>" + muDirHTML(sheet) + '<div class="mu-panel">' + muPanelSVG(st.m, copyLines) + "</div></div>";
+  }
+  function muSheetHTML(sheet, showAnswers, withBtn, si){
+    var st = MU_GEN.STAGES[sheet.level - 1];
+    var html = '<div class="sheet mu-sheet mu-s' + sheet.level + '">';
+    html += vsHeadHTML("まわして うつそう", sheet.code, showAnswers);
+    html += '<div class="mu-main">';
+    html += '<p class="mu-inst">ひだりの かたちを、やじるしの むきに まわして、みぎに かこう。</p>';
+    html += '<div class="mu-qs">';
+    for(var qi = 0; qi < sheet.qs.length; qi++){
+      var pts = sheet.qs[qi];
+      var rot = MU_GEN.rotPts(pts, st.m, st.dir);
+      var copy = "";
+      if(showAnswers) copy = muPolyLines(rot, 'stroke="#c62828" stroke-width="0.09" stroke-linecap="round"');
+      else if(muState.hint) copy = muSegLine(rot[0], rot[1], 'stroke="#e57373" stroke-width="0.09" stroke-linecap="round" stroke-dasharray="0.2 0.13"');
+      html += '<div class="mu-q">';
+      html += '<div class="mu-qnum">' + (qi + 1) + ".</div>";
+      html += muPairHTML(sheet, muPolyLines(pts, 'stroke="#263238" stroke-width="0.09" stroke-linecap="round"'), copy);
+      if(withBtn && !showAnswers) html += '<div class="mu-redo"><button type="button" class="mu-redo-btn" data-muredo="' + si + ":" + qi + '">この もんだいだけ かえる</button></div>';
+      html += "</div>";
+    }
+    html += "</div></div>";
+    html += vsFootHTML(showAnswers);
+    html += "</div>";
+    return html;
+  }
+  function muGuideHTML(sheet){
+    var st = MU_GEN.STAGES[sheet.level - 1], cw = st.dir > 0;
+    var dirWord = cw ? "みぎまわり" : "ひだりまわり";
+    var html = '<div class="sheet guide-sheet mu-guide">';
+    html += '<div class="guide-title">こたえと 支援のヒント（先生・保護者用）</div>';
+    html += '<p style="margin:0">照合番号 ' + sheet.code + ' のプリントの支援ページです。こたえは、見本を' + dirWord + 'に90度回した図で示しています。</p>';
+    html += '<div class="mu-ans-pair">';
+    for(var qi = 0; qi < sheet.qs.length; qi++){
+      var pts = sheet.qs[qi];
+      var rot = MU_GEN.rotPts(pts, st.m, st.dir);
+      html += '<div class="mu-ans-fig">' + muPanelSVG(st.m, muPolyLines(rot, 'stroke="#c62828" stroke-width="0.09" stroke-linecap="round"')) + '<div class="mu-ans-cap">' + (qi + 1) + ". " + dirWord + "（辺 " + pts.length + "本）</div></div>";
+    }
+    html += "</div>";
+    html += "<h4>確かめ方</h4><ul>";
+    html += "<li>見本の図形で目印になる頂点を1つ決め（例：一番上にある点）、回したあとその点がどこへ行くか（" + (cw ? "上→右、右→下" : "上→左、左→下") + "）を先に印をつけてから、残りの点を結ぶと進めやすいです。辺の本数は、上のこたえの図の「（辺 ○本）」が目安です。</li>";
+    html += "<li>左右が反転した鏡写しになっていたら、回すことと裏返すことは違うことを、紙を回す／裏返す実演で比べてあげてください。</li>";
+    html += "<li>線が少しずれても、対応する点と点が結べていれば「できた」として認めてあげてください。</li>";
+    html += "</ul>";
+    html += "<h4>声かけ例</h4><ul>";
+    html += "<li>向きを伝えるときは ― 「" + (cw ? "とけいのはりと おなじ むきに、くるっと" : "とけいのはりと はんたいの むきに、くるっと") + "」と、矢印を指でなぞりながら伝えると捉えやすくなります</li>";
+    html += "<li>つまずいたら ― プリント自体を実際に90度回して見本の向きを確かめたり、「はじめの1本だけ手がかり」をONにして最初の線だけ見せてあげてください</li>";
+    html += "</ul>";
+    html += "<h4>ねらい</h4><p>左の見本を、矢印の向きに90度回した形で右へ写す回転の課題です。目印になる頂点が回したあとどこへ行くかを先に確かめ、残りの点を結ぶことで、向きが変わっても形は同じという見方と、頭の中で形を回す力を練習します。形は作るたびに変わるので、形を覚えて答えるのではなく、その場で回した向きを考える力を使います。</p>";
+    html += '<div class="sheet-foot"><span>こつこつ療育プリント</span><span>こたえ</span></div>';
+    html += "</div>";
+    return html;
+  }
+  function muSig(sheet){
+    var m = MU_GEN.STAGES[sheet.level - 1].m;
+    return sheet.qs.map(function(pts){ return MU_GEN.canonKey(pts, m); }).join("/");
+  }
+  function renderMuPreview(){
+    var wrap = document.getElementById("muSheets");
+    if(!wrap) return;
+    var html = "";
+    for(var i = 0; i < muState.sheetsData.length; i++){
+      html += muSheetHTML(muState.sheetsData[i], false, true, i);
+      html += '<details class="vs-ans"><summary>こたえを見る（先生・保護者用）｜照合番号 ' + muState.sheetsData[i].code + "</summary>" + muSheetHTML(muState.sheetsData[i], true, false, i) + muGuideHTML(muState.sheetsData[i]) + "</details>";
+    }
+    wrap.innerHTML = html;
+  }
+  function generateMu(){
+    var tries = 0, sig = "";
+    do{
+      var qss = MU_GEN.buildSheets(muState.level - 1, muState.copies);
+      muState.sheetsData = qss.map(function(qs){ return { code:vsCode("MU"), level:muState.level, qs:qs }; });
+      sig = muState.sheetsData.map(muSig).join("|");
+      tries++;
+    } while(sig === muState.lastSig && tries < 10);
+    muState.lastSig = sig;
+    muState.sheetNo++;
+    renderMuPreview();
+    var d = MU_LEVEL_INFO[muState.level - 1];
+    var el = document.getElementById("muStatus");
+    if(el) el.textContent = "まわして うつそう・段階" + muState.level + "「" + d.t + "」・" + muState.copies + "枚のプリントを作りました（通算" + muState.sheetNo + "回目）。形はランダムです。";
+    var hn = document.getElementById("muPreviewHeadNote");
+    if(hn) hn.textContent = "いま表示しているのは「まわして うつそう・段階" + muState.level + "「" + d.t + "」・" + muState.copies + "枚のプリントです。開いた時点で生成済みで、そのまま印刷できます。";
+  }
+  function renderMuLevels(){
+    var seg = document.getElementById("muLevelSeg");
+    if(!seg) return;
+    var html = "";
+    for(var i = 0; i < MU_LEVEL_INFO.length; i++){
+      html += '<button type="button" data-mulevel="' + (i + 1) + '" aria-pressed="' + (muState.level === i + 1 ? "true" : "false") + '">段階' + (i + 1) + "<small>" + MU_LEVEL_INFO[i].t + "</small></button>";
+    }
+    seg.innerHTML = html;
+    var aim = document.getElementById("muLevelAim");
+    if(aim) aim.textContent = "段階" + muState.level + "のねらい：" + MU_LEVEL_INFO[muState.level - 1].aim;
+  }
+  function muSheetsFor(kind){
+    var q = "", a = "", i;
+    for(i = 0; i < muState.sheetsData.length; i++){
+      q += muSheetHTML(muState.sheetsData[i], false, false, i);
+      a += muSheetHTML(muState.sheetsData[i], true, false, i) + muGuideHTML(muState.sheetsData[i]);
+    }
+    if(kind === "a") return a;
+    if(kind === "both") return q + a;
+    return muState.withAns ? q + a : q;
+  }
+  function muOpenPrint(kind){ vsPrintDoc("まわして うつそうプリント（" + KIND_LABEL[kind] + "）", muSheetsFor(kind), kind); }
+  function muRedoOne(si, qi){
+    var sheet = muState.sheetsData[si];
+    if(!sheet) return;
+    sheet.qs = MU_GEN.redoOne(muState.sheetsData.map(function(sh){ return sh.qs; }), sheet.level - 1, si, qi);
+    muState.lastSig = muState.sheetsData.map(muSig).join("|");
+    renderMuPreview();
+  }
+  var muLevelSegEl = document.getElementById("muLevelSeg");
+  if(muLevelSegEl) muLevelSegEl.addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if(!btn) return;
+    muState.level = parseInt(btn.getAttribute("data-mulevel"), 10);
+    renderMuLevels();
+    generateMu();
+  });
+  vsSeg("muCopySeg", "data-mucopies", function(v){ muState.copies = parseInt(v, 10); generateMu(); });
+  var muTgEl = document.getElementById("muToggleGroup");
+  if(muTgEl) muTgEl.addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if(!btn) return;
+    var k = btn.getAttribute("data-mutoggle");
+    muState[k] = !muState[k];
+    btn.setAttribute("aria-pressed", muState[k] ? "true" : "false");
+    if(k !== "withAns") renderMuPreview();
+  });
+  var muRegenEl = document.getElementById("muRegenBtn");
+  if(muRegenEl) muRegenEl.addEventListener("click", generateMu);
+  var muSheetsEl = document.getElementById("muSheets");
+  if(muSheetsEl) muSheetsEl.addEventListener("click", function(e){
+    var btn = e.target.closest(".mu-redo-btn");
+    if(!btn) return;
+    var parts = btn.getAttribute("data-muredo").split(":");
+    muRedoOne(parseInt(parts[0], 10), parseInt(parts[1], 10));
+  });
+  var muQ = document.getElementById("muPrintQ"), muA = document.getElementById("muPrintA"), muB = document.getElementById("muPrintBoth");
+  if(muQ) muQ.addEventListener("click", function(){ muOpenPrint("q"); });
+  if(muA) muA.addEventListener("click", function(){ muOpenPrint("a"); });
+  if(muB) muB.addEventListener("click", function(){ muOpenPrint("both"); });
+  var mumb = document.querySelectorAll("[data-muprint]");
+  for(var mui = 0; mui < mumb.length; mui++) mumb[mui].addEventListener("click", function(){ muOpenPrint(this.getAttribute("data-muprint")); });
+  // ==== end mawashite utsou ====
+
   // ==== sakuranbo-zan (cherry calculation, standalone) ====
   // Addition only: 1-digit + 1-digit with carrying (answers 11-18).
   // Decomposition is identical to the verified cherryParts logic (kasu-bunkai):
@@ -12900,6 +13330,7 @@ function genSheet(rng,stageIdx){
     var isSuuji = (h === "#suuji-tsunagou" || h === "#suuji" || h === "#suuji-maker" || h === "#suuji-tsunagou-maker");
     var isEu = (h === "#e-utsusou" || h === "#e-utsusou-maker");
     var isOu = (h === "#ookiku-utsusou" || h === "#ookiku-utsusou-maker");
+    var isMu = (h === "#mawashite-utsusou" || h === "#mawashite-utsusou-maker");
     var isBusJikoku = (h === "#bus-jikoku" || h === "#bus-jikoku-maker");
     var isSakuranbo = (h === "#sakuranbo-zan" || h === "#sakuranbo" || h === "#sakuranbo-maker");
     var key, entering = false;
@@ -12945,6 +13376,9 @@ function genSheet(rng,stageIdx){
     } else if(isOu){
       key = "ookiku-utsusou";
       state.view = "ookiku-utsusou";
+    } else if(isMu){
+      key = "mawashite-utsusou";
+      state.view = "mawashite-utsusou";
     } else if(isMatome){
       key = "matome";
       state.view = "matome";
@@ -13012,7 +13446,7 @@ function genSheet(rng,stageIdx){
     }
     entering = (key !== currentRouteKey);
     document.body.classList.toggle("view-home", state.view === "home");
-    document.body.classList.toggle("view-maker", state.view !== "home" && state.view !== "kotoba" && state.view !== "clock" && state.view !== "money" && state.view !== "count" && state.view !== "plan" && state.view !== "dots" && state.view !== "shop" && state.view !== "shapes" && state.view !== "nakama" && state.view !== "lines" && state.view !== "cont" && state.view !== "symbols" && state.view !== "matome" && state.view !== "sagasou" && state.view !== "miwake" && state.view !== "kazoe" && state.view !== "oboe" && state.view !== "tadoru" && state.view !== "utsusu" && state.view !== "mawashi" && state.view !== "machigai" && state.view !== "hanbun" && state.view !== "watasu" && state.view !== "hajime" && state.view !== "onaji-kotoba" && state.view !== "suuji" && state.view !== "sakuranbo" && state.view !== "sugu" && state.view !== "ookii-kazu" && state.view !== "e-utsusou" && state.view !== "ookiku-utsusou" && state.view !== "bus-jikoku");
+    document.body.classList.toggle("view-maker", state.view !== "home" && state.view !== "kotoba" && state.view !== "clock" && state.view !== "money" && state.view !== "count" && state.view !== "plan" && state.view !== "dots" && state.view !== "shop" && state.view !== "shapes" && state.view !== "nakama" && state.view !== "lines" && state.view !== "cont" && state.view !== "symbols" && state.view !== "matome" && state.view !== "sagasou" && state.view !== "miwake" && state.view !== "kazoe" && state.view !== "oboe" && state.view !== "tadoru" && state.view !== "utsusu" && state.view !== "mawashi" && state.view !== "machigai" && state.view !== "hanbun" && state.view !== "watasu" && state.view !== "hajime" && state.view !== "onaji-kotoba" && state.view !== "suuji" && state.view !== "sakuranbo" && state.view !== "sugu" && state.view !== "ookii-kazu" && state.view !== "e-utsusou" && state.view !== "ookiku-utsusou" && state.view !== "mawashite-utsusou" && state.view !== "bus-jikoku");
     document.body.classList.toggle("view-kotoba", state.view === "kotoba");
     document.body.classList.toggle("view-clock", state.view === "clock");
     document.body.classList.toggle("view-money", state.view === "money");
@@ -13044,6 +13478,7 @@ function genSheet(rng,stageIdx){
     document.body.classList.toggle("view-ookii-kazu", state.view === "ookii-kazu");
     document.body.classList.toggle("view-e-utsusou", state.view === "e-utsusou");
     document.body.classList.toggle("view-ookiku-utsusou", state.view === "ookiku-utsusou");
+    document.body.classList.toggle("view-mawashite-utsusou", state.view === "mawashite-utsusou");
     document.body.classList.toggle("view-bus-jikoku", state.view === "bus-jikoku");
     if(window.__updateSide) window.__updateSide();
     if(state.view === "oboe"){
@@ -13248,6 +13683,21 @@ function genSheet(rng,stageIdx){
         }, 0);
       } else {
         renderOuPreview();
+      }
+      currentRouteKey = key;
+      return;
+    }
+    if(state.view === "mawashite-utsusou"){
+      document.getElementById("crumb").innerHTML = '<a href="#top">トップ</a> ＞ 図形・空間 ＞ まわして うつそう';
+      if(entering){
+        renderMuLevels();
+        generateMu();
+        setTimeout(function(){
+          var mu2 = document.getElementById("mawashite-utsusou-maker");
+          if(mu2) mu2.scrollIntoView({ block:"start" });
+        }, 0);
+      } else {
+        renderMuPreview();
       }
       currentRouteKey = key;
       return;
@@ -13644,6 +14094,8 @@ function genSheet(rng,stageIdx){
   generateEu();
   renderOuLevels();
   generateOu();
+  renderMuLevels();
+  generateMu();
   renderSkLevels();
   generateSk();
   generateDw();
@@ -13691,6 +14143,7 @@ function genSheet(rng,stageIdx){
     ["view-suuji","suuji"],
     ["view-e-utsusou","e-utsusou"],
     ["view-ookiku-utsusou","ookiku-utsusou"],
+    ["view-mawashite-utsusou","mawashite-utsusou"],
     ["view-sakuranbo","sakuranbo"]
   ];
   function updateSide(){
