@@ -67,8 +67,18 @@ a{color:var(--accent)}
   border-radius:0 0 var(--radius) var(--radius);padding:2px 14px 14px;background:var(--surface)}
 .sidebar.open .side-nav{display:block}
 .side-h{font-weight:900;font-size:1.02rem;margin:12px 0 2px}
-.side-cat{font-weight:900;font-size:.9rem;color:var(--accent);margin:15px 0 3px;
-  padding-bottom:3px;border-bottom:2px solid var(--accent-soft)}
+.side-cat{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+  font:inherit;font-weight:900;font-size:.95rem;color:var(--accent);background:none;border:0;
+  border-bottom:2px solid var(--accent-soft);margin:13px 0 3px;padding:4px 2px 5px;
+  text-align:left;cursor:pointer}
+.side-cat .side-count{font-weight:700;font-size:.85em;color:var(--sub)}
+.side-cat .chev{flex:none;width:8px;height:8px;margin-right:4px;
+  border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;
+  transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.side-field.open .side-cat .chev{transform:rotate(225deg) translate(-2px,-2px)}
+.side-field-body{display:none}
+.side-field.open .side-field-body{display:block}
+.side-sub{font-weight:900;font-size:.85rem;color:var(--sub);margin:10px 0 2px;padding:0 2px}
 .side-nav ul{list-style:none;margin:0;padding:0}
 .side-nav li a{display:block;padding:7px 10px;text-decoration:none;color:var(--ink);
   border-radius:6px;line-height:1.55;font-size:.94rem}
@@ -134,6 +144,11 @@ a.mat-row:hover{background:var(--surface2)}
   border:1px solid var(--line);border-radius:6px}
 @media(max-width:560px){.mat-thumb{width:68px;height:96px}}
 @media print{.mat-thumbs{display:none}}
+.mat-field{padding:14px 14px 4px;border-bottom:1px solid var(--line);background:var(--accent-soft);
+  font-weight:900;font-size:1.05rem;color:var(--accent)}
+.mat-field .side-count{font-weight:700;font-size:.85em;color:var(--sub)}
+.mat-sub{padding:10px 14px 2px;border-bottom:1px solid var(--line);
+  font-weight:900;font-size:.92rem;color:var(--sub)}
 
 /* material meta table */
 .meta{border-collapse:collapse;width:100%;margin:0 0 18px;font-size:.95rem}
@@ -1514,68 +1529,87 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </button>
     <nav class="side-nav" id="sideNav" aria-label="教材メニュー">
       <p class="side-h">教材メニュー</p>
-      <p class="side-cat">計算</p>
-      <ul>
-        <li><a href="#maker" data-side="maker">計算プリント（自動生成）</a></li>
-        <li><a href="#sakuranbo-zan" data-side="sakuranbo">さくらんぼ算（自動生成）</a></li>
-      </ul>
-      <p class="side-cat">ことば</p>
-      <ul>
-        <li><a href="#kotoba" data-side="kotoba">ことば「うえ？ した？」（自動生成）</a></li>
-      </ul>
-      <p class="side-cat">国語</p>
-      <ul>
-        <li><a href="#watasu" data-side="watasu">短文読解「だれが わたす？」（自動生成）</a></li>
-        <li><a href="#hajime" data-side="hajime">ひらがな「はじめの もじは？」（自動生成）</a></li>
-        <li><a href="#onaji-kotoba" data-side="onaji-kotoba">ひらがな「おなじ ことばは どれ？」（自動生成）</a></li>
-      </ul>
-      <p class="side-cat">数・量</p>
-      <ul>
-        <li><a href="#clock" data-side="clock">時計の読み方</a></li>
-        <li><a href="#money" data-side="money">お金の数え方・計算</a></li>
-        <li><a href="#count" data-side="count">数を数える（1〜20）</a></li>
-        <li><a href="#ookii-kazu" data-side="ookii-kazu">おおきい かずは どれ？</a></li>
-      </ul>
-      <p class="side-cat">生活・自立</p>
-      <ul>
-        <li><a href="#plan" data-side="plan">でかける まえに、なにが できる？｜出発までの予定を立てよう</a></li>
-        <li><a href="#shop" data-side="shop">かいものの あとに、いくら のこす？｜バス代を残す買い物</a></li>
-        <li><a href="#bus-jikoku" data-side="bus-jikoku">バスの じこくひょうを よもう</a></li>
-      </ul>
-      <p class="side-cat">図形・空間</p>
-      <ul>
-        <li><a href="#dots" data-side="dots">点描写「てんを うつそう」</a></li>
-        <li><a href="#lines" data-side="lines">線の点描写「せんを うつそう」</a></li>
-        <li><a href="#continue" data-side="cont">みほんの つづきを かこう</a></li>
-        <li><a href="#machigai" data-side="machigai">間違い探し「おなじに なっているかな？」</a></li>
-        <li><a href="#hanbun" data-side="hanbun">線対称「はんぶんを かこう」</a></li>
-        <li><a href="#suuji-tsunagou" data-side="suuji">数字の点つなぎ「すうじを つなごう」</a></li>
-        <li><a href="#e-utsusou" data-side="e-utsusou">点描写「えを うつそう」</a></li>
-        <li><a href="#ookiku-utsusou" data-side="ookiku-utsusou">拡大「おおきく うつそう」</a></li>
-        <li><a href="#mawashite-utsusou" data-side="mawashite-utsusou">回転「まわして うつそう」</a></li>
-        <li><a href="#uekara-miruto" data-side="uekara-miruto">立体「うえから みると？」</a></li>
-        <li><a href="#shapes" data-side="shapes">同じもの探し「おなじ かたちを さがそう」</a></li>
-      </ul>
-      <p class="side-cat">仲間分け</p>
-      <ul>
-        <li><a href="#nakama" data-side="nakama">仲間分け「なかまを さがそう」</a></li>
-      </ul>
-      <p class="side-cat">注意力</p>
-      <ul>
-        <li><a href="#symbols" data-side="symbols">記号探し「きごうを さがそう」</a></li>
-      </ul>
-      <p class="side-cat">見て・探して・数える</p>
-      <ul>
-        <li><a href="#matome" data-side="matome">まとめよう（星を数ずつ囲む）</a></li>
-        <li><a href="#sagasou" data-side="sagasou">さがそう（同じ形を囲む）</a></li>
-        <li><a href="#miwake" data-side="miwake">みわけよう（同じ向きの矢印）</a></li>
-        <li><a href="#kazoe" data-side="kazoe">かぞえよう（形ごとに数える）</a></li>
-        <li><a href="#oboe" data-side="oboe">おぼえよう（丸の場所を覚える）</a></li>
-        <li><a href="#tadoru" data-side="tadoru">たどろう（番号順に点を結ぶ）</a></li>
-        <li><a href="#utsusu" data-side="utsusu">うつそう（見本を写す）</a></li>
-        <li><a href="#mawashi" data-side="mawashi">まわして さがそう（形を回して探す）</a></li>
-        <li><a href="#sugu" data-side="sugu">すぐ みぎ？ すぐ ひだり？（位置・方向）</a></li>
-      </ul>
+      <div class="side-field" data-field="0">
+        <button type="button" class="side-cat" aria-expanded="false" aria-controls="sideField0"><span>計算<span class="side-count">（2）</span></span><span class="chev" aria-hidden="true"></span></button>
+        <div class="side-field-body" id="sideField0">
+          <ul>
+            <li><a href="#maker" data-side="maker">計算プリント（自動生成）</a></li>
+            <li><a href="#sakuranbo-zan" data-side="sakuranbo">さくらんぼ算（自動生成）</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="side-field" data-field="1">
+        <button type="button" class="side-cat" aria-expanded="false" aria-controls="sideField1"><span>数と量<span class="side-count">（4）</span></span><span class="chev" aria-hidden="true"></span></button>
+        <div class="side-field-body" id="sideField1">
+          <ul>
+            <li><a href="#count" data-side="count">数を数える（1〜20）</a></li>
+            <li><a href="#ookii-kazu" data-side="ookii-kazu">おおきい かずは どれ？</a></li>
+            <li><a href="#clock" data-side="clock">時計の読み方</a></li>
+            <li><a href="#money" data-side="money">お金の数え方・計算</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="side-field" data-field="2">
+        <button type="button" class="side-cat" aria-expanded="false" aria-controls="sideField2"><span>ことば・国語<span class="side-count">（4）</span></span><span class="chev" aria-hidden="true"></span></button>
+        <div class="side-field-body" id="sideField2">
+          <ul>
+            <li><a href="#kotoba" data-side="kotoba">ことば「うえ？ した？」（自動生成）</a></li>
+            <li><a href="#watasu" data-side="watasu">短文読解「だれが わたす？」（自動生成）</a></li>
+            <li><a href="#hajime" data-side="hajime">ひらがな「はじめの もじは？」（自動生成）</a></li>
+            <li><a href="#onaji-kotoba" data-side="onaji-kotoba">ひらがな「おなじ ことばは どれ？」（自動生成）</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="side-field" data-field="3">
+        <button type="button" class="side-cat" aria-expanded="false" aria-controls="sideField3"><span>図形・空間<span class="side-count">（11）</span></span><span class="chev" aria-hidden="true"></span></button>
+        <div class="side-field-body" id="sideField3">
+          <p class="side-sub">点描写・写す</p>
+          <ul>
+            <li><a href="#dots" data-side="dots">点描写「てんを うつそう」</a></li>
+            <li><a href="#lines" data-side="lines">線の点描写「せんを うつそう」</a></li>
+            <li><a href="#continue" data-side="cont">みほんの つづきを かこう</a></li>
+            <li><a href="#hanbun" data-side="hanbun">線対称「はんぶんを かこう」</a></li>
+            <li><a href="#suuji-tsunagou" data-side="suuji">数字の点つなぎ「すうじを つなごう」</a></li>
+            <li><a href="#e-utsusou" data-side="e-utsusou">点描写「えを うつそう」</a></li>
+            <li><a href="#ookiku-utsusou" data-side="ookiku-utsusou">拡大「おおきく うつそう」</a></li>
+            <li><a href="#mawashite-utsusou" data-side="mawashite-utsusou">回転「まわして うつそう」</a></li>
+            <li><a href="#uekara-miruto" data-side="uekara-miruto">立体「うえから みると？」</a></li>
+          </ul>
+          <p class="side-sub">形・向き</p>
+          <ul>
+            <li><a href="#machigai" data-side="machigai">間違い探し「おなじに なっているかな？」</a></li>
+            <li><a href="#shapes" data-side="shapes">同じもの探し「おなじ かたちを さがそう」</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="side-field" data-field="4">
+        <button type="button" class="side-cat" aria-expanded="false" aria-controls="sideField4"><span>見て・探して・考える<span class="side-count">（11）</span></span><span class="chev" aria-hidden="true"></span></button>
+        <div class="side-field-body" id="sideField4">
+          <ul>
+            <li><a href="#matome" data-side="matome">まとめよう（星を数ずつ囲む）</a></li>
+            <li><a href="#sagasou" data-side="sagasou">さがそう（同じ形を囲む）</a></li>
+            <li><a href="#miwake" data-side="miwake">みわけよう（同じ向きの矢印）</a></li>
+            <li><a href="#kazoe" data-side="kazoe">かぞえよう（形ごとに数える）</a></li>
+            <li><a href="#oboe" data-side="oboe">おぼえよう（丸の場所を覚える）</a></li>
+            <li><a href="#tadoru" data-side="tadoru">たどろう（番号順に点を結ぶ）</a></li>
+            <li><a href="#utsusu" data-side="utsusu">うつそう（見本を写す）</a></li>
+            <li><a href="#mawashi" data-side="mawashi">まわして さがそう（形を回して探す）</a></li>
+            <li><a href="#sugu" data-side="sugu">すぐ みぎ？ すぐ ひだり？（位置・方向）</a></li>
+            <li><a href="#nakama" data-side="nakama">仲間分け「なかまを さがそう」</a></li>
+            <li><a href="#symbols" data-side="symbols">記号探し「きごうを さがそう」</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="side-field" data-field="5">
+        <button type="button" class="side-cat" aria-expanded="false" aria-controls="sideField5"><span>生活<span class="side-count">（3）</span></span><span class="chev" aria-hidden="true"></span></button>
+        <div class="side-field-body" id="sideField5">
+          <ul>
+            <li><a href="#plan" data-side="plan">でかける まえに、なにが できる？｜出発までの予定を立てよう</a></li>
+            <li><a href="#shop" data-side="shop">かいものの あとに、いくら のこす？｜バス代を残す買い物</a></li>
+            <li><a href="#bus-jikoku" data-side="bus-jikoku">バスの じこくひょうを よもう</a></li>
+          </ul>
+        </div>
+      </div>
     </nav>
   </aside>
 
@@ -4619,8 +4653,9 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
 
   <section id="categories" class="home-only" aria-labelledby="cat-h">
     <h2 id="cat-h">教材一覧</h2>
-    <p class="section-lead">計算プリントと、さくらんぼ算プリント、ことばプリント「うえ？した？」、短文読解プリント「だれが わたす？」、ひらがなプリント「はじめの もじは？」「おなじ ことばは どれ？」（いずれも国語）、時計の読み方プリント、お金の数え方・計算プリント、数を数えるプリント（いずれも数・量）、点描写プリント、線の点描写プリント、みほんの つづきを かこうプリント、間違い探しプリント「おなじに なっているかな？」、線対称プリント「はんぶんを かこう」、数字の点つなぎプリント「すうじを つなごう」、絵を写す点描写プリント「えを うつそう」、拡大の点描写プリント「おおきく うつそう」、回転の点描写プリント「まわして うつそう」、同じもの探しプリント（いずれも図形・空間）、仲間分けプリント（仲間分け）、記号探しプリント（注意力）、見て・探して・数えるプリント9つ（まとめよう・さがそう・みわけよう・かぞえよう・おぼえよう・たどろう・うつそう・くるっと まわして さがそう・すぐ みぎ？ すぐ ひだり？）、バスの時刻表をよむプリント「バスの じこくひょうを よもう」（生活・自立）が使えます。</p>
+    <p class="section-lead">教材は6つの分野に分かれています。計算（計算プリント、さくらんぼ算プリント）、数と量（数を数えるプリント、おおきい かずは どれ？プリント、時計の読み方プリント、お金の数え方・計算プリント）、ことば・国語（ことばプリント「うえ？した？」、短文読解プリント「だれが わたす？」、ひらがなプリント「はじめの もじは？」「おなじ ことばは どれ？」）、図形・空間（点描写プリント、線の点描写プリント、みほんの つづきを かこうプリント、線対称プリント「はんぶんを かこう」、数字の点つなぎプリント「すうじを つなごう」、絵を写す点描写プリント「えを うつそう」、拡大の点描写プリント「おおきく うつそう」、回転の点描写プリント「まわして うつそう」、立体の見え方プリント「うえから みると？」、間違い探しプリント「おなじに なっているかな？」、同じもの探しプリント）、見て・探して・考える（まとめよう・さがそう・みわけよう・かぞえよう・おぼえよう・たどろう・うつそう・くるっと まわして さがそう・すぐ みぎ？ すぐ ひだり？の9つと、仲間分けプリント、記号探しプリント）、生活（時間の使い方プリント「でかける まえに、なにが できる？」、お金の使い方プリント「かいものの あとに、いくら のこす？」、バスの時刻表をよむプリント「バスの じこくひょうを よもう」）が使えます。</p>
     <div class="mat-list">
+      <div class="mat-field">計算<span class="side-count">（2）</span></div>
       <a class="mat-row" href="#groups">
         <span class="mat-thumbs"><img class="mat-thumb" src="/images/tashizan-hikizan.png" alt="足し算・引き算プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"><img class="mat-thumb" src="/images/kakezan.png" alt="かけ算（九九）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"><img class="mat-thumb" src="/images/hosu.png" alt="補数「あといくつで10・5」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
         <span class="name">計算プリント（自動生成）</span>
@@ -4633,28 +4668,17 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <span class="desc">くり上がりのあるたし算（1けた＋1けた、答え11〜18）で、数を2つに分ける「さくらんぼ図」を練習する初歩のプリントです。うしろの数を「はじめの数と合わせて10になる数」と「残り」に分けます。ステップは4つで、10を作る側の数が印刷済みで残り1つだけ書く→枝の2数を両方書く（はじめの数が9・8だけ）→枝の2数を両方書く（全組み合わせ）→答えまで全部書く、と書く量が少しずつ増えます。ひき算や2けたの計算は扱いません。問題数（1枚5／10／15問）と文字の大きさ、作る枚数（1／5／10枚）が選べて、解答（完成したさくらんぼ図と答え）つきです。計算プリントの中のさくらんぼ図の補助とは別に、さくらんぼ算だけを繰り返し練習できます。</span>
         <span class="state">利用できます</span>
       </a>
-      <a class="mat-row" href="#kotoba">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/kotoba-ue-shita.png" alt="ことば「うえ？した？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">ことば「うえ？ した？」（自動生成）</span>
-        <span class="desc">文（例「まるが せんの うえに あります」）を読んで、合う絵に○をつけるプリントです。図形（まる・さんかく・しかく）と位置（うえ／した）をランダムに組み合わせ、2択（ア／イ）の絵で出題します。解答つきです。</span>
+      <div class="mat-field">数と量<span class="side-count">（4）</span></div>
+<a class="mat-row" href="#count">
+        <span class="mat-thumbs"><img class="mat-thumb" src="/images/kazu-kazoeru.png" alt="数を数えるプリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+        <span class="name">数を数える（1〜20）（数・量／自動生成）</span>
+        <span class="desc">まる・ほし・さんかくなどの図形を数えて、数を数字で書くプリントです。1〜5を整列で数える→1〜10を整列→1〜10をバラバラ配置→1〜20をバラバラ配置→10マス枠で10のまとまりを意識して数える、の5段階で、図形の数と配置は作るたびにランダムに変わります。問題数（5／10／15問）と文字の大きさが選べて、解答と支援ヒントつきです。</span>
         <span class="state">利用できます</span>
       </a>
-      <a class="mat-row" href="#watasu">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/darega-watasu.png" alt="短文読解「だれが わたす？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">短文読解「だれが わたす？」（国語／自動生成）</span>
-        <span class="desc">文「○○が ○○に ○○を わたします。」を読んで、3つの絵から文に合うものを1つ選んで○をつけるプリントです。3つの絵には、同じ動物・同じ物で渡す側と受け取る側だけが逆になった絵が必ず1つ入り、残りの1つは渡す相手か物が違います。動物6種（うさぎ・いぬ・ねこ・くま・りす・さる）と物6種（りんご・コップ・ボール・はな・バナナ・ほん）の組み合わせは作るたびにランダムに変わります。1枚に4問入りで、段階分けはありません。作る枚数（1／5／10枚）が選べて、解答（正解番号と「うさぎ → いぬ（りんご）」の形の答え）と支援ヒントつきです。</span>
-        <span class="state">利用できます</span>
-      </a>
-      <a class="mat-row" href="#hajime">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/hajimeno-moji.png" alt="ひらがな「はじめの もじは？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">ひらがな「はじめの もじは？」（国語／自動生成）</span>
-        <span class="desc">絵を見て名前を思い浮かべ、名前のはじめの音に合うひらがなを3つの選択肢から選んで○をつけるプリントです。1枚は名前つきの例題1問（りんご）と練習5問で、練習は最初の音がすべて違う50語（あひる・いぬ・うさぎ・えんぴつ・おにぎり など）から重ならないようにランダムに選ばれます。選択肢は正解の音とその単語のほかの音を優先して作り、並びは毎回変わります。段階分けはありません。作る枚数（1／5／10枚）が選べて、解答（各問の「単語 → 答え（左から○ばん）」）と支援ヒントつきです。</span>
-        <span class="state">利用できます</span>
-      </a>
-      <a class="mat-row" href="#onaji-kotoba">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/onaji-kotoba.png" alt="ひらがな「おなじ ことばは どれ？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">ひらがな「おなじ ことばは どれ？」（国語／自動生成）</span>
-        <span class="desc">ひらがな3文字の順番を見比べて、枠の中の見本とまったく同じことばを3つの選択肢から1つ選んで丸で囲むプリントです。1枚は例題1問（すいか）と練習6問で、練習は12語（さかな・たまご・くるま・はさみ・きつね・いちご・とけい・うさぎ・りんご・つくえ・かえる・みかん）から重ならないようにランダムに選ばれます。選択肢は見本の文字の並びを入れ替えて作り、正答の位置は左・中・右が各2回になるように並びます。段階分けはありません。作る枚数（1／5／10枚）が選べて、解答（各問の「単語 → 答え（左から○ばん）」）と支援ヒントつきです。</span>
+      <a class="mat-row" href="#ookii-kazu">
+        <span class="mat-thumbs"><img class="mat-thumb" src="/images/ookii-kazu.png" alt="数の大小「おおきい かずは どれ？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+        <span class="name">おおきい かずは どれ？（数・量／自動生成）</span>
+        <span class="desc">1〜10の数を3つ（または4つ）並べて、聞かれた条件（いちばん おおきい／いちばん ちいさい／まんなか／2ばんめに おおきい）に合う数に○をつけるプリントです。1枚は例題1問＋練習5問で、例題は聞き方・個数ごとに固定、練習の並びは作るたびにランダムに変わります。「まんなか」は数の個数が3つのときだけ選べます。作る枚数（1／5／10枚）が選べて、解答と支援ヒントつきです。</span>
         <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#clock">
@@ -4669,36 +4693,33 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <span class="desc">硬貨（1円・5円・10円・50円・100円・500円）の絵を数えて合計金額を書くプリントです。1種類だけの合計→2種類の合計→複数種の合計→ちょうどの金額を出す→おつり、の5段階で、硬貨の組み合わせは作るたびにランダムに変わります。問題数（5／10／15問）と文字の大きさが選べて、解答と支援ヒントつきです。</span>
         <span class="state">利用できます</span>
       </a>
-      <a class="mat-row" href="#plan">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/jikan-tsukaikata.png" alt="時間の使い方プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">でかける まえに、なにが できる？｜出発までの予定を立てよう（生活・自立／時間の使い方）</span>
-        <span class="desc">帰宅してから出発するまでの時間で、おやつ・しゅくだい・もちものの じゅんびに何分かかるか自分で見積もって、時間の帯を見ながら順番と時間を決め、好きなあそびの時間が取れるか考えるプリントです。帰宅時刻・出発時刻・目標のあそび時間（10分／20分／30分）を変えられ、シナリオ文と時間の帯が連動して変わります。支援者用ページ（ねらい・計画例2つ・確かめ方・声かけの例）つきです。帰宅ごご4じ・出発ごご5じ・あそび20ぷんの「決まった場面」のシートも選べます。</span>
+      <div class="mat-field">ことば・国語<span class="side-count">（4）</span></div>
+      <a class="mat-row" href="#kotoba">
+        <span class="mat-thumbs"><img class="mat-thumb" src="/images/kotoba-ue-shita.png" alt="ことば「うえ？した？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+        <span class="name">ことば「うえ？ した？」（自動生成）</span>
+        <span class="desc">文（例「まるが せんの うえに あります」）を読んで、合う絵に○をつけるプリントです。図形（まる・さんかく・しかく）と位置（うえ／した）をランダムに組み合わせ、2択（ア／イ）の絵で出題します。解答つきです。</span>
         <span class="state">利用できます</span>
       </a>
-      <a class="mat-row" href="#shop">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/okane-tsukaikata.png" alt="お金の使い方プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">かいものの あとに、いくら のこす？｜バス代を残す買い物（生活／お金の使い方）</span>
-        <span class="desc">800円を持って買い物をし、あとで乗るバス代200円を残しながら、食べもの・飲み物・おやつを選ぶプリントです。あとで使うお金を残しながら、何を買うか考えます。画面では品物をタップすると、使ったお金と残ったお金、バス代が残ったかどうかが自動で表示されます。選んだ理由は、しるしをつけたり口で伝えたりできます。A4縦・支援者用解答（全8通りの組み合わせ表と声かけの例）つきです。</span>
+      <a class="mat-row" href="#watasu">
+        <span class="mat-thumbs"><img class="mat-thumb" src="/images/darega-watasu.png" alt="短文読解「だれが わたす？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+        <span class="name">短文読解「だれが わたす？」（ことば・国語／自動生成）</span>
+        <span class="desc">文「○○が ○○に ○○を わたします。」を読んで、3つの絵から文に合うものを1つ選んで○をつけるプリントです。3つの絵には、同じ動物・同じ物で渡す側と受け取る側だけが逆になった絵が必ず1つ入り、残りの1つは渡す相手か物が違います。動物6種（うさぎ・いぬ・ねこ・くま・りす・さる）と物6種（りんご・コップ・ボール・はな・バナナ・ほん）の組み合わせは作るたびにランダムに変わります。1枚に4問入りで、段階分けはありません。作る枚数（1／5／10枚）が選べて、解答（正解番号と「うさぎ → いぬ（りんご）」の形の答え）と支援ヒントつきです。</span>
         <span class="state">利用できます</span>
       </a>
-            <a class="mat-row" href="#bus-jikoku">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/bus-jikoku.png" alt="バスの時刻表「バスの じこくひょうを よもう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">バスの じこくひょうを よもう（生活・自立／自動生成）</span>
-        <span class="desc">架空のバス時刻表（4便・出発と到着の2列）を見て、指定されたバスの出発・到着時刻を答えるプリントです。時刻の計算は求めず、表を読む練習だけに絞っています。例題1問＋練習5問で、開くたびに時刻表の時刻と聞く場所が変わります。支援者用ページ（答えと支援の工夫）つきです。</span>
+      <a class="mat-row" href="#hajime">
+        <span class="mat-thumbs"><img class="mat-thumb" src="/images/hajimeno-moji.png" alt="ひらがな「はじめの もじは？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+        <span class="name">ひらがな「はじめの もじは？」（ことば・国語／自動生成）</span>
+        <span class="desc">絵を見て名前を思い浮かべ、名前のはじめの音に合うひらがなを3つの選択肢から選んで○をつけるプリントです。1枚は名前つきの例題1問（りんご）と練習5問で、練習は最初の音がすべて違う50語（あひる・いぬ・うさぎ・えんぴつ・おにぎり など）から重ならないようにランダムに選ばれます。選択肢は正解の音とその単語のほかの音を優先して作り、並びは毎回変わります。段階分けはありません。作る枚数（1／5／10枚）が選べて、解答（各問の「単語 → 答え（左から○ばん）」）と支援ヒントつきです。</span>
         <span class="state">利用できます</span>
       </a>
-<a class="mat-row" href="#count">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/kazu-kazoeru.png" alt="数を数えるプリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">数を数える（1〜20）（数・量／自動生成）</span>
-        <span class="desc">まる・ほし・さんかくなどの図形を数えて、数を数字で書くプリントです。1〜5を整列で数える→1〜10を整列→1〜10をバラバラ配置→1〜20をバラバラ配置→10マス枠で10のまとまりを意識して数える、の5段階で、図形の数と配置は作るたびにランダムに変わります。問題数（5／10／15問）と文字の大きさが選べて、解答と支援ヒントつきです。</span>
+      <a class="mat-row" href="#onaji-kotoba">
+        <span class="mat-thumbs"><img class="mat-thumb" src="/images/onaji-kotoba.png" alt="ひらがな「おなじ ことばは どれ？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+        <span class="name">ひらがな「おなじ ことばは どれ？」（ことば・国語／自動生成）</span>
+        <span class="desc">ひらがな3文字の順番を見比べて、枠の中の見本とまったく同じことばを3つの選択肢から1つ選んで丸で囲むプリントです。1枚は例題1問（すいか）と練習6問で、練習は12語（さかな・たまご・くるま・はさみ・きつね・いちご・とけい・うさぎ・りんご・つくえ・かえる・みかん）から重ならないようにランダムに選ばれます。選択肢は見本の文字の並びを入れ替えて作り、正答の位置は左・中・右が各2回になるように並びます。段階分けはありません。作る枚数（1／5／10枚）が選べて、解答（各問の「単語 → 答え（左から○ばん）」）と支援ヒントつきです。</span>
         <span class="state">利用できます</span>
       </a>
-      <a class="mat-row" href="#ookii-kazu">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/ookii-kazu.png" alt="数の大小「おおきい かずは どれ？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">おおきい かずは どれ？（数・量／自動生成）</span>
-        <span class="desc">1〜10の数を3つ（または4つ）並べて、聞かれた条件（いちばん おおきい／いちばん ちいさい／まんなか／2ばんめに おおきい）に合う数に○をつけるプリントです。1枚は例題1問＋練習5問で、例題は聞き方・個数ごとに固定、練習の並びは作るたびにランダムに変わります。「まんなか」は数の個数が3つのときだけ選べます。作る枚数（1／5／10枚）が選べて、解答と支援ヒントつきです。</span>
-        <span class="state">利用できます</span>
-      </a>
+      <div class="mat-field">図形・空間<span class="side-count">（11）</span></div>
+      <div class="mat-sub">点描写・写す</div>
       <a class="mat-row" href="#dots">
         <span class="mat-thumbs"><img class="mat-thumb" src="/images/ten-byosha.png" alt="点描写「てんを うつそう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
         <span class="name">点描写「てんを うつそう」（図形・空間／自動生成）</span>
@@ -4715,12 +4736,6 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <span class="mat-thumbs"><img class="mat-thumb" src="/images/mihon-tsuzuki.png" alt="「みほんの つづきを かこう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
         <span class="name">みほんの つづきを かこう（図形・空間／自動生成）</span>
         <span class="desc">左に完成した見本、右にはその図形の一部だけが描かれていて、足りない線を描き足すプリントです。横線が1本足りない→縦線が1本→斜め線が1本→2本→3本→半分程度→最初の1本だけ、の7段階で、土台の図形は線4〜7本（交わりなし）です。点の位置を写す課題から図形全体を写す課題への橋渡しになります。問題数（4／8／12問）と作る枚数が選べて、解答と支援ヒントつきです。</span>
-        <span class="state">利用できます</span>
-      </a>
-      <a class="mat-row" href="#machigai">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/onaji-ni-natteru.png" alt="間違い探し「おなじに なっているかな？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">間違い探し「おなじに なっているかな？」（図形・空間／自動生成）</span>
-        <span class="desc">左のみほん（点と線の図形）と右のうつしを見比べて、おなじか ちがうかに丸をつけるプリントです。描かずに取り組めます。1枚に4問（おなじ2問・ちがう2問、順番はランダム）で、「ちがう」問題の違いは線1本だけ（追加・削除・移動のどれか1か所）です。3×3・たてよこ 2〜3本→3×3・たてよこ 3〜4本→3×3・ななめ入り→4×4・たてよこななめ→4×4・ながい線入り、の5段階で、図形は作るたびにランダムに変わり、シートの中で重なることはありません。作る枚数（1／5／10枚）が選べて、解答（ちがう線を赤で表示）と支援ヒントつきです。</span>
         <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#hanbun">
@@ -4759,24 +4774,20 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <span class="desc">左の積み木（3×3の台の上に4〜6か所、辺でつながる形）を真上から見た形を、右の3×3マスに写す、立体のプリントです。1枚に2問入りで、段階は、かんたん（高さ1・ある所を塗る）→ふつう（高さ1〜2・塗るだけ）→ちょっと むずかしい（高さ1〜3・高さの数字を書く）の3段階、形は作るたびにランダムに変わります。左の図と右のマスの両方に「まえ ▲」の目印が付き、手前の高い積み木に隠れて有無が分からないマスは出ません。「さいしょの1マスだけ手がかり」（最初の1マス分だけ薄く表示し、印刷にも入ります）のオン・オフが選べて、作る枚数（1／5／10枚）が選べます。解答（真上から見た形を赤で示した答え図）と支援ヒントつきで、シートごとに照合番号が付きます。</span>
         <span class="state">利用できます</span>
       </a>
+      <div class="mat-sub">形・向き</div>
+      <a class="mat-row" href="#machigai">
+        <span class="mat-thumbs"><img class="mat-thumb" src="/images/onaji-ni-natteru.png" alt="間違い探し「おなじに なっているかな？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+        <span class="name">間違い探し「おなじに なっているかな？」（図形・空間／自動生成）</span>
+        <span class="desc">左のみほん（点と線の図形）と右のうつしを見比べて、おなじか ちがうかに丸をつけるプリントです。描かずに取り組めます。1枚に4問（おなじ2問・ちがう2問、順番はランダム）で、「ちがう」問題の違いは線1本だけ（追加・削除・移動のどれか1か所）です。3×3・たてよこ 2〜3本→3×3・たてよこ 3〜4本→3×3・ななめ入り→4×4・たてよこななめ→4×4・ながい線入り、の5段階で、図形は作るたびにランダムに変わり、シートの中で重なることはありません。作る枚数（1／5／10枚）が選べて、解答（ちがう線を赤で表示）と支援ヒントつきです。</span>
+        <span class="state">利用できます</span>
+      </a>
       <a class="mat-row" href="#shapes">
         <span class="mat-thumbs"><img class="mat-thumb" src="/images/onaji-mono-sagashi.png" alt="同じもの探しプリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
         <span class="name">同じもの探し「おなじ かたちを さがそう」（図形・空間／自動生成）</span>
         <span class="desc">見本とまったく同じものを、たくさんの中から見つけてまるで囲むプリントです。形だけ→色がいろいろでも形だけ→形と色→形・色・大きさ→形・色・大きさ・向き、の5段階で、図形の並びは作るたびにランダムに変わります。問題数（2／4／6問）と作る枚数が選べて、解答と支援ヒントつきです。</span>
         <span class="state">利用できます</span>
       </a>
-      <a class="mat-row" href="#nakama">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/nakama-wake.png" alt="仲間分け「なかまを さがそう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">仲間分け「なかまを さがそう」（仲間分け／自動生成）</span>
-        <span class="desc">見本と同じ仲間（どうぶつ・たべもの・のりもの・きるもの・ぶんぼうぐ）の絵を、たくさんの中から見つけてまるで囲むプリントです。仲間2つ・6マス→仲間2つ・8マス→仲間3つ・9マス→仲間4つ・12マス→名前なしの絵だけ・12マス、の5段階で、見本そのものは選択肢に出てきません。絵の並びは作るたびにランダムに変わります。問題数（2／4／6問）と作る枚数が選べて、解答と支援ヒントつきです。</span>
-        <span class="state">利用できます</span>
-      </a>
-      <a class="mat-row" href="#symbols">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/kigou-sagashi.png" alt="記号探し「きごうを さがそう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">記号探し「きごうを さがそう」（注意力／自動生成）</span>
-        <span class="desc">記号が格子状にたくさん並んだ中から、指定された記号を全部見つけてしるしをつけ、個数を数えるプリントです。記号4種・8列×6行→記号5種・10列×8行→記号6種・12列×10行→紛らわしい組み合わせ（△と▽、○と◎）・12列×10行→記号7種・12列×12行、の5段階で、さがす記号と並びは作るたびにランダムに変わります。時間の記録欄（まえの きろく／もくひょう／こんかい）つきで、作る枚数（1／3／5シート）が選べて、解答と支援ヒントつきです。記号は白黒の線画です。</span>
-        <span class="state">利用できます</span>
-      </a>
+      <div class="mat-field">見て・探して・考える<span class="side-count">（11）</span></div>
       <a class="mat-row" href="#matome">
         <span class="mat-thumbs"><img class="mat-thumb" src="/images/mite-matome.png" alt="「まとめよう」（見て・探して・数える）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
         <span class="name">まとめよう（見て・探して・数える／自動生成）</span>
@@ -4831,18 +4842,49 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <span class="desc">4つの図形（まる・さんかく・しかく・ほし）の並びを見て、「○○の すぐ みぎ」「○○の すぐ ひだり」の図形に○をつけるプリントです。1枚は例題1問＋練習5問で、並びと問題は作るたびにランダムに変わり、1枚の中で同じ並びは繰り返しません。みぎとひだりの問題は1枚の中で3問と2問に分かれます。段階分けはなく、作る枚数（1／5／10枚）が選べて、行の両端の「ひだり・みぎ」の目印の表示も切り替えられます。解答（答えと「左から○番目」）と支援のヒントつきです。シートごとに照合番号が付きます。</span>
         <span class="state">利用できます</span>
       </a>
+      <a class="mat-row" href="#nakama">
+        <span class="mat-thumbs"><img class="mat-thumb" src="/images/nakama-wake.png" alt="仲間分け「なかまを さがそう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+        <span class="name">仲間分け「なかまを さがそう」（仲間分け／自動生成）</span>
+        <span class="desc">見本と同じ仲間（どうぶつ・たべもの・のりもの・きるもの・ぶんぼうぐ）の絵を、たくさんの中から見つけてまるで囲むプリントです。仲間2つ・6マス→仲間2つ・8マス→仲間3つ・9マス→仲間4つ・12マス→名前なしの絵だけ・12マス、の5段階で、見本そのものは選択肢に出てきません。絵の並びは作るたびにランダムに変わります。問題数（2／4／6問）と作る枚数が選べて、解答と支援ヒントつきです。</span>
+        <span class="state">利用できます</span>
+      </a>
+      <a class="mat-row" href="#symbols">
+        <span class="mat-thumbs"><img class="mat-thumb" src="/images/kigou-sagashi.png" alt="記号探し「きごうを さがそう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+        <span class="name">記号探し「きごうを さがそう」（注意力／自動生成）</span>
+        <span class="desc">記号が格子状にたくさん並んだ中から、指定された記号を全部見つけてしるしをつけ、個数を数えるプリントです。記号4種・8列×6行→記号5種・10列×8行→記号6種・12列×10行→紛らわしい組み合わせ（△と▽、○と◎）・12列×10行→記号7種・12列×12行、の5段階で、さがす記号と並びは作るたびにランダムに変わります。時間の記録欄（まえの きろく／もくひょう／こんかい）つきで、作る枚数（1／3／5シート）が選べて、解答と支援ヒントつきです。記号は白黒の線画です。</span>
+        <span class="state">利用できます</span>
+      </a>
+      <div class="mat-field">生活<span class="side-count">（3）</span></div>
+      <a class="mat-row" href="#plan">
+        <span class="mat-thumbs"><img class="mat-thumb" src="/images/jikan-tsukaikata.png" alt="時間の使い方プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+        <span class="name">でかける まえに、なにが できる？｜出発までの予定を立てよう（生活・自立／時間の使い方）</span>
+        <span class="desc">帰宅してから出発するまでの時間で、おやつ・しゅくだい・もちものの じゅんびに何分かかるか自分で見積もって、時間の帯を見ながら順番と時間を決め、好きなあそびの時間が取れるか考えるプリントです。帰宅時刻・出発時刻・目標のあそび時間（10分／20分／30分）を変えられ、シナリオ文と時間の帯が連動して変わります。支援者用ページ（ねらい・計画例2つ・確かめ方・声かけの例）つきです。帰宅ごご4じ・出発ごご5じ・あそび20ぷんの「決まった場面」のシートも選べます。</span>
+        <span class="state">利用できます</span>
+      </a>
+      <a class="mat-row" href="#shop">
+        <span class="mat-thumbs"><img class="mat-thumb" src="/images/okane-tsukaikata.png" alt="お金の使い方プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+        <span class="name">かいものの あとに、いくら のこす？｜バス代を残す買い物（生活／お金の使い方）</span>
+        <span class="desc">800円を持って買い物をし、あとで乗るバス代200円を残しながら、食べもの・飲み物・おやつを選ぶプリントです。あとで使うお金を残しながら、何を買うか考えます。画面では品物をタップすると、使ったお金と残ったお金、バス代が残ったかどうかが自動で表示されます。選んだ理由は、しるしをつけたり口で伝えたりできます。A4縦・支援者用解答（全8通りの組み合わせ表と声かけの例）つきです。</span>
+        <span class="state">利用できます</span>
+      </a>
+            <a class="mat-row" href="#bus-jikoku">
+        <span class="mat-thumbs"><img class="mat-thumb" src="/images/bus-jikoku.png" alt="バスの時刻表「バスの じこくひょうを よもう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+        <span class="name">バスの じこくひょうを よもう（生活・自立／自動生成）</span>
+        <span class="desc">架空のバス時刻表（4便・出発と到着の2列）を見て、指定されたバスの出発・到着時刻を答えるプリントです。時刻の計算は求めず、表を読む練習だけに絞っています。例題1問＋練習5問で、開くたびに時刻表の時刻と聞く場所が変わります。支援者用ページ（答えと支援の工夫）つきです。</span>
+        <span class="state">利用できます</span>
+      </a>
       <div class="mat-row">
         <span class="name">ことば・読み書き（そのほか）</span>
         <span class="desc">ひらがな、カタカナ、ことば集めなど。</span>
         <span class="state soon">準備中</span>
       </div>
       <div class="mat-row">
-        <span class="name">数・量の基礎（そのほか）</span>
+        <span class="name">数と量の基礎（そのほか）</span>
         <span class="desc">比べる、数の順番など。数を数える練習と、時計の読み方、お金の練習は上の各プリントから使えます。</span>
         <span class="state soon">準備中</span>
       </div>
       <div class="mat-row">
-        <span class="name">生活・自立（そのほか）</span>
+        <span class="name">生活（そのほか）</span>
         <span class="desc">手順表、持ち物チェック、身支度など。時間の使い方は上の「出発までの予定を立てよう」から、お金の数え方・計算は上の「お金の数え方・計算」から、お金の使い方は上の「かいものの あとに、いくら のこす？」から使えます。</span>
         <span class="state soon">準備中</span>
       </div>
@@ -14694,17 +14736,39 @@ function genSheet(rng,stageIdx,avoid){
     ["view-uekara-miruto","uekara-miruto"],
     ["view-sakuranbo","sakuranbo"]
   ];
+  // Field groups (案A 6分野): collapsible; only the current maker's field opens.
+  var fields = document.querySelectorAll("#sideNav .side-field");
+  function setField(field, open){
+    field.classList.toggle("open", open);
+    var btn = field.querySelector(".side-cat");
+    if(btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  for(var f = 0; f < fields.length; f++){
+    (function(field){
+      var btn = field.querySelector(".side-cat");
+      if(btn) btn.addEventListener("click", function(){
+        setField(field, !field.classList.contains("open"));
+      });
+    })(fields[f]);
+  }
   function updateSide(){
     var current = "";
     for(var i = 0; i < VIEW_SIDE.length; i++){
       if(document.body.classList.contains(VIEW_SIDE[i][0])){ current = VIEW_SIDE[i][1]; break; }
     }
     var links = document.querySelectorAll("#sideNav a[data-side]");
+    var currentField = null;
     for(var j = 0; j < links.length; j++){
       var on = links[j].getAttribute("data-side") === current;
       links[j].classList.toggle("active", on);
-      if(on) links[j].setAttribute("aria-current", "page");
+      if(on){
+        links[j].setAttribute("aria-current", "page");
+        currentField = links[j].closest(".side-field");
+      }
       else links[j].removeAttribute("aria-current");
+    }
+    for(var k = 0; k < fields.length; k++){
+      setField(fields[k], fields[k] === currentField);
     }
   }
   window.__updateSide = updateSide;
