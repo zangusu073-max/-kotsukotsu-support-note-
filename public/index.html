@@ -67,24 +67,33 @@ a{color:var(--accent)}
   border-radius:0 0 var(--radius) var(--radius);padding:2px 14px 14px;background:var(--surface)}
 .sidebar.open .side-nav{display:block}
 .side-h{font-weight:900;font-size:1.02rem;margin:12px 0 2px}
-.side-cat{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
-  font:inherit;font-weight:900;font-size:.95rem;color:var(--accent);background:none;border:0;
-  border-bottom:2px solid var(--accent-soft);margin:13px 0 3px;padding:4px 2px 5px;
-  text-align:left;cursor:pointer}
-.side-cat .side-count{font-weight:700;font-size:.85em;color:var(--sub)}
-.side-cat .chev{flex:none;width:8px;height:8px;margin-right:4px;
-  border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;
-  transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
-.side-field.open .side-cat .chev{transform:rotate(225deg) translate(-2px,-2px)}
-.side-field-body{display:none}
-.side-field.open .side-field-body{display:block}
-.side-sub{font-weight:900;font-size:.85rem;color:var(--sub);margin:10px 0 2px;padding:0 2px}
+.side-cat{font-weight:900;font-size:.9rem;color:var(--accent);margin:15px 0 3px;
+  padding-bottom:3px;border-bottom:2px solid var(--accent-soft)}
 .side-nav ul{list-style:none;margin:0;padding:0}
 .side-nav li a{display:block;padding:7px 10px;text-decoration:none;color:var(--ink);
   border-radius:6px;line-height:1.55;font-size:.94rem}
 .side-nav li a:hover{background:var(--surface2);text-decoration:underline}
 .side-nav li a.active{background:var(--accent);color:#fff;font-weight:700}
 .side-nav li a.active:hover{background:var(--accent)}
+.side-field{border-bottom:1px solid var(--line)}
+.side-field:last-child{border-bottom:0}
+.side-field>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 2px;
+  font-weight:900;font-size:.95rem;color:var(--accent);cursor:pointer;list-style:none;overflow-wrap:anywhere}
+.side-field>summary::-webkit-details-marker{display:none}
+.side-field>summary:hover{text-decoration:underline}
+.side-field>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.side-field>summary .side-count{margin-left:auto;flex:none;color:var(--sub);font-weight:700;font-size:.85rem}
+.side-field>summary::after{content:"";flex:none;width:8px;height:8px;margin-right:4px;
+  border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;
+  transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.side-field[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.side-field:has(a.active)>summary{color:var(--shu)}
+.side-sub{font-weight:900;font-size:.82rem;color:var(--sub);margin:10px 0 2px;padding:0 2px}
+.side-field ul{padding-bottom:8px}
+.mat-field{font-size:1.08rem;font-weight:900;margin:28px 0 8px;padding:6px 12px;
+  background:var(--accent-soft);border-left:6px solid var(--accent);line-height:1.5}
+.mat-field .mat-count{color:var(--sub);font-size:.9rem;font-weight:700}
+.mat-sub{font-size:.95rem;font-weight:900;color:var(--accent);margin:18px 0 6px}
 @media(min-width:1024px){
   .layout{display:grid;grid-template-columns:252px minmax(0,1fr);gap:30px;align-items:start}
   .sidebar{position:sticky;top:14px;margin:0;max-height:calc(100vh - 28px);overflow-y:auto}
@@ -144,11 +153,6 @@ a.mat-row:hover{background:var(--surface2)}
   border:1px solid var(--line);border-radius:6px}
 @media(max-width:560px){.mat-thumb{width:68px;height:96px}}
 @media print{.mat-thumbs{display:none}}
-.mat-field{padding:14px 14px 4px;border-bottom:1px solid var(--line);background:var(--accent-soft);
-  font-weight:900;font-size:1.05rem;color:var(--accent)}
-.mat-field .side-count{font-weight:700;font-size:.85em;color:var(--sub)}
-.mat-sub{padding:10px 14px 2px;border-bottom:1px solid var(--line);
-  font-weight:900;font-size:.92rem;color:var(--sub)}
 
 /* material meta table */
 .meta{border-collapse:collapse;width:100%;margin:0 0 18px;font-size:.95rem}
@@ -1398,6 +1402,97 @@ table.bj-tt td{font-size:clamp(1.1rem,4.4cqw,1.5rem);font-weight:900;width:41%}
   body:not(.printing) #bus-jikoku-maker > ul.plain{display:none !important}
 }
 
+/* ---------- kaeru kana (can I buy it? price vs money) sheets ---------- */
+body.view-kaeru-kana .home-only{display:none}
+body.view-kaeru-kana .print-area:not(#kaeru-kana-maker){display:none}
+#kaeru-kana-maker{display:none}
+body.view-kaeru-kana #kaeru-kana-maker{display:block}
+.kk-sheet{justify-content:flex-start}
+.kk-sheet .sheet-title{font-size:clamp(1rem,3.8cqw,1.55rem);white-space:nowrap}.kk-sheet .head-fields{font-size:clamp(.68rem,2.3cqw,.92rem);gap:.9em}.kk-sheet .name-field .blank{width:6em}
+.kk-main{flex:1;display:flex;flex-direction:column;min-height:0}
+.kk-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(.9rem,3.3cqw,1.3rem)}
+.kk-example{background:#f4f4f4;border:1.5px solid #b0bec5;border-radius:8px;padding:1.1% 2%;margin:0 0 1%}
+.kk-qs{flex:1;display:flex;flex-direction:column;min-height:0}
+.kk-q{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;border-bottom:2px dashed #cfd4da;padding:1% 0;min-height:0;min-width:0}
+.kk-q:last-child{border-bottom:0}
+.kk-qrow{display:flex;align-items:center;gap:2.5%;min-width:0}
+.kk-qnum{flex:none;width:2em;font-weight:900;color:#111;font-size:clamp(.85rem,3.4cqw,1.2rem);white-space:nowrap}
+.kk-wallet{flex:1.05 1 0;min-width:0;border:2.5px solid #37474f;border-radius:12px;padding:.9% 2%;text-align:center;background:#fff}
+.kk-wallet .kk-cap{font-size:clamp(.66rem,2.4cqw,.88rem);font-weight:700;color:#455a64;line-height:1.4}
+.kk-wallet .kk-amt{font-size:clamp(1.05rem,4.8cqw,1.8rem);font-weight:900;line-height:1.3;color:#111;white-space:nowrap}
+.kk-coins{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-items:center;min-height:clamp(24px,5.2cqw,40px)}
+.kk-coin{flex:none;width:clamp(24px,4.6cqw,38px);height:clamp(24px,4.6cqw,38px);display:inline-block}
+.kk-coin svg{width:100%;height:100%;display:block}
+.kk-item{flex:1.15 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:3%;text-align:center}
+.kk-itembox{min-width:0}
+.kk-iname{font-size:clamp(1.05rem,4.8cqw,1.8rem);font-weight:900;line-height:1.3;letter-spacing:.04em;color:#111;white-space:nowrap}
+.kk-price{display:inline-block;margin-top:4px;border:2.5px solid #37474f;border-radius:8px;padding:1px 11px;font-size:clamp(1rem,4.5cqw,1.7rem);font-weight:900;background:#fff8e1;color:#111;white-space:nowrap;line-height:1.35}
+.kk-item.two{gap:2%}
+.kk-item.two .kk-iname{font-size:clamp(.85rem,3.3cqw,1.3rem)}
+.kk-item.two .kk-price{font-size:clamp(.82rem,3.2cqw,1.25rem);padding:0 9px}
+.kk-qrow.two .kk-wallet{flex:.7 1 0}
+.kk-plus{flex:none;font-size:clamp(.9rem,3.5cqw,1.35rem);font-weight:900;color:#37474f}
+.kk-choices{flex:none;display:flex;flex-direction:column;gap:6px}
+.kk-choice{position:relative;border:2.5px solid #90a4ae;border-radius:999px;padding:3px 12px 3px 9px;font-size:clamp(.85rem,3.3cqw,1.22rem);font-weight:900;white-space:nowrap;background:#fff;color:#111;line-height:1.45}
+.kk-choice .kk-mark{display:inline-block;width:1.15em;text-align:center}
+.kk-choice.picked{border-color:#263238;box-shadow:inset 0 0 0 2.5px #263238}
+.kk-sheet.show-ans .kk-choice.ans::after,.kk-sheet.kk-anssheet .kk-choice.ans::after{content:"";position:absolute;inset:-7px;border:4px solid #c62828;border-radius:999px;pointer-events:none}
+.kk-redo{margin-top:3px;text-align:right}
+.kk-redo-btn{font-size:clamp(.62rem,1.9cqw,.72rem);line-height:1.25;padding:2px 8px;border:1px solid #aeb9c6;border-radius:999px;background:#fff;color:#4a5561;cursor:pointer;font-weight:700;letter-spacing:.02em;min-height:0}
+.kk-redo-btn:hover,.kk-redo-btn:focus-visible{background:var(--accent-soft,#e8edf5);color:var(--accent,#2f4a7a);border-color:var(--accent,#2f4a7a)}
+.kk-ans-list{font-size:clamp(1rem,3.7cqw,1.3rem);line-height:1.9;font-weight:700;margin:.5% 0;padding-left:1.5em;color:#111}
+.kk-ans-list .kk-why{color:#455a64;font-size:.82em;font-weight:500}
+@media screen and (max-width:600px){
+  #kkSheets .sheet{aspect-ratio:auto}
+  .kk-q{flex:none;padding:10px 0}
+  .kk-qrow{gap:6px}
+  .kk-qnum{width:1.8em;font-size:.95rem}
+  .kk-wallet{padding:5px 3px;border-radius:9px}
+  .kk-wallet .kk-cap{font-size:.66rem}
+  .kk-wallet .kk-amt{font-size:1.2rem}
+  .kk-coins{min-height:30px;gap:2px}
+  .kk-coin{width:27px;height:27px}
+  .kk-iname{font-size:1.2rem}
+  .kk-price{font-size:1.1rem;padding:0 8px;margin-top:3px}
+  .kk-choice{font-size:.9rem;padding:3px 9px 3px 6px;border-width:2px}
+  .kk-item.two .kk-iname{font-size:.95rem}
+  .kk-item.two .kk-price{font-size:.92rem;padding:0 5px}
+  .kk-plus{font-size:1rem}
+  .kk-qrow.two{display:grid;grid-template-columns:1.8em 74px 1fr;row-gap:7px}
+  .kk-qrow.two .kk-wallet{width:74px}
+  .kk-qrow.two .kk-wallet .kk-cap{font-size:.62rem;white-space:nowrap}
+  .kk-qrow.two .kk-wallet .kk-amt{font-size:1.08rem}
+  .kk-qrow.two .kk-item.two{gap:4px;overflow:hidden}
+  .kk-qrow.two .kk-choices{grid-column:2/4;flex-direction:row;justify-content:flex-end}
+  .kk-example{padding:8px}.kk-sheet{padding:14px 10px}.kk-sheet .sheet-head{flex-wrap:wrap;row-gap:2px}.kk-qrow{display:grid;grid-template-columns:1.7em 1fr 1.15fr;column-gap:6px;row-gap:7px}.kk-qrow .kk-choices{grid-column:2/4;flex-direction:row;justify-content:flex-end}.kk-qrow.two{grid-template-columns:1.7em 78px 1fr}.kk-wallet .kk-cap{white-space:nowrap}.kk-qrow.two .kk-wallet .kk-cap{white-space:normal;line-height:1.3}
+}
+@media print{
+  body.view-kaeru-kana .layout{margin-top:0}
+.kk-sheet{height:270mm}
+.kk-inst{font-size:15pt}
+.kk-example{padding:3mm 4mm}
+.kk-q{padding:2mm 0}
+.kk-qnum{font-size:14pt}
+.kk-wallet{padding:2mm 3mm}
+.kk-wallet .kk-cap{font-size:10.5pt}
+.kk-wallet .kk-amt{font-size:26pt}
+.kk-coins{min-height:12mm}
+.kk-coin{width:11.5mm;height:11.5mm}
+.kk-iname{font-size:26pt}
+.kk-price{font-size:24pt;padding:.5mm 4mm}
+.kk-item.two .kk-iname{font-size:19pt}
+.kk-item.two .kk-price{font-size:18pt}
+.kk-plus{font-size:18pt}
+.kk-choice{font-size:16.5pt;padding:1.4mm 4.5mm 1.4mm 3.5mm}
+.kk-redo{display:none !important}
+.kk-sheet.show-ans .kk-choice.ans::after{display:none}
+.kk-ans-list{font-size:14pt}
+body:not(.printing) #kaeru-kana-maker > h2,
+body:not(.printing) #kaeru-kana-maker > .section-lead,
+body:not(.printing) #kaeru-kana-maker > h3,
+body:not(.printing) #kaeru-kana-maker > ul.plain{display:none !important}
+}
+
 /* ---------- in-page print view (fallback when a new tab cannot open) ---------- */
 #printView{display:none}
 body.printing .wrap > *:not(#printAreaWrap){display:none}
@@ -1442,7 +1537,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
   /* 5問=1枚を厳守: 2枚目以降のシートは必ず新しいページから始める
      （時計・ことば・お金など複数枚に分かれるプリントのずれ防止） */
   .sheet + .sheet{page-break-before:always;break-before:page}
-  .t-problem,.k-problem,.o-problem,.c-problem,.d-problem,.w-problem,.sg-q,.eu-q,.ou-q,.mu-q,.um-q{page-break-inside:avoid;break-inside:avoid}
+  .t-problem,.k-problem,.o-problem,.c-problem,.d-problem,.w-problem,.sg-q,.eu-q,.ou-q,.mu-q,.um-q,.kk-q,.kk-example{page-break-inside:avoid;break-inside:avoid}
   .sheet.focus .col{display:flex !important;gap:0;padding:0 4.5%}
   .sheet.focus .col + .col{border-left:2.5px dashed #8a8a8a}
   .sheet.nofold .col + .col{border-left:2.5px solid transparent}
@@ -1514,6 +1609,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <li><a href="#mawashite-utsusou">まわして うつそう（回転の点描写）</a></li>
         <li><a href="#uekara-miruto">うえから みると？（立体・積み木）</a></li>
         <li><a href="#plan">時間の使い方（出発までの予定）</a></li>
+        <li><a href="#kaeru-kana">これ、かえるかな？（買い物の判断）</a></li>
         <li><a href="#shop">お金の使い方（バス代を残す買い物）</a></li>
         <li><a href="#bus-jikoku">バスの じこくひょうを よもう</a></li>
         <li><a href="#faq">よくある質問</a></li>
@@ -1529,87 +1625,80 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </button>
     <nav class="side-nav" id="sideNav" aria-label="教材メニュー">
       <p class="side-h">教材メニュー</p>
-      <div class="side-field" data-field="0">
-        <button type="button" class="side-cat" aria-expanded="false" aria-controls="sideField0"><span>計算<span class="side-count">（2）</span></span><span class="chev" aria-hidden="true"></span></button>
-        <div class="side-field-body" id="sideField0">
-          <ul>
-            <li><a href="#maker" data-side="maker">計算プリント（自動生成）</a></li>
-            <li><a href="#sakuranbo-zan" data-side="sakuranbo">さくらんぼ算（自動生成）</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="side-field" data-field="1">
-        <button type="button" class="side-cat" aria-expanded="false" aria-controls="sideField1"><span>数と量<span class="side-count">（4）</span></span><span class="chev" aria-hidden="true"></span></button>
-        <div class="side-field-body" id="sideField1">
-          <ul>
-            <li><a href="#count" data-side="count">数を数える（1〜20）</a></li>
-            <li><a href="#ookii-kazu" data-side="ookii-kazu">おおきい かずは どれ？</a></li>
-            <li><a href="#clock" data-side="clock">時計の読み方</a></li>
-            <li><a href="#money" data-side="money">お金の数え方・計算</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="side-field" data-field="2">
-        <button type="button" class="side-cat" aria-expanded="false" aria-controls="sideField2"><span>ことば・国語<span class="side-count">（4）</span></span><span class="chev" aria-hidden="true"></span></button>
-        <div class="side-field-body" id="sideField2">
-          <ul>
-            <li><a href="#kotoba" data-side="kotoba">ことば「うえ？ した？」（自動生成）</a></li>
-            <li><a href="#watasu" data-side="watasu">短文読解「だれが わたす？」（自動生成）</a></li>
-            <li><a href="#hajime" data-side="hajime">ひらがな「はじめの もじは？」（自動生成）</a></li>
-            <li><a href="#onaji-kotoba" data-side="onaji-kotoba">ひらがな「おなじ ことばは どれ？」（自動生成）</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="side-field" data-field="3">
-        <button type="button" class="side-cat" aria-expanded="false" aria-controls="sideField3"><span>図形・空間<span class="side-count">（11）</span></span><span class="chev" aria-hidden="true"></span></button>
-        <div class="side-field-body" id="sideField3">
-          <p class="side-sub">点描写・写す</p>
-          <ul>
-            <li><a href="#dots" data-side="dots">点描写「てんを うつそう」</a></li>
-            <li><a href="#lines" data-side="lines">線の点描写「せんを うつそう」</a></li>
-            <li><a href="#continue" data-side="cont">みほんの つづきを かこう</a></li>
-            <li><a href="#hanbun" data-side="hanbun">線対称「はんぶんを かこう」</a></li>
-            <li><a href="#suuji-tsunagou" data-side="suuji">数字の点つなぎ「すうじを つなごう」</a></li>
-            <li><a href="#e-utsusou" data-side="e-utsusou">点描写「えを うつそう」</a></li>
-            <li><a href="#ookiku-utsusou" data-side="ookiku-utsusou">拡大「おおきく うつそう」</a></li>
-            <li><a href="#mawashite-utsusou" data-side="mawashite-utsusou">回転「まわして うつそう」</a></li>
-            <li><a href="#uekara-miruto" data-side="uekara-miruto">立体「うえから みると？」</a></li>
-          </ul>
-          <p class="side-sub">形・向き</p>
-          <ul>
-            <li><a href="#machigai" data-side="machigai">間違い探し「おなじに なっているかな？」</a></li>
-            <li><a href="#shapes" data-side="shapes">同じもの探し「おなじ かたちを さがそう」</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="side-field" data-field="4">
-        <button type="button" class="side-cat" aria-expanded="false" aria-controls="sideField4"><span>見て・探して・考える<span class="side-count">（11）</span></span><span class="chev" aria-hidden="true"></span></button>
-        <div class="side-field-body" id="sideField4">
-          <ul>
-            <li><a href="#matome" data-side="matome">まとめよう（星を数ずつ囲む）</a></li>
-            <li><a href="#sagasou" data-side="sagasou">さがそう（同じ形を囲む）</a></li>
-            <li><a href="#miwake" data-side="miwake">みわけよう（同じ向きの矢印）</a></li>
-            <li><a href="#kazoe" data-side="kazoe">かぞえよう（形ごとに数える）</a></li>
-            <li><a href="#oboe" data-side="oboe">おぼえよう（丸の場所を覚える）</a></li>
-            <li><a href="#tadoru" data-side="tadoru">たどろう（番号順に点を結ぶ）</a></li>
-            <li><a href="#utsusu" data-side="utsusu">うつそう（見本を写す）</a></li>
-            <li><a href="#mawashi" data-side="mawashi">まわして さがそう（形を回して探す）</a></li>
-            <li><a href="#sugu" data-side="sugu">すぐ みぎ？ すぐ ひだり？（位置・方向）</a></li>
-            <li><a href="#nakama" data-side="nakama">仲間分け「なかまを さがそう」</a></li>
-            <li><a href="#symbols" data-side="symbols">記号探し「きごうを さがそう」</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="side-field" data-field="5">
-        <button type="button" class="side-cat" aria-expanded="false" aria-controls="sideField5"><span>生活<span class="side-count">（3）</span></span><span class="chev" aria-hidden="true"></span></button>
-        <div class="side-field-body" id="sideField5">
-          <ul>
-            <li><a href="#plan" data-side="plan">でかける まえに、なにが できる？｜出発までの予定を立てよう</a></li>
-            <li><a href="#shop" data-side="shop">かいものの あとに、いくら のこす？｜バス代を残す買い物</a></li>
-            <li><a href="#bus-jikoku" data-side="bus-jikoku">バスの じこくひょうを よもう</a></li>
-          </ul>
-        </div>
-      </div>
+      <details class="side-field" data-field="計算">
+        <summary><span>計算</span><span class="side-count">（2）</span></summary>
+        <ul>
+          <li><a href="#maker" data-side="maker">計算プリント（自動生成）</a></li>
+          <li><a href="#sakuranbo-zan" data-side="sakuranbo">さくらんぼ算（自動生成）</a></li>
+        </ul>
+      </details>
+      <details class="side-field" data-field="数と量">
+        <summary><span>数と量</span><span class="side-count">（4）</span></summary>
+        <ul>
+          <li><a href="#count" data-side="count">数を数える（1〜20）</a></li>
+          <li><a href="#ookii-kazu" data-side="ookii-kazu">おおきい かずは どれ？</a></li>
+          <li><a href="#clock" data-side="clock">時計の読み方</a></li>
+          <li><a href="#money" data-side="money">お金の数え方・計算</a></li>
+        </ul>
+      </details>
+      <details class="side-field" data-field="ことば・国語">
+        <summary><span>ことば・国語</span><span class="side-count">（4）</span></summary>
+        <ul>
+          <li><a href="#kotoba" data-side="kotoba">ことば「うえ？ した？」（自動生成）</a></li>
+          <li><a href="#watasu" data-side="watasu">短文読解「だれが わたす？」（自動生成）</a></li>
+          <li><a href="#hajime" data-side="hajime">ひらがな「はじめの もじは？」（自動生成）</a></li>
+          <li><a href="#onaji-kotoba" data-side="onaji-kotoba">ひらがな「おなじ ことばは どれ？」（自動生成）</a></li>
+        </ul>
+      </details>
+      <details class="side-field" data-field="図形・空間">
+        <summary><span>図形・空間</span><span class="side-count">（11）</span></summary>
+        <p class="side-sub">点描写・写す</p>
+        <ul>
+          <li><a href="#dots" data-side="dots">点描写「てんを うつそう」</a></li>
+          <li><a href="#lines" data-side="lines">線の点描写「せんを うつそう」</a></li>
+          <li><a href="#continue" data-side="cont">みほんの つづきを かこう</a></li>
+          <li><a href="#hanbun" data-side="hanbun">線対称「はんぶんを かこう」</a></li>
+          <li><a href="#suuji-tsunagou" data-side="suuji">数字の点つなぎ「すうじを つなごう」</a></li>
+          <li><a href="#e-utsusou" data-side="e-utsusou">点描写「えを うつそう」</a></li>
+          <li><a href="#ookiku-utsusou" data-side="ookiku-utsusou">拡大「おおきく うつそう」</a></li>
+          <li><a href="#mawashite-utsusou" data-side="mawashite-utsusou">回転「まわして うつそう」</a></li>
+          <li><a href="#uekara-miruto" data-side="uekara-miruto">立体「うえから みると？」</a></li>
+        </ul>
+        <p class="side-sub">形・向き</p>
+        <ul>
+          <li><a href="#machigai" data-side="machigai">間違い探し「おなじに なっているかな？」</a></li>
+          <li><a href="#shapes" data-side="shapes">同じもの探し「おなじ かたちを さがそう」</a></li>
+        </ul>
+      </details>
+      <details class="side-field" data-field="見て・探して・考える">
+        <summary><span>見て・探して・考える</span><span class="side-count">（11）</span></summary>
+        <p class="side-sub">見て・探して・数える</p>
+        <ul>
+          <li><a href="#matome" data-side="matome">まとめよう（星を数ずつ囲む）</a></li>
+          <li><a href="#sagasou" data-side="sagasou">さがそう（同じ形を囲む）</a></li>
+          <li><a href="#miwake" data-side="miwake">みわけよう（同じ向きの矢印）</a></li>
+          <li><a href="#kazoe" data-side="kazoe">かぞえよう（形ごとに数える）</a></li>
+          <li><a href="#oboe" data-side="oboe">おぼえよう（丸の場所を覚える）</a></li>
+          <li><a href="#tadoru" data-side="tadoru">たどろう（番号順に点を結ぶ）</a></li>
+          <li><a href="#utsusu" data-side="utsusu">うつそう（見本を写す）</a></li>
+          <li><a href="#mawashi" data-side="mawashi">まわして さがそう（形を回して探す）</a></li>
+          <li><a href="#sugu" data-side="sugu">すぐ みぎ？ すぐ ひだり？（位置・方向）</a></li>
+        </ul>
+        <p class="side-sub">仲間分け・記号探し</p>
+        <ul>
+          <li><a href="#nakama" data-side="nakama">仲間分け「なかまを さがそう」</a></li>
+          <li><a href="#symbols" data-side="symbols">記号探し「きごうを さがそう」</a></li>
+        </ul>
+      </details>
+      <details class="side-field" data-field="生活">
+        <summary><span>生活</span><span class="side-count">（4）</span></summary>
+        <ul>
+          <li><a href="#plan" data-side="plan">でかける まえに、なにが できる？｜出発までの予定を立てよう</a></li>
+          <li><a href="#kaeru-kana" data-side="kaeru-kana">これ、かえるかな？｜値段と所持金を比べる</a></li>
+          <li><a href="#shop" data-side="shop">かいものの あとに、いくら のこす？｜バス代を残す買い物</a></li>
+          <li><a href="#bus-jikoku" data-side="bus-jikoku">バスの じこくひょうを よもう</a></li>
+        </ul>
+      </details>
     </nav>
   </aside>
 
@@ -2077,7 +2166,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </div>
     <div class="maker-page-head">
       <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
-      <p>計算プリントは<a href="#top">トップの計算プリントメーカー</a>から、ことば「うえ？した？」は<a href="#kotoba">ことばプリントメーカー</a>から、時計の読み方は<a href="#clock">時計プリントメーカー</a>から、数を数える練習は<a href="#count">数を数えるプリントメーカー</a>から作れます。点描写は<a href="#dots">点描写プリントメーカー</a>から、お金の使い方（バス代を残す買い物）は<a href="#shop">お金の使い方プリント</a>から作れます。同じもの探しは<a href="#shapes">同じもの探しプリントメーカー</a>から作れます。仲間分けは<a href="#nakama">仲間分けプリントメーカー</a>から作れます。 線の点描写「せんを うつそう」は<a href="#lines">線の点描写プリントメーカー</a>から、みほんの つづきを かこうは<a href="#continue">続きを描くプリントメーカー</a>から作れます。 立体「うえから みると？」は<a href="#uekara-miruto">うえから みると？プリントメーカー</a>から作れます。 記号探しは<a href="#symbols">記号探しプリントメーカー</a>から作れます。</p>
+      <p>計算プリントは<a href="#top">トップの計算プリントメーカー</a>から、ことば「うえ？した？」は<a href="#kotoba">ことばプリントメーカー</a>から、時計の読み方は<a href="#clock">時計プリントメーカー</a>から、数を数える練習は<a href="#count">数を数えるプリントメーカー</a>から作れます。点描写は<a href="#dots">点描写プリントメーカー</a>から、お金の使い方（バス代を残す買い物）は<a href="#shop">お金の使い方プリント</a>から作れます。同じもの探しは<a href="#shapes">同じもの探しプリントメーカー</a>から作れます。仲間分けは<a href="#nakama">仲間分けプリントメーカー</a>から作れます。 線の点描写「せんを うつそう」は<a href="#lines">線の点描写プリントメーカー</a>から、みほんの つづきを かこうは<a href="#continue">続きを描くプリントメーカー</a>から作れます。 立体「うえから みると？」は<a href="#uekara-miruto">うえから みると？プリントメーカー</a>から作れます。 記号探しは<a href="#symbols">記号探しプリントメーカー</a>から作れます。値段と所持金を比べて買えるか判断する練習は<a href="#kaeru-kana">「これ、かえるかな？」プリント</a>から作れます。</p>
     </div>
     <h3>このプリントについて（対象・ねらい・使い方）</h3>
     <div class="maker-head">
@@ -4469,7 +4558,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </div>
     <div class="maker-page-head">
       <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
-      <p>計算プリントは<a href="#top">トップの計算プリントメーカー</a>から、ことば「うえ？した？」は<a href="#kotoba">ことばプリントメーカー</a>から、時計の読み方は<a href="#clock">時計プリントメーカー</a>から、お金の数え方・計算は<a href="#money">お金プリントメーカー</a>から、数を数える練習は<a href="#count">数を数えるプリントメーカー</a>から作れます。点描写は<a href="#dots">点描写プリントメーカー</a>から、お金の使い方（バス代を残す買い物）は<a href="#shop">お金の使い方プリント</a>から作れます。同じもの探しは<a href="#shapes">同じもの探しプリントメーカー</a>から作れます。仲間分けは<a href="#nakama">仲間分けプリントメーカー</a>から作れます。 線の点描写「せんを うつそう」は<a href="#lines">線の点描写プリントメーカー</a>から、みほんの つづきを かこうは<a href="#continue">続きを描くプリントメーカー</a>から作れます。 記号探しは<a href="#symbols">記号探しプリントメーカー</a>から作れます。バスの時刻表をよむ練習は<a href="#bus-jikoku">「バスの じこくひょうを よもう」プリント</a>から作れます。</p>
+      <p>計算プリントは<a href="#top">トップの計算プリントメーカー</a>から、ことば「うえ？した？」は<a href="#kotoba">ことばプリントメーカー</a>から、時計の読み方は<a href="#clock">時計プリントメーカー</a>から、お金の数え方・計算は<a href="#money">お金プリントメーカー</a>から、数を数える練習は<a href="#count">数を数えるプリントメーカー</a>から作れます。点描写は<a href="#dots">点描写プリントメーカー</a>から、お金の使い方（バス代を残す買い物）は<a href="#shop">お金の使い方プリント</a>から作れます。同じもの探しは<a href="#shapes">同じもの探しプリントメーカー</a>から作れます。仲間分けは<a href="#nakama">仲間分けプリントメーカー</a>から作れます。 線の点描写「せんを うつそう」は<a href="#lines">線の点描写プリントメーカー</a>から、みほんの つづきを かこうは<a href="#continue">続きを描くプリントメーカー</a>から作れます。 記号探しは<a href="#symbols">記号探しプリントメーカー</a>から作れます。バスの時刻表をよむ練習は<a href="#bus-jikoku">「バスの じこくひょうを よもう」プリント</a>から、買えるかの判断は<a href="#kaeru-kana">「これ、かえるかな？」プリント</a>から作れます。</p>
     </div>
     <h3>このプリントについて（対象・ねらい・使い方）</h3>
     <div class="maker-head">
@@ -4487,6 +4576,86 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
       <li>帰宅時刻・出発時刻を変えると、シナリオ文・時間の帯・支援者用ページの計画例（各タスクの所要時間と開始／終了時刻、残り時間）が、その場で計算し直されます。実際の生活の予定に近い時刻に合わせて使えます。</li>
       <li>計画例は2つ付きます。例Aは合計が多く遊べる時間が短い例、例Bは合計が少なく目標の遊び時間が取れる例で、子どもの計画と比べる材料にできます。</li>
       <li>「決まった場面」のシートも選べます。帰宅はごご4じ、出発はごご5じ、目標のあそび時間は20ぷんに固定した、そのまま使えるシートです（子ども用と、計画の例2つ入りの支援者用がセットになっています）。時刻や目標を変えたいときは「変えられる シート」を選んでください。</li>
+      <li>子ども用ページだけを印刷して渡し、支援者用ページは大人の手元に置く使い方がおすすめです。</li>
+    </ul>
+  </section>
+
+  <section class="print-area" id="kaeru-kana-maker" aria-labelledby="kaeru-kana-h">
+    <h2 id="kaeru-kana-h">これ、かえるかな？｜値段と所持金を比べて買えるか判断するプリントを作る（生活・自立）</h2>
+    <p class="section-lead" style="margin-bottom:12px">1問ごとに「もっている おかね」と品物の値段を比べて、○かえる／×かえない の2択で答える、買い物の導入プリントです。品物はイラストなしで、品名と値札だけを示します。1枚は例題1問＋練習5問で、毎回、同額（ちょうど払える）の問題が1問入り、○3問・×2問のバランスになっています。段階は、かんたん（所持金100円固定）→ふつう（所持金が50円・100円・200円・300円に変わる）→ちょっと むずかしい（硬貨の絵を合計してから判定する）→チャレンジ（品物2つの合計と比べる）の4段階です。表示中のプリントが、そのまま印刷されます。開くたび・「作り直す」で、品物と値段が新しくなります。シートごとに照合番号が付き、支援者用ページとはその番号で照らし合わせられます。</p>
+    <div class="maker">
+      <div class="maker-body">
+        <div class="controls-col">
+          <div class="controls">
+            <fieldset>
+              <legend>段階</legend>
+              <div class="seg levels" id="kkLevelSeg" role="group" aria-label="これ、かえるかな？の段階"></div>
+              <p class="hint" id="kkLevelAim" aria-live="polite"></p>
+              <p class="hint">学年も段階名も、プリント用紙には印刷されません。</p>
+            </fieldset>
+            <fieldset>
+              <legend>作る枚数</legend>
+              <div class="seg" id="kkCopySeg" role="group" aria-label="これ、かえるかな？の作る枚数">
+                <button type="button" data-kkcopies="1" aria-pressed="true">1枚</button>
+                <button type="button" data-kkcopies="5" aria-pressed="false">5枚</button>
+                <button type="button" data-kkcopies="10" aria-pressed="false">10枚</button>
+              </div>
+              <p class="hint">1枚は例題1問＋練習5問です。枚数ごとに、品物と値段が変わります。</p>
+            </fieldset>
+            <fieldset>
+              <legend>表示・印刷</legend>
+              <div class="toggles" id="kkToggleGroup">
+                <button type="button" data-kktoggle="showAns" aria-pressed="false">こたえを 見る</button>
+                <button type="button" data-kktoggle="withAns" aria-pressed="false">解答つきで印刷する</button>
+              </div>
+              <p class="hint">「こたえを 見る」は画面だけに、練習問題の答えを赤い輪で表示します。オンのまま印刷しても、子ども用シートに答えは入りません（例題の答えだけは、常に出ます）。「解答つきで印刷する」をオンにすると、「子ども用をPDFで開く」で印刷したときに、末尾に支援者用ページ（答えと理由、支援の工夫）が付きます。画面の支援者用ページは、各シートの下の折りたたみから見られます。</p>
+            </fieldset>
+          </div>
+        </div>
+        <div class="preview-col">
+          <div class="preview-head">
+            <h3>こういうふうにプリントされます</h3>
+            <p id="kkPreviewHeadNote">開いた時点で、すでにランダム生成したプリントを表示しています。A4縦・なまえ・日付欄つきで、白黒印刷でも読める形です。</p>
+          </div>
+          <div class="sheets" id="kkSheets" aria-label="これ、かえるかな？プリントのプレビュー"></div>
+          <p class="status" id="kkStatus" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="kkRegenBtn">作り直す</button>
+          </div>
+          <div class="print-actions" role="group" aria-label="これ、かえるかな？プリントをPDFで開く・印刷">
+            <button type="button" class="pa-q" id="kkPrintQ">子ども用をPDFで開く<small>別タブで開いて印刷・保存</small></button>
+            <button type="button" class="pa-a" id="kkPrintA">支援者用をPDFで開く<small>答えと理由・支援の工夫</small></button>
+            <button type="button" class="pa-both" id="kkPrintBoth">両方を開く<small>まとめて開く</small></button>
+          </div>
+          <p class="hint">ボタンを押すと印刷用のページが新しいタブで開きます。開かない環境では、このページ内に印刷用表示を出します。印刷物には、子ども用ページと支援者用ページだけが出ます。「こたえを 見る」をオンにしたまま印刷しても、子ども用に答えは入りません。</p>
+          <div class="mobile-printbar">
+            <button type="button" class="pa-q" data-kkprint="q">子ども用をPDFで開く</button>
+            <button type="button" class="pa-a" data-kkprint="a">支援者用をPDFで開く</button>
+            <button type="button" class="pa-both" data-kkprint="both">両方開く</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="maker-page-head">
+      <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
+      <p>同じ生活・自立のプリントは、時間の使い方は<a href="#plan">時間の使い方プリントメーカー</a>から、お金の使い方は<a href="#shop">お金の使い方プリント</a>から、バスの時刻表をよむ練習は<a href="#bus-jikoku">「バスの じこくひょうを よもう」プリント</a>から作れます。硬貨の数え方・計算は<a href="#money">お金プリントメーカー</a>からも作れます。</p>
+    </div>
+    <h3>このプリントについて（対象・ねらい・使い方）</h3>
+    <div class="maker-head">
+      <table class="meta">
+        <tr><th>対象</th><td>買い物で「このお金で買えるかどうか」を判断する練習をしているお子さん（放課後等デイサービス、特別支援学級・学校、ご家庭での学習を想定しています）。書くことが難しい場合でも、○／×を指さして答えられます。</td></tr>
+        <tr><th>カテゴリ</th><td>生活 ＞ お金の使い方（買い物の判断）</td></tr>
+        <tr><th>ねらい</th><td>品物の値段（段階4では品物2つの合計）が、もっているお金以下かどうかを判断すること。値段が所持金と同じときは「ちょうど払える」で○になることまで含めて、実際の買い物でお金が足りるかどうかを確かめる力につなげます。おつりの計算や、硬貨の組み合わせ作りは扱いません。</td></tr>
+        <tr><th>段階</th><td>段階1＝かんたん（所持金100円固定）、段階2＝ふつう（所持金が50円・100円・200円・300円に変わる）、段階3＝ちょっと むずかしい（100円玉・50円玉・10円玉の絵3〜7枚を合計して所持金を求めてから判定する）、段階4＝チャレンジ（品物2つの値段を足した合計と、所持金100円・200円・300円を比べる）の4段階です。値段は10円きざみで、段階4の各品物は30〜180円です。どの段階でも、同額（ちょうど払える）の問題が毎回1問入り、○3問・×2問のバランスになっています。段階名は画面だけに表示され、プリント用紙には印刷されません。</td></tr>
+        <tr><th>使い方</th><td>まず例題で、「もっている おかね」と値段を見比べて、○かえる／×かえない のどちらかに丸をつけるやり方を確認します。練習では毎問、別の場面として扱います。品名は読み上げてもよく、指さしでも答えられます。上の設定で段階・作る枚数を選ぶと、プレビューがその場で変わります。気に入らない問題は、各問題の「この もんだいだけ かえる」ボタンで1問だけ作り直せます（同額1問と○×のバランスは保たれます）。丸付けでは、各シート下の折りたたみ式の支援者用ページ、または支援者用プリント（照合番号が子ども用と一致）で、答えと理由を確かめられます。</td></tr>
+        <tr><th>用紙</th><td>A4縦向き、1枚に例題1問＋練習5問です。品物はイラストなしで、品名と値札だけを大きな文字で示しています。段階3の硬貨は、金額の数字入りの円形の絵で示します。白黒印刷でも読めるよう、文字と線は黒を基調にしています。プリント用紙には、学年や段階名は印刷されません。値段は練習用の設定で、実際の店の価格とは異なる場合があります。</td></tr>
+        <tr><th>つまずきへの対応</th><td>比べ方でつまずくときは、10円の模擬硬貨を所持金の分と値段の分に並べて、どちらが多いか一緒に確かめます。段階3では、大きい硬貨から「100、150、160…」と声に出して数えると進めやすくなります。段階4では、まず2つの値段の合計を声に出して言ってから、所持金と比べます。本人が選んだら、同じ・少ない・多いの関係を一緒に確かめてあげてください。詳しくは支援者用ページの支援の工夫もご覧ください。</td></tr>
+      </table>
+    </div>
+    <h3>使い方の補足</h3>
+    <ul class="plain">
+      <li>品物と値段は作るたびに変わるため、同じ段階でも毎回ちがう問題が出ます。答えを覚えてしまう心配なく、比べる力そのものを繰り返し練習できます。</li>
+      <li>同額（ちょうど払える）の問題が毎回1問入ります。「同じ金額なら買える」ことを、そのつど確認してあげてください。</li>
       <li>子ども用ページだけを印刷して渡し、支援者用ページは大人の手元に置く使い方がおすすめです。</li>
     </ul>
   </section>
@@ -4535,7 +4704,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </div>
     <div class="maker-page-head">
       <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
-      <p>計算プリントは<a href="#top">トップの計算プリントメーカー</a>から、ことば「うえ？した？」は<a href="#kotoba">ことばプリントメーカー</a>から、時計の読み方は<a href="#clock">時計プリントメーカー</a>から、お金の数え方・計算は<a href="#money">お金プリントメーカー</a>から、数を数える練習は<a href="#count">数を数えるプリントメーカー</a>から作れます。点描写は<a href="#dots">点描写プリントメーカー</a>から、時間の使い方は<a href="#plan">時間の使い方プリントメーカー</a>から作れます。仲間分けは<a href="#nakama">仲間分けプリントメーカー</a>から作れます。 線の点描写「せんを うつそう」は<a href="#lines">線の点描写プリントメーカー</a>から、みほんの つづきを かこうは<a href="#continue">続きを描くプリントメーカー</a>から作れます。 記号探しは<a href="#symbols">記号探しプリントメーカー</a>から作れます。バスの時刻表をよむ練習は<a href="#bus-jikoku">「バスの じこくひょうを よもう」プリント</a>から作れます。</p>
+      <p>計算プリントは<a href="#top">トップの計算プリントメーカー</a>から、ことば「うえ？した？」は<a href="#kotoba">ことばプリントメーカー</a>から、時計の読み方は<a href="#clock">時計プリントメーカー</a>から、お金の数え方・計算は<a href="#money">お金プリントメーカー</a>から、数を数える練習は<a href="#count">数を数えるプリントメーカー</a>から作れます。点描写は<a href="#dots">点描写プリントメーカー</a>から、時間の使い方は<a href="#plan">時間の使い方プリントメーカー</a>から作れます。仲間分けは<a href="#nakama">仲間分けプリントメーカー</a>から作れます。 線の点描写「せんを うつそう」は<a href="#lines">線の点描写プリントメーカー</a>から、みほんの つづきを かこうは<a href="#continue">続きを描くプリントメーカー</a>から作れます。 記号探しは<a href="#symbols">記号探しプリントメーカー</a>から作れます。バスの時刻表をよむ練習は<a href="#bus-jikoku">「バスの じこくひょうを よもう」プリント</a>から、買えるかの判断は<a href="#kaeru-kana">「これ、かえるかな？」プリント</a>から作れます。</p>
     </div>
     <h3>このプリントについて（対象・ねらい・使い方）</h3>
     <div class="maker-head">
@@ -4598,7 +4767,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     </div>
     <div class="maker-page-head">
       <a class="back-link" href="#top">← トップ（教材一覧）に戻る</a>
-      <p>同じ生活・自立のプリントは、時間の使い方は<a href="#plan">時間の使い方プリントメーカー</a>から、お金の使い方は<a href="#shop">お金の使い方プリント</a>から作れます。</p>
+      <p>同じ生活・自立のプリントは、時間の使い方は<a href="#plan">時間の使い方プリントメーカー</a>から、買えるかの判断は<a href="#kaeru-kana">「これ、かえるかな？」プリント</a>から、お金の使い方は<a href="#shop">お金の使い方プリント</a>から作れます。</p>
     </div>
     <h3>このプリントについて（対象・ねらい・使い方）</h3>
     <div class="maker-head">
@@ -4653,250 +4822,275 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
 
   <section id="categories" class="home-only" aria-labelledby="cat-h">
     <h2 id="cat-h">教材一覧</h2>
-    <p class="section-lead">教材は6つの分野に分かれています。計算（計算プリント、さくらんぼ算プリント）、数と量（数を数えるプリント、おおきい かずは どれ？プリント、時計の読み方プリント、お金の数え方・計算プリント）、ことば・国語（ことばプリント「うえ？した？」、短文読解プリント「だれが わたす？」、ひらがなプリント「はじめの もじは？」「おなじ ことばは どれ？」）、図形・空間（点描写プリント、線の点描写プリント、みほんの つづきを かこうプリント、線対称プリント「はんぶんを かこう」、数字の点つなぎプリント「すうじを つなごう」、絵を写す点描写プリント「えを うつそう」、拡大の点描写プリント「おおきく うつそう」、回転の点描写プリント「まわして うつそう」、立体の見え方プリント「うえから みると？」、間違い探しプリント「おなじに なっているかな？」、同じもの探しプリント）、見て・探して・考える（まとめよう・さがそう・みわけよう・かぞえよう・おぼえよう・たどろう・うつそう・くるっと まわして さがそう・すぐ みぎ？ すぐ ひだり？の9つと、仲間分けプリント、記号探しプリント）、生活（時間の使い方プリント「でかける まえに、なにが できる？」、お金の使い方プリント「かいものの あとに、いくら のこす？」、バスの時刻表をよむプリント「バスの じこくひょうを よもう」）が使えます。</p>
+    <p class="section-lead">教材は6つの分野に分けて並べています。計算（2）は計算プリントとさくらんぼ算、数と量（4）は数を数える・おおきい かずは どれ？・時計の読み方・お金の数え方・計算、ことば・国語（4）はことば「うえ？した？」・短文読解「だれが わたす？」・ひらがな「はじめの もじは？」「おなじ ことばは どれ？」、図形・空間（11）は点描写・写す課題（てんを うつそう、せんを うつそう、みほんの つづきを かこう、はんぶんを かこう、すうじを つなごう、えを うつそう、おおきく うつそう、まわして うつそう、うえから みると？）と形・向きの課題（間違い探し、同じもの探し）、見て・探して・考える（11）は見て・探して・数える9つ（まとめよう・さがそう・みわけよう・かぞえよう・おぼえよう・たどろう・うつそう・まわして さがそう・すぐ みぎ？ すぐ ひだり？）と仲間分け・記号探し、生活（4）はでかける まえに、なにが できる？・これ、かえるかな？・かいものの あとに、いくら のこす？・バスの じこくひょうを よもうです。全36教材が使えます。</p>
+        <h3 class="mat-field">計算<span class="mat-count">（2）</span></h3>
     <div class="mat-list">
-      <div class="mat-field">計算<span class="side-count">（2）</span></div>
       <a class="mat-row" href="#groups">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/tashizan-hikizan.png" alt="足し算・引き算プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"><img class="mat-thumb" src="/images/kakezan.png" alt="かけ算（九九）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"><img class="mat-thumb" src="/images/hosu.png" alt="補数「あといくつで10・5」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">計算プリント（自動生成）</span>
-        <span class="desc">足し算・引き算・かけ算（九九）と、「あといくつで10・5」（答えが空欄の虫食い形式で10と5の補数を問います）の問題をその場で自動生成します。段階は10段階のスモールステップ、問題数や文字の大きさ、手がかりも調整できます。かけ算は段ごとに選べます。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/tashizan-hikizan.png" alt="足し算・引き算プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"><img class="mat-thumb" src="/images/kakezan.png" alt="かけ算（九九）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"><img class="mat-thumb" src="/images/hosu.png" alt="補数「あといくつで10・5」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">計算プリント（自動生成）</span>
+      <span class="desc">足し算・引き算・かけ算（九九）と、「あといくつで10・5」（答えが空欄の虫食い形式で10と5の補数を問います）の問題をその場で自動生成します。段階は10段階のスモールステップ、問題数や文字の大きさ、手がかりも調整できます。かけ算は段ごとに選べます。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#sakuranbo-zan">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/sakuranbo-zan.png" alt="さくらんぼ算プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">さくらんぼ算（計算／自動生成）</span>
-        <span class="desc">くり上がりのあるたし算（1けた＋1けた、答え11〜18）で、数を2つに分ける「さくらんぼ図」を練習する初歩のプリントです。うしろの数を「はじめの数と合わせて10になる数」と「残り」に分けます。ステップは4つで、10を作る側の数が印刷済みで残り1つだけ書く→枝の2数を両方書く（はじめの数が9・8だけ）→枝の2数を両方書く（全組み合わせ）→答えまで全部書く、と書く量が少しずつ増えます。ひき算や2けたの計算は扱いません。問題数（1枚5／10／15問）と文字の大きさ、作る枚数（1／5／10枚）が選べて、解答（完成したさくらんぼ図と答え）つきです。計算プリントの中のさくらんぼ図の補助とは別に、さくらんぼ算だけを繰り返し練習できます。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/sakuranbo-zan.png" alt="さくらんぼ算プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">さくらんぼ算（計算／自動生成）</span>
+      <span class="desc">くり上がりのあるたし算（1けた＋1けた、答え11〜18）で、数を2つに分ける「さくらんぼ図」を練習する初歩のプリントです。うしろの数を「はじめの数と合わせて10になる数」と「残り」に分けます。ステップは4つで、10を作る側の数が印刷済みで残り1つだけ書く→枝の2数を両方書く（はじめの数が9・8だけ）→枝の2数を両方書く（全組み合わせ）→答えまで全部書く、と書く量が少しずつ増えます。ひき算や2けたの計算は扱いません。問題数（1枚5／10／15問）と文字の大きさ、作る枚数（1／5／10枚）が選べて、解答（完成したさくらんぼ図と答え）つきです。計算プリントの中のさくらんぼ図の補助とは別に、さくらんぼ算だけを繰り返し練習できます。</span>
+      <span class="state">利用できます</span>
       </a>
-      <div class="mat-field">数と量<span class="side-count">（4）</span></div>
-<a class="mat-row" href="#count">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/kazu-kazoeru.png" alt="数を数えるプリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">数を数える（1〜20）（数・量／自動生成）</span>
-        <span class="desc">まる・ほし・さんかくなどの図形を数えて、数を数字で書くプリントです。1〜5を整列で数える→1〜10を整列→1〜10をバラバラ配置→1〜20をバラバラ配置→10マス枠で10のまとまりを意識して数える、の5段階で、図形の数と配置は作るたびにランダムに変わります。問題数（5／10／15問）と文字の大きさが選べて、解答と支援ヒントつきです。</span>
-        <span class="state">利用できます</span>
+    </div>
+    <h3 class="mat-field">数と量<span class="mat-count">（4）</span></h3>
+    <div class="mat-list">
+      <a class="mat-row" href="#count">
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/kazu-kazoeru.png" alt="数を数えるプリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">数を数える（1〜20）（数と量／自動生成）</span>
+      <span class="desc">まる・ほし・さんかくなどの図形を数えて、数を数字で書くプリントです。1〜5を整列で数える→1〜10を整列→1〜10をバラバラ配置→1〜20をバラバラ配置→10マス枠で10のまとまりを意識して数える、の5段階で、図形の数と配置は作るたびにランダムに変わります。問題数（5／10／15問）と文字の大きさが選べて、解答と支援ヒントつきです。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#ookii-kazu">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/ookii-kazu.png" alt="数の大小「おおきい かずは どれ？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">おおきい かずは どれ？（数・量／自動生成）</span>
-        <span class="desc">1〜10の数を3つ（または4つ）並べて、聞かれた条件（いちばん おおきい／いちばん ちいさい／まんなか／2ばんめに おおきい）に合う数に○をつけるプリントです。1枚は例題1問＋練習5問で、例題は聞き方・個数ごとに固定、練習の並びは作るたびにランダムに変わります。「まんなか」は数の個数が3つのときだけ選べます。作る枚数（1／5／10枚）が選べて、解答と支援ヒントつきです。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/ookii-kazu.png" alt="数の大小「おおきい かずは どれ？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">おおきい かずは どれ？（数と量／自動生成）</span>
+      <span class="desc">1〜10の数を3つ（または4つ）並べて、聞かれた条件（いちばん おおきい／いちばん ちいさい／まんなか／2ばんめに おおきい）に合う数に○をつけるプリントです。1枚は例題1問＋練習5問で、例題は聞き方・個数ごとに固定、練習の並びは作るたびにランダムに変わります。「まんなか」は数の個数が3つのときだけ選べます。作る枚数（1／5／10枚）が選べて、解答と支援ヒントつきです。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#clock">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/tokei.png" alt="時計の読み方プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">時計の読み方（数・量／自動生成）</span>
-        <span class="desc">アナログ時計を見て時刻を書くプリントです。ちょうど（○時）→半（○時半）→5分きざみ→1分きざみ→時刻を見て針を描く、の5段階で、時刻は作るたびにランダムに変わります。問題数（5／10／15問）と文字の大きさが選べて、解答つきです。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/tokei.png" alt="時計の読み方プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">時計の読み方（数と量／自動生成）</span>
+      <span class="desc">アナログ時計を見て時刻を書くプリントです。ちょうど（○時）→半（○時半）→5分きざみ→1分きざみ→時刻を見て針を描く、の5段階で、時刻は作るたびにランダムに変わります。問題数（5／10／15問）と文字の大きさが選べて、解答つきです。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#money">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/okane-kazoeru.png" alt="お金の数え方プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">お金の数え方・計算（数・量／生活・自立／自動生成）</span>
-        <span class="desc">硬貨（1円・5円・10円・50円・100円・500円）の絵を数えて合計金額を書くプリントです。1種類だけの合計→2種類の合計→複数種の合計→ちょうどの金額を出す→おつり、の5段階で、硬貨の組み合わせは作るたびにランダムに変わります。問題数（5／10／15問）と文字の大きさが選べて、解答と支援ヒントつきです。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/okane-kazoeru.png" alt="お金の数え方プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">お金の数え方・計算（数と量／自動生成）</span>
+      <span class="desc">硬貨（1円・5円・10円・50円・100円・500円）の絵を数えて合計金額を書くプリントです。1種類だけの合計→2種類の合計→複数種の合計→ちょうどの金額を出す→おつり、の5段階で、硬貨の組み合わせは作るたびにランダムに変わります。問題数（5／10／15問）と文字の大きさが選べて、解答と支援ヒントつきです。</span>
+      <span class="state">利用できます</span>
       </a>
-      <div class="mat-field">ことば・国語<span class="side-count">（4）</span></div>
+    </div>
+    <h3 class="mat-field">ことば・国語<span class="mat-count">（4）</span></h3>
+    <div class="mat-list">
       <a class="mat-row" href="#kotoba">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/kotoba-ue-shita.png" alt="ことば「うえ？した？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">ことば「うえ？ した？」（自動生成）</span>
-        <span class="desc">文（例「まるが せんの うえに あります」）を読んで、合う絵に○をつけるプリントです。図形（まる・さんかく・しかく）と位置（うえ／した）をランダムに組み合わせ、2択（ア／イ）の絵で出題します。解答つきです。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/kotoba-ue-shita.png" alt="ことば「うえ？した？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">ことば「うえ？ した？」（ことば・国語／自動生成）</span>
+      <span class="desc">文（例「まるが せんの うえに あります」）を読んで、合う絵に○をつけるプリントです。図形（まる・さんかく・しかく）と位置（うえ／した）をランダムに組み合わせ、2択（ア／イ）の絵で出題します。解答つきです。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#watasu">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/darega-watasu.png" alt="短文読解「だれが わたす？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">短文読解「だれが わたす？」（ことば・国語／自動生成）</span>
-        <span class="desc">文「○○が ○○に ○○を わたします。」を読んで、3つの絵から文に合うものを1つ選んで○をつけるプリントです。3つの絵には、同じ動物・同じ物で渡す側と受け取る側だけが逆になった絵が必ず1つ入り、残りの1つは渡す相手か物が違います。動物6種（うさぎ・いぬ・ねこ・くま・りす・さる）と物6種（りんご・コップ・ボール・はな・バナナ・ほん）の組み合わせは作るたびにランダムに変わります。1枚に4問入りで、段階分けはありません。作る枚数（1／5／10枚）が選べて、解答（正解番号と「うさぎ → いぬ（りんご）」の形の答え）と支援ヒントつきです。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/darega-watasu.png" alt="短文読解「だれが わたす？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">短文読解「だれが わたす？」（ことば・国語／自動生成）</span>
+      <span class="desc">文「○○が ○○に ○○を わたします。」を読んで、3つの絵から文に合うものを1つ選んで○をつけるプリントです。3つの絵には、同じ動物・同じ物で渡す側と受け取る側だけが逆になった絵が必ず1つ入り、残りの1つは渡す相手か物が違います。動物6種（うさぎ・いぬ・ねこ・くま・りす・さる）と物6種（りんご・コップ・ボール・はな・バナナ・ほん）の組み合わせは作るたびにランダムに変わります。1枚に4問入りで、段階分けはありません。作る枚数（1／5／10枚）が選べて、解答（正解番号と「うさぎ → いぬ（りんご）」の形の答え）と支援ヒントつきです。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#hajime">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/hajimeno-moji.png" alt="ひらがな「はじめの もじは？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">ひらがな「はじめの もじは？」（ことば・国語／自動生成）</span>
-        <span class="desc">絵を見て名前を思い浮かべ、名前のはじめの音に合うひらがなを3つの選択肢から選んで○をつけるプリントです。1枚は名前つきの例題1問（りんご）と練習5問で、練習は最初の音がすべて違う50語（あひる・いぬ・うさぎ・えんぴつ・おにぎり など）から重ならないようにランダムに選ばれます。選択肢は正解の音とその単語のほかの音を優先して作り、並びは毎回変わります。段階分けはありません。作る枚数（1／5／10枚）が選べて、解答（各問の「単語 → 答え（左から○ばん）」）と支援ヒントつきです。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/hajimeno-moji.png" alt="ひらがな「はじめの もじは？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">ひらがな「はじめの もじは？」（ことば・国語／自動生成）</span>
+      <span class="desc">絵を見て名前を思い浮かべ、名前のはじめの音に合うひらがなを3つの選択肢から選んで○をつけるプリントです。1枚は名前つきの例題1問（りんご）と練習5問で、練習は最初の音がすべて違う50語（あひる・いぬ・うさぎ・えんぴつ・おにぎり など）から重ならないようにランダムに選ばれます。選択肢は正解の音とその単語のほかの音を優先して作り、並びは毎回変わります。段階分けはありません。作る枚数（1／5／10枚）が選べて、解答（各問の「単語 → 答え（左から○ばん）」）と支援ヒントつきです。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#onaji-kotoba">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/onaji-kotoba.png" alt="ひらがな「おなじ ことばは どれ？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">ひらがな「おなじ ことばは どれ？」（ことば・国語／自動生成）</span>
-        <span class="desc">ひらがな3文字の順番を見比べて、枠の中の見本とまったく同じことばを3つの選択肢から1つ選んで丸で囲むプリントです。1枚は例題1問（すいか）と練習6問で、練習は12語（さかな・たまご・くるま・はさみ・きつね・いちご・とけい・うさぎ・りんご・つくえ・かえる・みかん）から重ならないようにランダムに選ばれます。選択肢は見本の文字の並びを入れ替えて作り、正答の位置は左・中・右が各2回になるように並びます。段階分けはありません。作る枚数（1／5／10枚）が選べて、解答（各問の「単語 → 答え（左から○ばん）」）と支援ヒントつきです。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/onaji-kotoba.png" alt="ひらがな「おなじ ことばは どれ？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">ひらがな「おなじ ことばは どれ？」（ことば・国語／自動生成）</span>
+      <span class="desc">ひらがな3文字の順番を見比べて、枠の中の見本とまったく同じことばを3つの選択肢から1つ選んで丸で囲むプリントです。1枚は例題1問（すいか）と練習6問で、練習は12語（さかな・たまご・くるま・はさみ・きつね・いちご・とけい・うさぎ・りんご・つくえ・かえる・みかん）から重ならないようにランダムに選ばれます。選択肢は見本の文字の並びを入れ替えて作り、正答の位置は左・中・右が各2回になるように並びます。段階分けはありません。作る枚数（1／5／10枚）が選べて、解答（各問の「単語 → 答え（左から○ばん）」）と支援ヒントつきです。</span>
+      <span class="state">利用できます</span>
       </a>
-      <div class="mat-field">図形・空間<span class="side-count">（11）</span></div>
-      <div class="mat-sub">点描写・写す</div>
+    </div>
+    <h3 class="mat-field">図形・空間<span class="mat-count">（11）</span></h3>
+    <h4 class="mat-sub">点描写・写す</h4>
+    <div class="mat-list">
       <a class="mat-row" href="#dots">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/ten-byosha.png" alt="点描写「てんを うつそう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">点描写「てんを うつそう」（図形・空間／自動生成）</span>
-        <span class="desc">左のわくの点の配置を見て、右の空のわくに同じ位置へ点を写すプリントです。3×3・点3個→3×3・点4個→4×4・点5個→4×4・点6個→5×5・点7個、の5段階で、点の配置は作るたびにランダムに変わります。問題数（4／8／12問）とマスの大きさが選べて、解答と支援ヒントつきです。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/ten-byosha.png" alt="点描写「てんを うつそう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">点描写「てんを うつそう」（図形・空間／自動生成）</span>
+      <span class="desc">左のわくの点の配置を見て、右の空のわくに同じ位置へ点を写すプリントです。3×3・点3個→3×3・点4個→4×4・点5個→4×4・点6個→5×5・点7個、の5段階で、点の配置は作るたびにランダムに変わります。問題数（4／8／12問）とマスの大きさが選べて、解答と支援ヒントつきです。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#lines">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/sen-utsusou.png" alt="線の点描写「せんを うつそう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">線の点描写「せんを うつそう」（図形・空間／自動生成）</span>
-        <span class="desc">左の見本（点と点を結んだ線の図形）を見て、右の点のわくに同じ線を写すプリントです。縦横の折れ線から、斜め・長い線・傾いた斜め・交わり・離れた2つのかたまり・5×5の複合まで、線の種類で分けた9段階のスモールステップで、段階で決めた線の種類・本数・交わり以外は出ません。お手本の量（なぞり／はじめの1〜2本／スタートだけ／なし）やスタートガイド・目盛り数字などの支援も選べて、問題数（4／8／12問）と作る枚数が選べ、解答と支援ヒントつきです。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/sen-utsusou.png" alt="線の点描写「せんを うつそう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">線の点描写「せんを うつそう」（図形・空間／自動生成）</span>
+      <span class="desc">左の見本（点と点を結んだ線の図形）を見て、右の点のわくに同じ線を写すプリントです。縦横の折れ線から、斜め・長い線・傾いた斜め・交わり・離れた2つのかたまり・5×5の複合まで、線の種類で分けた9段階のスモールステップで、段階で決めた線の種類・本数・交わり以外は出ません。お手本の量（なぞり／はじめの1〜2本／スタートだけ／なし）やスタートガイド・目盛り数字などの支援も選べて、問題数（4／8／12問）と作る枚数が選べ、解答と支援ヒントつきです。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#continue">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/mihon-tsuzuki.png" alt="「みほんの つづきを かこう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">みほんの つづきを かこう（図形・空間／自動生成）</span>
-        <span class="desc">左に完成した見本、右にはその図形の一部だけが描かれていて、足りない線を描き足すプリントです。横線が1本足りない→縦線が1本→斜め線が1本→2本→3本→半分程度→最初の1本だけ、の7段階で、土台の図形は線4〜7本（交わりなし）です。点の位置を写す課題から図形全体を写す課題への橋渡しになります。問題数（4／8／12問）と作る枚数が選べて、解答と支援ヒントつきです。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/mihon-tsuzuki.png" alt="「みほんの つづきを かこう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">みほんの つづきを かこう（図形・空間／自動生成）</span>
+      <span class="desc">左に完成した見本、右にはその図形の一部だけが描かれていて、足りない線を描き足すプリントです。横線が1本足りない→縦線が1本→斜め線が1本→2本→3本→半分程度→最初の1本だけ、の7段階で、土台の図形は線4〜7本（交わりなし）です。点の位置を写す課題から図形全体を写す課題への橋渡しになります。問題数（4／8／12問）と作る枚数が選べて、解答と支援ヒントつきです。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#hanbun">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/hanbun-kakou.png" alt="線対称「はんぶんを かこう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">線対称「はんぶんを かこう」（図形・空間／自動生成）</span>
-        <span class="desc">赤い点線（対称軸）を真ん中にして、描かれていない半分を描く線対称のプリントです。たて軸のたてよこ→たて軸の線が多め→ななめ入り→広いグリッド→よこ軸で上下、の5段階で、1枚に4問入りです。答えが最初から見えている問題や、段階より難しい線が混ざる問題は出ません。作る枚数（1／5／10枚）が選べて、解答（描く半分を赤で表示）と支援ヒントつきです。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/hanbun-kakou.png" alt="線対称「はんぶんを かこう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">線対称「はんぶんを かこう」（図形・空間／自動生成）</span>
+      <span class="desc">赤い点線（対称軸）を真ん中にして、描かれていない半分を描く線対称のプリントです。たて軸のたてよこ→たて軸の線が多め→ななめ入り→広いグリッド→よこ軸で上下、の5段階で、1枚に4問入りです。答えが最初から見えている問題や、段階より難しい線が混ざる問題は出ません。作る枚数（1／5／10枚）が選べて、解答（描く半分を赤で表示）と支援ヒントつきです。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#suuji-tsunagou">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/suuji-tsunagou.png" alt="数字の点つなぎ「すうじを つなごう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">数字の点つなぎ「すうじを つなごう」（図形・空間／自動生成）</span>
-        <span class="desc">数字を1から順に線でつないで絵を完成させる点つなぎのプリントです。1枚に大きな絵が1つ入り、はじめの「1」の点は丸で囲んで示します。1〜10→1〜20→1〜30→1〜50の4段階で、絵は段階ごとに3種類（1〜10はいえ・ほし・ハート、1〜20はふね・かさ・もみのき、1〜30はロケット・くるま・さかな、1〜50はおしろ・はな・さかな）あり、作るたびに絵と左右の向きがランダムに変わります。作る枚数（1／5／10枚）が選べて、解答（完成形の線を赤で表示）と支援ヒントつきです。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/suuji-tsunagou.png" alt="数字の点つなぎ「すうじを つなごう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">数字の点つなぎ「すうじを つなごう」（図形・空間／自動生成）</span>
+      <span class="desc">数字を1から順に線でつないで絵を完成させる点つなぎのプリントです。1枚に大きな絵が1つ入り、はじめの「1」の点は丸で囲んで示します。1〜10→1〜20→1〜30→1〜50の4段階で、絵は段階ごとに3種類（1〜10はいえ・ほし・ハート、1〜20はふね・かさ・もみのき、1〜30はロケット・くるま・さかな、1〜50はおしろ・はな・さかな）あり、作るたびに絵と左右の向きがランダムに変わります。作る枚数（1／5／10枚）が選べて、解答（完成形の線を赤で表示）と支援ヒントつきです。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#e-utsusou">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/e-utsusou.png" alt="点描写「えを うつそう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">えを うつそう（図形・空間／自動生成）</span>
-        <span class="desc">左の見本（点の上に線で描かれた絵）を見て、右の点へ同じ絵を写す点描写のプリントです。1枚に2問入りで、段階は、かんたん（4×4の点・絵6種）→ふつう（5×5の点・絵5種）→ちょっと むずかしい（6×6の点・絵5種）の3段階、絵は全部で16種類あり、作るたびに絵と左右の向きがランダムに変わります。「はじめの1本だけ手がかり」（最初の線分だけ薄い赤の点線で表示し、印刷にも入ります）のオン・オフが選べて、作る枚数（1／5／10枚）が選べます。解答（見本の絵をそのまま描いた答え図）と支援ヒントつきで、シートごとに照合番号が付きます。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/e-utsusou.png" alt="点描写「えを うつそう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">えを うつそう（図形・空間／自動生成）</span>
+      <span class="desc">左の見本（点の上に線で描かれた絵）を見て、右の点へ同じ絵を写す点描写のプリントです。1枚に2問入りで、段階は、かんたん（4×4の点・絵6種）→ふつう（5×5の点・絵5種）→ちょっと むずかしい（6×6の点・絵5種）の3段階、絵は全部で16種類あり、作るたびに絵と左右の向きがランダムに変わります。「はじめの1本だけ手がかり」（最初の線分だけ薄い赤の点線で表示し、印刷にも入ります）のオン・オフが選べて、作る枚数（1／5／10枚）が選べます。解答（見本の絵をそのまま描いた答え図）と支援ヒントつきで、シートごとに照合番号が付きます。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#ookiku-utsusou">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/ookiku-utsusou.png" alt="拡大の点描写「おおきく うつそう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">おおきく うつそう（図形・空間／自動生成）</span>
-        <span class="desc">左の小さい見本（点と点を結んだ形）を見て、右の大きい点のところへ同じ形を大きく写す、拡大の点描写プリントです。1枚に2問入りで、段階は、かんたん（3×3→6×6・2倍）→ふつう（4×4→8×8・2倍）→ちょっと むずかしい（3×3→9×9・3倍）の3段階、形は自己交差しない閉じた折れ線で、作るたびにランダムに変わります。「はじめの1本だけ手がかり」（最初の線だけ薄い赤の点線で表示し、印刷にも入ります）のオン・オフが選べて、作る枚数（1／5／10枚）が選べます。解答（大きく写した形を赤で示した答え図）と支援ヒントつきで、シートごとに照合番号が付きます。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/ookiku-utsusou.png" alt="拡大の点描写「おおきく うつそう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">おおきく うつそう（図形・空間／自動生成）</span>
+      <span class="desc">左の小さい見本（点と点を結んだ形）を見て、右の大きい点のところへ同じ形を大きく写す、拡大の点描写プリントです。1枚に2問入りで、段階は、かんたん（3×3→6×6・2倍）→ふつう（4×4→8×8・2倍）→ちょっと むずかしい（3×3→9×9・3倍）の3段階、形は自己交差しない閉じた折れ線で、作るたびにランダムに変わります。「はじめの1本だけ手がかり」（最初の線だけ薄い赤の点線で表示し、印刷にも入ります）のオン・オフが選べて、作る枚数（1／5／10枚）が選べます。解答（大きく写した形を赤で示した答え図）と支援ヒントつきで、シートごとに照合番号が付きます。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#mawashite-utsusou">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/mawashite-utsusou.png" alt="回転の点描写「まわして うつそう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">まわして うつそう（図形・空間／自動生成）</span>
-        <span class="desc">左の見本（点と点を結んだ形）を、まんなかの矢印の向きに90度回して、右の点のところへ写す、回転の点描写プリントです。1枚に2問入りで、段階は、かんたん（3×3・みぎまわり）→ふつう（4×4・みぎまわり）→ちょっと むずかしい（4×4・ひだりまわり）の3段階、形は自己交差しない閉じた折れ線で、作るたびにランダムに変わります。回しても同じに見える対称な形は出ません。「はじめの1本だけ手がかり」（回したあとの最初の線だけ薄い赤の点線で表示し、印刷にも入ります）のオン・オフが選べて、作る枚数（1／5／10枚）が選べます。解答（回した形を赤で示した答え図）と支援ヒントつきで、シートごとに照合番号が付きます。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/mawashite-utsusou.png" alt="回転の点描写「まわして うつそう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">まわして うつそう（図形・空間／自動生成）</span>
+      <span class="desc">左の見本（点と点を結んだ形）を、まんなかの矢印の向きに90度回して、右の点のところへ写す、回転の点描写プリントです。1枚に2問入りで、段階は、かんたん（3×3・みぎまわり）→ふつう（4×4・みぎまわり）→ちょっと むずかしい（4×4・ひだりまわり）の3段階、形は自己交差しない閉じた折れ線で、作るたびにランダムに変わります。回しても同じに見える対称な形は出ません。「はじめの1本だけ手がかり」（回したあとの最初の線だけ薄い赤の点線で表示し、印刷にも入ります）のオン・オフが選べて、作る枚数（1／5／10枚）が選べます。解答（回した形を赤で示した答え図）と支援ヒントつきで、シートごとに照合番号が付きます。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#uekara-miruto">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/uekara-miruto.png" alt="立体の見え方「うえから みると？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">うえから みると？（図形・空間／自動生成）</span>
-        <span class="desc">左の積み木（3×3の台の上に4〜6か所、辺でつながる形）を真上から見た形を、右の3×3マスに写す、立体のプリントです。1枚に2問入りで、段階は、かんたん（高さ1・ある所を塗る）→ふつう（高さ1〜2・塗るだけ）→ちょっと むずかしい（高さ1〜3・高さの数字を書く）の3段階、形は作るたびにランダムに変わります。左の図と右のマスの両方に「まえ ▲」の目印が付き、手前の高い積み木に隠れて有無が分からないマスは出ません。「さいしょの1マスだけ手がかり」（最初の1マス分だけ薄く表示し、印刷にも入ります）のオン・オフが選べて、作る枚数（1／5／10枚）が選べます。解答（真上から見た形を赤で示した答え図）と支援ヒントつきで、シートごとに照合番号が付きます。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/uekara-miruto.png" alt="立体の見え方「うえから みると？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">うえから みると？（図形・空間／自動生成）</span>
+      <span class="desc">左の積み木（3×3の台の上に4〜6か所、辺でつながる形）を真上から見た形を、右の3×3マスに写す、立体のプリントです。1枚に2問入りで、段階は、かんたん（高さ1・ある所を塗る）→ふつう（高さ1〜2・塗るだけ）→ちょっと むずかしい（高さ1〜3・高さの数字を書く）の3段階、形は作るたびにランダムに変わります。左の図と右のマスの両方に「まえ ▲」の目印が付き、手前の高い積み木に隠れて有無が分からないマスは出ません。「さいしょの1マスだけ手がかり」（最初の1マス分だけ薄く表示し、印刷にも入ります）のオン・オフが選べて、作る枚数（1／5／10枚）が選べます。解答（真上から見た形を赤で示した答え図）と支援ヒントつきで、シートごとに照合番号が付きます。</span>
+      <span class="state">利用できます</span>
       </a>
-      <div class="mat-sub">形・向き</div>
+    </div>
+    <h4 class="mat-sub">形・向き</h4>
+    <div class="mat-list">
       <a class="mat-row" href="#machigai">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/onaji-ni-natteru.png" alt="間違い探し「おなじに なっているかな？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">間違い探し「おなじに なっているかな？」（図形・空間／自動生成）</span>
-        <span class="desc">左のみほん（点と線の図形）と右のうつしを見比べて、おなじか ちがうかに丸をつけるプリントです。描かずに取り組めます。1枚に4問（おなじ2問・ちがう2問、順番はランダム）で、「ちがう」問題の違いは線1本だけ（追加・削除・移動のどれか1か所）です。3×3・たてよこ 2〜3本→3×3・たてよこ 3〜4本→3×3・ななめ入り→4×4・たてよこななめ→4×4・ながい線入り、の5段階で、図形は作るたびにランダムに変わり、シートの中で重なることはありません。作る枚数（1／5／10枚）が選べて、解答（ちがう線を赤で表示）と支援ヒントつきです。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/onaji-ni-natteru.png" alt="間違い探し「おなじに なっているかな？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">間違い探し「おなじに なっているかな？」（図形・空間／自動生成）</span>
+      <span class="desc">左のみほん（点と線の図形）と右のうつしを見比べて、おなじか ちがうかに丸をつけるプリントです。描かずに取り組めます。1枚に4問（おなじ2問・ちがう2問、順番はランダム）で、「ちがう」問題の違いは線1本だけ（追加・削除・移動のどれか1か所）です。3×3・たてよこ 2〜3本→3×3・たてよこ 3〜4本→3×3・ななめ入り→4×4・たてよこななめ→4×4・ながい線入り、の5段階で、図形は作るたびにランダムに変わり、シートの中で重なることはありません。作る枚数（1／5／10枚）が選べて、解答（ちがう線を赤で表示）と支援ヒントつきです。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#shapes">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/onaji-mono-sagashi.png" alt="同じもの探しプリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">同じもの探し「おなじ かたちを さがそう」（図形・空間／自動生成）</span>
-        <span class="desc">見本とまったく同じものを、たくさんの中から見つけてまるで囲むプリントです。形だけ→色がいろいろでも形だけ→形と色→形・色・大きさ→形・色・大きさ・向き、の5段階で、図形の並びは作るたびにランダムに変わります。問題数（2／4／6問）と作る枚数が選べて、解答と支援ヒントつきです。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/onaji-mono-sagashi.png" alt="同じもの探しプリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">同じもの探し「おなじ かたちを さがそう」（図形・空間／自動生成）</span>
+      <span class="desc">見本とまったく同じものを、たくさんの中から見つけてまるで囲むプリントです。形だけ→色がいろいろでも形だけ→形と色→形・色・大きさ→形・色・大きさ・向き、の5段階で、図形の並びは作るたびにランダムに変わります。問題数（2／4／6問）と作る枚数が選べて、解答と支援ヒントつきです。</span>
+      <span class="state">利用できます</span>
       </a>
-      <div class="mat-field">見て・探して・考える<span class="side-count">（11）</span></div>
+    </div>
+    <h3 class="mat-field">見て・探して・考える<span class="mat-count">（11）</span></h3>
+    <h4 class="mat-sub">見て・探して・数える</h4>
+    <div class="mat-list">
       <a class="mat-row" href="#matome">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/mite-matome.png" alt="「まとめよう」（見て・探して・数える）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">まとめよう（見て・探して・数える／自動生成）</span>
-        <span class="desc">星を決まった数ずつ丸で囲んで、まとまりの数（組数）と全部の数を書くプリントです。A入門＝星10個を2個ずつ、B基本＝星20個を5個ずつ、C挑戦＝星33個を5個ずつ（あまり3）、の3段階で、組の大きさ（2・3・5・10個ずつ）、基準数（10・20・30・60・80）、あまりの有無も選べます。星の配置は作るたびにランダムに変わります。作る枚数（1／5／10枚）が選べて、解答（囲み例と組数・総数・あまり）つきです。問題ごとに照合番号が付きます。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/mite-matome.png" alt="「まとめよう」（見て・探して・考える）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">まとめよう（見て・探して・考える／自動生成）</span>
+      <span class="desc">星を決まった数ずつ丸で囲んで、まとまりの数（組数）と全部の数を書くプリントです。A入門＝星10個を2個ずつ、B基本＝星20個を5個ずつ、C挑戦＝星33個を5個ずつ（あまり3）、の3段階で、組の大きさ（2・3・5・10個ずつ）、基準数（10・20・30・60・80）、あまりの有無も選べます。星の配置は作るたびにランダムに変わります。作る枚数（1／5／10枚）が選べて、解答（囲み例と組数・総数・あまり）つきです。問題ごとに照合番号が付きます。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#sagasou">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/mite-sagasou.png" alt="「さがそう」（見て・探して・数える）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">さがそう（見て・探して・数える／自動生成）</span>
-        <span class="desc">見本と同じ形を全部見つけて丸で囲むプリントです。A入門＝4列×4行・丸と四角、B基本＝5列×6行・三角を追加、C挑戦＝7列×8行・星も追加、の3段階で、形の並びと見本は作るたびにランダムに変わります。作る枚数（1／5／10枚）が選べて、解答（対象を全部囲んで個数を表示）つきです。問題ごとに照合番号が付きます。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/mite-sagasou.png" alt="「さがそう」（見て・探して・考える）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">さがそう（見て・探して・考える／自動生成）</span>
+      <span class="desc">見本と同じ形を全部見つけて丸で囲むプリントです。A入門＝4列×4行・丸と四角、B基本＝5列×6行・三角を追加、C挑戦＝7列×8行・星も追加、の3段階で、形の並びと見本は作るたびにランダムに変わります。作る枚数（1／5／10枚）が選べて、解答（対象を全部囲んで個数を表示）つきです。問題ごとに照合番号が付きます。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#miwake">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/mite-miwake.png" alt="「みわけよう」（見て・探して・数える）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">みわけよう（見て・探して・数える／自動生成）</span>
-        <span class="desc">見本と同じ向きの矢印を全部見つけて丸で囲むプリントです。A入門＝左右2方向、B基本＝上下左右4方向、C挑戦＝斜めも含む8方向、の3段階で、格子の大きさは「さがそう」と同じです。矢印の並びと見本の向きは作るたびにランダムに変わります。作る枚数（1／5／10枚）が選べて、解答（対象を全部囲んで個数を表示）つきです。問題ごとに照合番号が付きます。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/mite-miwake.png" alt="「みわけよう」（見て・探して・考える）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">みわけよう（見て・探して・考える／自動生成）</span>
+      <span class="desc">見本と同じ向きの矢印を全部見つけて丸で囲むプリントです。A入門＝左右2方向、B基本＝上下左右4方向、C挑戦＝斜めも含む8方向、の3段階で、格子の大きさは「さがそう」と同じです。矢印の並びと見本の向きは作るたびにランダムに変わります。作る枚数（1／5／10枚）が選べて、解答（対象を全部囲んで個数を表示）つきです。問題ごとに照合番号が付きます。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#kazoe">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/mite-kazoe.png" alt="「かぞえよう」（見て・探して・数える）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">かぞえよう（見て・探して・数える／自動生成）</span>
-        <span class="desc">格子に並んだ形を、形ごとに数えて下の枠に数を書くプリントです。A入門＝丸・四角で4列×4行（合計16）、B基本＝三角を追加して5列×6行（合計30）、C挑戦＝星も追加して7列×8行（合計56）、の3段階で、形の並びは作るたびにランダムに変わります。作る枚数（1／5／10枚）が選べて、解答（種類別の個数）つきです。問題ごとに照合番号が付きます。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/mite-kazoe.png" alt="「かぞえよう」（見て・探して・考える）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">かぞえよう（見て・探して・考える／自動生成）</span>
+      <span class="desc">格子に並んだ形を、形ごとに数えて下の枠に数を書くプリントです。A入門＝丸・四角で4列×4行（合計16）、B基本＝三角を追加して5列×6行（合計30）、C挑戦＝星も追加して7列×8行（合計56）、の3段階で、形の並びは作るたびにランダムに変わります。作る枚数（1／5／10枚）が選べて、解答（種類別の個数）つきです。問題ごとに照合番号が付きます。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#oboe">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/mite-oboe.png" alt="「おぼえよう」（見て・探して・数える）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">おぼえよう（見て・探して・数える／自動生成）</span>
-        <span class="desc">黒丸の場所を覚えて、見本を折って隠してから、下の空の格子に同じ場所へ丸を描くプリントです。A入門＝3×3に黒丸2個、B基本＝4×4に4個、C挑戦＝5×5に6個、の3段階で、丸の場所は作るたびにランダムに変わります。作る枚数（1／5／10枚）が選べて、解答（見本と同じ場所に丸を置いた図）つきです。問題ごとに照合番号が付きます。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/mite-oboe.png" alt="「おぼえよう」（見て・探して・考える）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">おぼえよう（見て・探して・考える／自動生成）</span>
+      <span class="desc">黒丸の場所を覚えて、見本を折って隠してから、下の空の格子に同じ場所へ丸を描くプリントです。A入門＝3×3に黒丸2個、B基本＝4×4に4個、C挑戦＝5×5に6個、の3段階で、丸の場所は作るたびにランダムに変わります。作る枚数（1／5／10枚）が選べて、解答（見本と同じ場所に丸を置いた図）つきです。問題ごとに照合番号が付きます。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#tadoru">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/mite-tadorou.png" alt="「たどろう」（見て・探して・数える）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">たどろう（見て・探して・数える／自動生成）</span>
-        <span class="desc">番号の付いた点を、1から順に線で結ぶプリント（数字の点つなぎ）です。A入門＝3列×2行で6点、B基本＝3列×4行で12点、C挑戦＝4列×5行で20点、の3段階で、番号は行ごとに左右交互に進む順に付き、点の位置は少しずつずれます。作る枚数（1／5／10枚）が選べて、解答（点を順に結んだ線）つきです。問題ごとに照合番号が付きます。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/mite-tadorou.png" alt="「たどろう」（見て・探して・考える）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">たどろう（見て・探して・考える／自動生成）</span>
+      <span class="desc">番号の付いた点を、1から順に線で結ぶプリント（数字の点つなぎ）です。A入門＝3列×2行で6点、B基本＝3列×4行で12点、C挑戦＝4列×5行で20点、の3段階で、番号は行ごとに左右交互に進む順に付き、点の位置は少しずつずれます。作る枚数（1／5／10枚）が選べて、解答（点を順に結んだ線）つきです。問題ごとに照合番号が付きます。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#utsusu">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/mite-utsusou.png" alt="「うつそう」（見て・探して・数える）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">うつそう（見て・探して・数える／自動生成）</span>
-        <span class="desc">左の見本を見て、右の空の格子に同じ場所へ形を描くプリントです。1枚に2問入りです。A入門＝3×3に丸3個、B基本＝4×4に丸・四角を計5個、C挑戦＝5×5に三角も加えて計8個、の3段階で、形の配置は作るたびにランダムに変わります。作る枚数（1／5／10枚）が選べて、解答（左の配置をそのまま右に描いた図）つきです。問題ごとに照合番号が付きます。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/mite-utsusou.png" alt="「うつそう」（見て・探して・考える）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">うつそう（見て・探して・考える／自動生成）</span>
+      <span class="desc">左の見本を見て、右の空の格子に同じ場所へ形を描くプリントです。1枚に2問入りです。A入門＝3×3に丸3個、B基本＝4×4に丸・四角を計5個、C挑戦＝5×5に三角も加えて計8個、の3段階で、形の配置は作るたびにランダムに変わります。作る枚数（1／5／10枚）が選べて、解答（左の配置をそのまま右に描いた図）つきです。問題ごとに照合番号が付きます。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#mawashi">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/mite-kurutto.png" alt="「くるっと まわして さがそう」（見て・探して・数える）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">くるっと まわして さがそう（見て・探して・数える／自動生成）</span>
-        <span class="desc">左の見本（マスを辺でつないだ形）を裏返さずに頭の中で回して、選択肢のうちどれとぴったり重なるかを探し、番号に丸をつけるプリントです。1枚に3問入りで、下には見本を原寸で切り取れる切り取り帯が付いています。A入門＝4マス・回転は左右90度だけ、B基本＝5マス・180度もあり選択肢に裏返した形が1つ、C挑戦＝6マス・Bと同じ条件、の3段階で、正解は必ず1つだけです。形と並びは作るたびにランダムに変わります。作る枚数（1／5／10枚）が選べて、解答（正解の番号と回し方）つきです。問題ごとに照合番号が付きます。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/mite-kurutto.png" alt="「くるっと まわして さがそう」（見て・探して・考える）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">くるっと まわして さがそう（見て・探して・考える／自動生成）</span>
+      <span class="desc">左の見本（マスを辺でつないだ形）を裏返さずに頭の中で回して、選択肢のうちどれとぴったり重なるかを探し、番号に丸をつけるプリントです。1枚に3問入りで、下には見本を原寸で切り取れる切り取り帯が付いています。A入門＝4マス・回転は左右90度だけ、B基本＝5マス・180度もあり選択肢に裏返した形が1つ、C挑戦＝6マス・Bと同じ条件、の3段階で、正解は必ず1つだけです。形と並びは作るたびにランダムに変わります。作る枚数（1／5／10枚）が選べて、解答（正解の番号と回し方）つきです。問題ごとに照合番号が付きます。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#sugu">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/sugu-migi-hidari.png" alt="「すぐ みぎ？ すぐ ひだり？」（見て・探して・数える）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">すぐ みぎ？ すぐ ひだり？（見て・探して・数える／位置・方向／自動生成）</span>
-        <span class="desc">4つの図形（まる・さんかく・しかく・ほし）の並びを見て、「○○の すぐ みぎ」「○○の すぐ ひだり」の図形に○をつけるプリントです。1枚は例題1問＋練習5問で、並びと問題は作るたびにランダムに変わり、1枚の中で同じ並びは繰り返しません。みぎとひだりの問題は1枚の中で3問と2問に分かれます。段階分けはなく、作る枚数（1／5／10枚）が選べて、行の両端の「ひだり・みぎ」の目印の表示も切り替えられます。解答（答えと「左から○番目」）と支援のヒントつきです。シートごとに照合番号が付きます。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/sugu-migi-hidari.png" alt="「すぐ みぎ？ すぐ ひだり？」（見て・探して・考える）プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">すぐ みぎ？ すぐ ひだり？（見て・探して・考える／位置・方向／自動生成）</span>
+      <span class="desc">4つの図形（まる・さんかく・しかく・ほし）の並びを見て、「○○の すぐ みぎ」「○○の すぐ ひだり」の図形に○をつけるプリントです。1枚は例題1問＋練習5問で、並びと問題は作るたびにランダムに変わり、1枚の中で同じ並びは繰り返しません。みぎとひだりの問題は1枚の中で3問と2問に分かれます。段階分けはなく、作る枚数（1／5／10枚）が選べて、行の両端の「ひだり・みぎ」の目印の表示も切り替えられます。解答（答えと「左から○番目」）と支援のヒントつきです。シートごとに照合番号が付きます。</span>
+      <span class="state">利用できます</span>
       </a>
+    </div>
+    <h4 class="mat-sub">仲間分け・記号探し</h4>
+    <div class="mat-list">
       <a class="mat-row" href="#nakama">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/nakama-wake.png" alt="仲間分け「なかまを さがそう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">仲間分け「なかまを さがそう」（仲間分け／自動生成）</span>
-        <span class="desc">見本と同じ仲間（どうぶつ・たべもの・のりもの・きるもの・ぶんぼうぐ）の絵を、たくさんの中から見つけてまるで囲むプリントです。仲間2つ・6マス→仲間2つ・8マス→仲間3つ・9マス→仲間4つ・12マス→名前なしの絵だけ・12マス、の5段階で、見本そのものは選択肢に出てきません。絵の並びは作るたびにランダムに変わります。問題数（2／4／6問）と作る枚数が選べて、解答と支援ヒントつきです。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/nakama-wake.png" alt="仲間分け「なかまを さがそう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">仲間分け「なかまを さがそう」（見て・探して・考える／自動生成）</span>
+      <span class="desc">見本と同じ仲間（どうぶつ・たべもの・のりもの・きるもの・ぶんぼうぐ）の絵を、たくさんの中から見つけてまるで囲むプリントです。仲間2つ・6マス→仲間2つ・8マス→仲間3つ・9マス→仲間4つ・12マス→名前なしの絵だけ・12マス、の5段階で、見本そのものは選択肢に出てきません。絵の並びは作るたびにランダムに変わります。問題数（2／4／6問）と作る枚数が選べて、解答と支援ヒントつきです。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#symbols">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/kigou-sagashi.png" alt="記号探し「きごうを さがそう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">記号探し「きごうを さがそう」（注意力／自動生成）</span>
-        <span class="desc">記号が格子状にたくさん並んだ中から、指定された記号を全部見つけてしるしをつけ、個数を数えるプリントです。記号4種・8列×6行→記号5種・10列×8行→記号6種・12列×10行→紛らわしい組み合わせ（△と▽、○と◎）・12列×10行→記号7種・12列×12行、の5段階で、さがす記号と並びは作るたびにランダムに変わります。時間の記録欄（まえの きろく／もくひょう／こんかい）つきで、作る枚数（1／3／5シート）が選べて、解答と支援ヒントつきです。記号は白黒の線画です。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/kigou-sagashi.png" alt="記号探し「きごうを さがそう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">記号探し「きごうを さがそう」（見て・探して・考える／自動生成）</span>
+      <span class="desc">記号が格子状にたくさん並んだ中から、指定された記号を全部見つけてしるしをつけ、個数を数えるプリントです。記号4種・8列×6行→記号5種・10列×8行→記号6種・12列×10行→紛らわしい組み合わせ（△と▽、○と◎）・12列×10行→記号7種・12列×12行、の5段階で、さがす記号と並びは作るたびにランダムに変わります。時間の記録欄（まえの きろく／もくひょう／こんかい）つきで、作る枚数（1／3／5シート）が選べて、解答と支援ヒントつきです。記号は白黒の線画です。</span>
+      <span class="state">利用できます</span>
       </a>
-      <div class="mat-field">生活<span class="side-count">（3）</span></div>
+    </div>
+    <h3 class="mat-field">生活<span class="mat-count">（4）</span></h3>
+    <div class="mat-list">
       <a class="mat-row" href="#plan">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/jikan-tsukaikata.png" alt="時間の使い方プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">でかける まえに、なにが できる？｜出発までの予定を立てよう（生活・自立／時間の使い方）</span>
-        <span class="desc">帰宅してから出発するまでの時間で、おやつ・しゅくだい・もちものの じゅんびに何分かかるか自分で見積もって、時間の帯を見ながら順番と時間を決め、好きなあそびの時間が取れるか考えるプリントです。帰宅時刻・出発時刻・目標のあそび時間（10分／20分／30分）を変えられ、シナリオ文と時間の帯が連動して変わります。支援者用ページ（ねらい・計画例2つ・確かめ方・声かけの例）つきです。帰宅ごご4じ・出発ごご5じ・あそび20ぷんの「決まった場面」のシートも選べます。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/jikan-tsukaikata.png" alt="時間の使い方プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">でかける まえに、なにが できる？｜出発までの予定を立てよう（生活／時間の使い方）</span>
+      <span class="desc">帰宅してから出発するまでの時間で、おやつ・しゅくだい・もちものの じゅんびに何分かかるか自分で見積もって、時間の帯を見ながら順番と時間を決め、好きなあそびの時間が取れるか考えるプリントです。帰宅時刻・出発時刻・目標のあそび時間（10分／20分／30分）を変えられ、シナリオ文と時間の帯が連動して変わります。支援者用ページ（ねらい・計画例2つ・確かめ方・声かけの例）つきです。帰宅ごご4じ・出発ごご5じ・あそび20ぷんの「決まった場面」のシートも選べます。</span>
+      <span class="state">利用できます</span>
+      </a>
+      <a class="mat-row" href="#kaeru-kana">
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/kaeru-kana.png" alt="買い物の判断「これ、かえるかな？」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">これ、かえるかな？｜値段と所持金を比べて買えるか判断する（生活／自動生成）</span>
+      <span class="desc">「もっている おかね」と品物の値段を比べて、○かえる／×かえない の2択で答える、買い物の導入プリントです。品物は品名と値札だけを示します。例題1問＋練習5問で、同額（ちょうど払える）の問題が毎回1問入り、○3問・×2問のバランスです。段階は、所持金100円固定→所持金が変わる→硬貨の絵を合計して判定→品物2つの合計と比べる、の4段階で、開くたびに品物と値段が変わります。支援者用ページ（答えと理由・支援の工夫）つきです。</span>
+      <span class="state">利用できます</span>
       </a>
       <a class="mat-row" href="#shop">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/okane-tsukaikata.png" alt="お金の使い方プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">かいものの あとに、いくら のこす？｜バス代を残す買い物（生活／お金の使い方）</span>
-        <span class="desc">800円を持って買い物をし、あとで乗るバス代200円を残しながら、食べもの・飲み物・おやつを選ぶプリントです。あとで使うお金を残しながら、何を買うか考えます。画面では品物をタップすると、使ったお金と残ったお金、バス代が残ったかどうかが自動で表示されます。選んだ理由は、しるしをつけたり口で伝えたりできます。A4縦・支援者用解答（全8通りの組み合わせ表と声かけの例）つきです。</span>
-        <span class="state">利用できます</span>
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/okane-tsukaikata.png" alt="お金の使い方プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">かいものの あとに、いくら のこす？｜バス代を残す買い物（生活／お金の使い方）</span>
+      <span class="desc">800円を持って買い物をし、あとで乗るバス代200円を残しながら、食べもの・飲み物・おやつを選ぶプリントです。あとで使うお金を残しながら、何を買うか考えます。画面では品物をタップすると、使ったお金と残ったお金、バス代が残ったかどうかが自動で表示されます。選んだ理由は、しるしをつけたり口で伝えたりできます。A4縦・支援者用解答（全8通りの組み合わせ表と声かけの例）つきです。</span>
+      <span class="state">利用できます</span>
       </a>
-            <a class="mat-row" href="#bus-jikoku">
-        <span class="mat-thumbs"><img class="mat-thumb" src="/images/bus-jikoku.png" alt="バスの時刻表「バスの じこくひょうを よもう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
-        <span class="name">バスの じこくひょうを よもう（生活・自立／自動生成）</span>
-        <span class="desc">架空のバス時刻表（4便・出発と到着の2列）を見て、指定されたバスの出発・到着時刻を答えるプリントです。時刻の計算は求めず、表を読む練習だけに絞っています。例題1問＋練習5問で、開くたびに時刻表の時刻と聞く場所が変わります。支援者用ページ（答えと支援の工夫）つきです。</span>
-        <span class="state">利用できます</span>
+      <a class="mat-row" href="#bus-jikoku">
+      <span class="mat-thumbs"><img class="mat-thumb" src="/images/bus-jikoku.png" alt="バスの時刻表「バスの じこくひょうを よもう」プリントの見本｜こつこつ療育プリント" loading="lazy" width="88" height="124"></span>
+      <span class="name">バスの じこくひょうを よもう（生活／自動生成）</span>
+      <span class="desc">架空のバス時刻表（4便・出発と到着の2列）を見て、指定されたバスの出発・到着時刻を答えるプリントです。時刻の計算は求めず、表を読む練習だけに絞っています。例題1問＋練習5問で、開くたびに時刻表の時刻と聞く場所が変わります。支援者用ページ（答えと支援の工夫）つきです。</span>
+      <span class="state">利用できます</span>
       </a>
+    </div>
+    <h3 class="mat-field">準備中</h3>
+    <div class="mat-list">
       <div class="mat-row">
-        <span class="name">ことば・読み書き（そのほか）</span>
-        <span class="desc">ひらがな、カタカナ、ことば集めなど。</span>
-        <span class="state soon">準備中</span>
+      <span class="name">ことば・読み書き（そのほか）</span>
+      <span class="desc">ひらがな、カタカナ、ことば集めなど。</span>
+      <span class="state soon">準備中</span>
       </div>
       <div class="mat-row">
-        <span class="name">数と量の基礎（そのほか）</span>
-        <span class="desc">比べる、数の順番など。数を数える練習と、時計の読み方、お金の練習は上の各プリントから使えます。</span>
-        <span class="state soon">準備中</span>
+      <span class="name">数と量の基礎（そのほか）</span>
+      <span class="desc">比べる、数の順番など。数を数える練習と、時計の読み方、お金の練習は上の各プリントから使えます。</span>
+      <span class="state soon">準備中</span>
       </div>
       <div class="mat-row">
-        <span class="name">生活（そのほか）</span>
-        <span class="desc">手順表、持ち物チェック、身支度など。時間の使い方は上の「出発までの予定を立てよう」から、お金の数え方・計算は上の「お金の数え方・計算」から、お金の使い方は上の「かいものの あとに、いくら のこす？」から使えます。</span>
-        <span class="state soon">準備中</span>
+      <span class="name">生活（そのほか）</span>
+      <span class="desc">手順表、持ち物チェック、身支度など。時間の使い方は上の「出発までの予定を立てよう」から、お金の数え方・計算は上の「お金の数え方・計算」から、お金の使い方は上の「かいものの あとに、いくら のこす？」から使えます。</span>
+      <span class="state soon">準備中</span>
       </div>
       <div class="mat-row">
-        <span class="name">コミュニケーション</span>
-        <span class="desc">気持ちカード、選択肢カードなど。</span>
-        <span class="state soon">準備中</span>
+      <span class="name">コミュニケーション</span>
+      <span class="desc">気持ちカード、選択肢カードなど。</span>
+      <span class="state soon">準備中</span>
       </div>
       <div class="mat-row">
-        <span class="name">視覚支援・予定</span>
-        <span class="desc">スケジュール表、見通しボードなど。</span>
-        <span class="state soon">準備中</span>
+      <span class="name">視覚支援・予定</span>
+      <span class="desc">スケジュール表、見通しボードなど。</span>
+      <span class="state soon">準備中</span>
       </div>
     </div>
   </section>
@@ -4977,8 +5171,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
       <summary>「みほんの つづきを かこう」とは、どんなプリントですか。</summary>
       <p>左に完成した見本、右にはその図形の一部だけが描かれていて、見本と同じになるように足りない線を描き足すプリントです。段階は、横線が1本足りない→縦線が1本足りない→斜め線が1本足りない→2本足りない→3本足りない→半分程度が足りない→最初の1本だけ描かれている、の7段階のスモールステップです。土台の図形は線4〜7本（縦・横と隣の点への斜めのみ、交わりなし）で、図形と足りない線の場所は作るたびにランダムに変わります。すでに描かれている線が手がかりになるので、点の位置を写す課題から、図形全体を写す「せんを うつそう」への橋渡しになります。目盛り数字・補助線・特大印刷（1枚に1問）・確認用チェック欄も選べます。問題数は4／8／12問（1枚4問）、作る枚数も選べて、解答つきです。解答では描き足す線を赤で示し、完成図と支援のヒント（声かけ例）のページも付きます。教材一覧の「みほんの つづきを かこう」から開けます。プリント用紙には段階名も学年も印刷されません。</p>
     </details>
-<details>
-          <details>
+    <details>
       <summary>間違い探し「おなじに なっているかな？」とは、どんなプリントですか。</summary>
       <p>左のみほん（点と線の図形）と右のうつしを見比べて、おなじか ちがうかに丸をつける、間違い探しのプリントです。描かずに取り組めるので、書くことが難しい子でも、見る力をそのまま練習できます。1枚に4問入りで、「おなじ」が2問・「ちがう」が2問（順番は作るたびにランダム）です。「ちがう」問題の違いは線1本だけ（線の追加・削除・移動のどれか1か所のみ）で、違いが複数になったり、重なって見えなくなったりしない作りです。段階は、3×3・たてよこ 2〜3本→3×3・たてよこ 3〜4本→3×3・ななめ入り 3〜4本→4×4・たてよこななめ 4〜6本→4×4・ながい線入り 5〜7本、の5段階のスモールステップで、図形は作るたびにランダムに変わり、シートの中の4問で図形が重なることはありません。作る枚数（1／5／10枚）が選べて、解答つきです。解答では各問の正解（おなじ／ちがう）を示し、「ちがう」問題では違っている線を赤で示します（消えた線・動く前の線は赤い点線）。見比べの声かけ例を載せた支援のヒントのページも付きます。教材一覧の「間違い探し『おなじに なっているかな？』」から開けます。プリント用紙には段階名も学年も印刷されません。</p>
     </details>
@@ -5001,10 +5194,10 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     <details>
       <summary>「まわして うつそう」とは、どんなプリントですか。</summary>
       <p>左の見本（点と点を結んだ形）を、まんなかの矢印の向きに90度回して、右の点のところへ写す、回転の点描写プリントです。1枚に2問入りです。段階は、かんたん（3×3・みぎまわり）→ふつう（4×4・みぎまわり）→ちょっと むずかしい（4×4・ひだりまわり）の3段階で、形は自己交差しない閉じた折れ線で、作るたびにランダムに変わります。回しても同じに見える対称な形や、みぎまわりとひだりまわりで答えが同じになる形は出ません。1枚の2問で、回すと重なる形同士が出ることもありません。「はじめの1本だけ手がかり」をオンにすると、右側に回したあとの最初の線だけ薄い赤の点線で出て、印刷にもそのまま入ります（標準はオフ）。作る枚数（1／5／10枚）が選べて、解答つきです。解答には、回した形を赤で示した答え図（回す向きと辺の本数つき）と、取り組み方・声かけ例を載せた支援のヒントのページが付きます。教材一覧の「まわして うつそう」から開けます。プリント用紙には段階名も学年も印刷されません（回す向きの矢印と「みぎまわり／ひだりまわり」は課題の指示として印刷されます）。</p>
+    </details>
     <details>
       <summary>「うえから みると？」とは、どんなプリントですか。</summary>
       <p>左の積み木（3×3の台の上に4〜6か所、辺でつながる形）を真上から見た形を、右の3×3マスに写す、立体のプリントです。1枚に2問入りです。段階は、かんたん（高さ1・ある所を塗る）→ふつう（高さ1〜2・塗るだけ）→ちょっと むずかしい（高さ1〜3・高さの数字を書く）の3段階で、形は作るたびにランダムに変わります。1枚の2問で同じ形が出ることはありません。左の図と右のマスの両方に「まえ ▲」の目印が付き、手前の高い積み木に隠れて有無が分からないマスは出ません。「さいしょの1マスだけ手がかり」をオンにすると、右のマスに最初の1マス分だけ薄く出て、印刷にもそのまま入ります（標準はオフ）。作る枚数（1／5／10枚）が選べて、解答つきです。解答には、真上から見た形を赤で示した答え図（何か所・積み木全部で何個か付き）と、取り組み方・声かけ例を載せた支援のヒントのページが付きます。教材一覧の「うえから みると？」から開けます。プリント用紙には段階名も学年も印刷されません（「うえから みると」と「ぬろう／かずを かこう」の指示、「まえ」の目印は課題の指示として印刷されます）。</p>
-    </details>
     </details>
     <details>
       <summary>短文読解「だれが わたす？」とは、どんなプリントですか。</summary>
@@ -5029,6 +5222,10 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     <details>
       <summary>「バスの じこくひょうを よもう」とは、どんなプリントですか。</summary>
       <p>架空のバス時刻表（4便分、出発「こうえんを でる」と到着「えきに つく」の2列）を見て、指定されたバスの出発・到着時刻を書く、生活・自立のプリントです。例題1問＋練習5問で、時刻は5分刻みです。時刻の計算（待ち時間や乗車時間）は求めず、行と列が交わるマスを探して表を読む練習だけに絞っています。開くたびに、時刻表の時刻と聞く場所が変わります。支援者用ページには、答え一覧と、取り組み方・支援の工夫が付きます。子ども用と支援者用は、同じ照合番号（ばんごう）で対になります。教材一覧の「バスの じこくひょうを よもう」から開けます。プリント用紙には学年も段階名も印刷されません。</p>
+    </details>
+    <details>
+      <summary>「これ、かえるかな？」とは、どんなプリントですか。</summary>
+      <p>「もっている おかね」と品物の値段を比べて、○かえる／×かえない の2択で答える、生活・自立のプリントです。品物はイラストなしで、品名と値札だけを示します。例題1問＋練習5問で、同額（ちょうど払える）の問題が毎回1問入り、○3問・×2問のバランスになっています。段階は、所持金100円固定→所持金が50円・100円・200円・300円に変わる→硬貨の絵（100円玉・50円玉・10円玉）を合計してから判定する→品物2つの合計と比べる、の4段階です。おつりの計算や硬貨の組み合わせ作りは扱わず、「お金が足りるかどうか」の判断に絞っています。開くたびに品物と値段が変わり、支援者用ページには答えと理由が付きます。教材一覧の「これ、かえるかな？」から開けます。プリント用紙には学年も段階名も印刷されません。</p>
     </details>
     <details>
       <summary>「見て・探して・数える」とは、どんなプリントですか。</summary>
@@ -5150,6 +5347,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
         <li><a href="#mawashite-utsusou">まわして うつそう（回転の点描写）</a></li>
         <li><a href="#uekara-miruto">うえから みると？（立体・積み木）</a></li>
         <li><a href="#plan">時間の使い方（出発までの予定）</a></li>
+        <li><a href="#kaeru-kana">これ、かえるかな？（買い物の判断）</a></li>
         <li><a href="#shop">お金の使い方（バス代を残す買い物）</a></li>
         <li><a href="#bus-jikoku">バスの じこくひょうを よもう</a></li>
         <li><a href="#faq">よくある質問</a></li>
@@ -5677,13 +5875,14 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     ".sg-sheet{justify-content:flex-start}.sg-main{flex:1;display:flex;flex-direction:column;min-height:0}.sg-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}.sg-qs{flex:1;display:flex;flex-direction:column;min-height:0}.sg-q{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;border-bottom:2px dashed #cfd4da;padding:1.2% 0;min-height:0;min-width:0}.sg-q:last-child{border-bottom:0}.sg-qtext{font-weight:900;color:#111;line-height:1.5;letter-spacing:.03em;margin:0 0 1%;font-size:clamp(1.05rem,4.4cqw,1.65rem)}.sg-qtext .sg-qnum{display:inline-block;min-width:1.7em;color:#666}.sg-qtext .dir-migi{color:#1565c0}.sg-qtext .dir-hidari{color:#6a1b9a}.sg-row{display:flex;align-items:center;gap:6px}.sg-end-label{display:none;flex:0 0 2.9em;text-align:center;font-size:clamp(.78rem,3cqw,1rem);font-weight:700;color:#78909c;white-space:nowrap}.sg-sheet.show-ends .sg-end-label{display:block}.sg-cells{flex:1;display:grid;grid-template-columns:repeat(4,1fr);position:relative}.sg-cell{display:flex;justify-content:center;align-items:center;padding:4px 0;position:relative}.sg-shape{width:clamp(44px,11.5cqw,66px);height:auto;display:block}.sg-shape .ln{fill:#fff;stroke:#263238;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}.sg-cell.hint::after,.sg-sheet.show-ans .sg-cell.ans::after,.sg-sheet.sg-anssheet .sg-cell.ans::after{content:'';position:absolute;left:50%;top:50%;width:clamp(56px,14.5cqw,84px);height:clamp(56px,14.5cqw,84px);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}.sg-cell.hint::after{border:4px solid rgba(216,67,21,.45)}.sg-sheet.show-ans .sg-cell.ans::after,.sg-sheet.sg-anssheet .sg-cell.ans::after{border:4px solid #c62828}.sg-arrow{position:absolute;left:0;top:-8px;width:100%;height:26px;pointer-events:none;overflow:visible}@media screen and (max-width:600px){.sg-sheet{aspect-ratio:auto}.sg-q{flex:none}}",
     ".okz-sheet{justify-content:flex-start}.okz-brand{font-size:clamp(.8rem,3cqw,.95rem);color:#455a64;letter-spacing:.15em;font-weight:700;margin-bottom:1%}.okz-main{flex:1;display:flex;flex-direction:column;min-height:0}.okz-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(1rem,4cqw,1.45rem)}.okz-example{background:#f4f4f4;border:1.5px solid #b0bec5;border-radius:8px;padding:1.2% 2%;margin:0 0 1%}.okz-ex-lbl{font-weight:900;color:#111;font-size:clamp(.85rem,3.2cqw,1.05rem);margin-bottom:.5%}.okz-qs{flex:1;display:flex;flex-direction:column;min-height:0}.okz-q{flex:1 1 0;display:flex;align-items:center;gap:3%;border-bottom:2px dashed #cfd4da;padding:1% 0;min-height:0;min-width:0}.okz-q:last-child{border-bottom:0}.okz-qno{flex:none;min-width:1.8em;font-weight:900;color:#666;font-size:clamp(.95rem,3.8cqw,1.35rem);text-align:center}.okz-nums{flex:1;display:grid;gap:2.5%;min-width:0}.okz-nums.n3{grid-template-columns:repeat(3,1fr)}.okz-nums.n4{grid-template-columns:repeat(4,1fr)}.okz-cell{display:flex;justify-content:center;align-items:center;position:relative;padding:1% 0}.okz-num{display:flex;justify-content:center;align-items:center;width:clamp(52px,13.5cqw,76px);height:clamp(52px,13.5cqw,76px);border:3px solid #263238;border-radius:12px;font-size:clamp(1.6rem,6.8cqw,2.4rem);font-weight:900;background:#fff;color:#111;line-height:1}.okz-nums.n4 .okz-num{width:clamp(44px,11.5cqw,64px);height:clamp(44px,11.5cqw,64px);font-size:clamp(1.35rem,5.8cqw,2rem)}.okz-cell.hint::after,.okz-sheet.show-ans .okz-cell.ans::after,.okz-sheet.okz-anssheet .okz-cell.ans::after{content:'';position:absolute;left:50%;top:50%;width:clamp(64px,16.5cqw,92px);height:clamp(64px,16.5cqw,92px);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}.okz-nums.n4 .okz-cell.hint::after,.okz-nums.n4 .okz-cell.ans::after{width:clamp(54px,14cqw,78px);height:clamp(54px,14cqw,78px)}.okz-cell.hint::after{border:4px solid rgba(216,67,21,.45)}.okz-sheet.show-ans .okz-cell.ans::after,.okz-sheet.okz-anssheet .okz-cell.ans::after{border:4px solid #c62828}@media screen and (max-width:600px){.okz-sheet{aspect-ratio:auto}.okz-q{flex:none}}",
     ".bj-sheet{justify-content:flex-start}.bj-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}.bj-brand{font-size:clamp(.8rem,3cqw,.95rem);color:#455a64;letter-spacing:.15em;font-weight:700}.bj-name{font-size:clamp(.85rem,3.2cqw,1rem);white-space:nowrap;color:#111}.bj-name span{display:inline-block;width:9em;border-bottom:2px solid #90a4ae;height:1.2em;vertical-align:bottom}.bj-title{font-weight:900;color:#111;font-size:clamp(1.3rem,5.4cqw,1.9rem);margin:1% 0 .5%;padding-bottom:1.2%;border-bottom:2.5px solid #263238;line-height:1.3}.bj-inst{font-size:clamp(.95rem,3.6cqw,1.2rem);margin:1% 0 .5%;line-height:1.7;color:#111;font-weight:700}.bj-tt-lbl{text-align:right;font-size:clamp(.75rem,2.8cqw,.9rem);color:#455a64;margin:1.5% 0 .8%}table.bj-tt{width:100%;border-collapse:collapse;margin:0 0 1%}table.bj-tt th,table.bj-tt td{border:1.6px solid #37474f;padding:1.6% 1%;text-align:center;color:#111}table.bj-tt thead th{background:#eceff1;font-size:clamp(.9rem,3.4cqw,1.15rem);font-weight:900}table.bj-tt tbody th{font-size:clamp(.9rem,3.4cqw,1.15rem);font-weight:900;width:18%}table.bj-tt td{font-size:clamp(1.1rem,4.4cqw,1.5rem);font-weight:900;width:41%}.bj-example{background:#f4f4f4;border:1.5px solid #b0bec5;border-radius:8px;padding:1.8% 2.4% 2%;margin:2% 0 .5%}.bj-ex-lbl{font-size:clamp(.8rem,3cqw,.95rem);font-weight:900;margin-bottom:.6%;color:#111}.bj-ex-q{font-size:clamp(.95rem,3.6cqw,1.2rem);line-height:1.7;color:#111}.bj-ex-a{font-size:clamp(.95rem,3.6cqw,1.2rem);margin-top:.4%;color:#111}.bj-q{padding:1.8% .4% 1.6%;border-bottom:1.6px solid #b0bec5}.bj-q:last-of-type{border-bottom:0}.bj-qrow{display:flex;align-items:baseline;gap:3%}.bj-qnum{flex:0 0 1.4em;font-size:clamp(1rem,3.8cqw,1.3rem);font-weight:900;color:#111}.bj-qtext{font-size:clamp(.98rem,3.7cqw,1.25rem);line-height:1.6;color:#111}.bj-aline{display:flex;justify-content:flex-end;align-items:flex-end;gap:2.5%;margin-top:.8%}.bj-aline .bj-ak{font-size:clamp(.85rem,3.2cqw,1.05rem);padding-bottom:2px;color:#111}.bj-aline .bj-aval{font-size:clamp(1.05rem,4cqw,1.35rem);font-weight:900;color:#c62828;min-width:3.2em;text-align:center;display:none}.bj-aline .bj-wline{display:inline-block;width:32%;border-bottom:2px solid #37474f;height:1.25em}.bj-guide{justify-content:flex-start}.bj-g-brand{font-size:clamp(.72rem,2.7cqw,.85rem);color:#455a64;margin-bottom:.4%}.bj-g-title{font-weight:900;color:#111;font-size:clamp(1.05rem,4.2cqw,1.45rem);padding-bottom:1.2%;border-bottom:2.5px solid #263238;line-height:1.3}.bj-g-code{color:#607d8b;font-size:clamp(.78rem,3cqw,.95rem);margin:1.2% 0}.bj-guide h3{font-size:clamp(.92rem,3.5cqw,1.15rem);margin:2.4% 0 1%;color:#111;font-weight:900}.bj-guide p,.bj-guide li{line-height:1.8;font-size:clamp(.85rem,3.3cqw,1.05rem);color:#111}.bj-guide ol{margin:.8% 0;padding-left:1.6em}.bj-guide table.bj-tt th,.bj-guide table.bj-tt td{padding:1.2% 1%}.bj-guide table.bj-tt td{font-size:clamp(1rem,3.9cqw,1.3rem)}",
+    ".kk-sheet{justify-content:flex-start}.kk-sheet .sheet-title{font-size:clamp(1rem,3.8cqw,1.55rem);white-space:nowrap}.kk-sheet .head-fields{font-size:clamp(.68rem,2.3cqw,.92rem);gap:.9em}.kk-sheet .name-field .blank{width:6em}.kk-main{flex:1;display:flex;flex-direction:column;min-height:0}.kk-inst{font-weight:900;color:#111;line-height:1.55;margin:0 0 1.2%;font-size:clamp(.9rem,3.3cqw,1.3rem)}.kk-example{background:#f4f4f4;border:1.5px solid #b0bec5;border-radius:8px;padding:1.1% 2%;margin:0 0 1%}.kk-qs{flex:1;display:flex;flex-direction:column;min-height:0}.kk-q{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;border-bottom:2px dashed #cfd4da;padding:1% 0;min-height:0;min-width:0}.kk-q:last-child{border-bottom:0}.kk-qrow{display:flex;align-items:center;gap:2.5%;min-width:0}.kk-qnum{flex:none;width:2em;font-weight:900;color:#111;font-size:clamp(.85rem,3.4cqw,1.2rem);white-space:nowrap}.kk-wallet{flex:1.05 1 0;min-width:0;border:2.5px solid #37474f;border-radius:12px;padding:.9% 2%;text-align:center;background:#fff}.kk-wallet .kk-cap{font-size:clamp(.66rem,2.4cqw,.88rem);font-weight:700;color:#455a64;line-height:1.4}.kk-wallet .kk-amt{font-size:clamp(1.05rem,4.8cqw,1.8rem);font-weight:900;line-height:1.3;color:#111;white-space:nowrap}.kk-coins{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-items:center;min-height:clamp(24px,5.2cqw,40px)}.kk-coin{flex:none;width:clamp(24px,4.6cqw,38px);height:clamp(24px,4.6cqw,38px);display:inline-block}.kk-coin svg{width:100%;height:100%;display:block}.kk-item{flex:1.15 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:3%;text-align:center}.kk-itembox{min-width:0}.kk-iname{font-size:clamp(1.05rem,4.8cqw,1.8rem);font-weight:900;line-height:1.3;letter-spacing:.04em;color:#111;white-space:nowrap}.kk-price{display:inline-block;margin-top:4px;border:2.5px solid #37474f;border-radius:8px;padding:1px 11px;font-size:clamp(1rem,4.5cqw,1.7rem);font-weight:900;background:#fff8e1;color:#111;white-space:nowrap;line-height:1.35}.kk-item.two{gap:2%}.kk-item.two .kk-iname{font-size:clamp(.85rem,3.3cqw,1.3rem)}.kk-item.two .kk-price{font-size:clamp(.82rem,3.2cqw,1.25rem);padding:0 9px}.kk-qrow.two .kk-wallet{flex:.7 1 0}.kk-plus{flex:none;font-size:clamp(.9rem,3.5cqw,1.35rem);font-weight:900;color:#37474f}.kk-choices{flex:none;display:flex;flex-direction:column;gap:6px}.kk-choice{position:relative;border:2.5px solid #90a4ae;border-radius:999px;padding:3px 12px 3px 9px;font-size:clamp(.85rem,3.3cqw,1.22rem);font-weight:900;white-space:nowrap;background:#fff;color:#111;line-height:1.45}.kk-choice .kk-mark{display:inline-block;width:1.15em;text-align:center}.kk-choice.picked{border-color:#263238;box-shadow:inset 0 0 0 2.5px #263238}.kk-sheet.show-ans .kk-choice.ans::after,.kk-sheet.kk-anssheet .kk-choice.ans::after{content:\"\";position:absolute;inset:-7px;border:4px solid #c62828;border-radius:999px;pointer-events:none}.kk-redo{margin-top:3px;text-align:right}.kk-redo-btn{font-size:clamp(.62rem,1.9cqw,.72rem);line-height:1.25;padding:2px 8px;border:1px solid #aeb9c6;border-radius:999px;background:#fff;color:#4a5561;cursor:pointer;font-weight:700;letter-spacing:.02em;min-height:0}.kk-redo-btn:hover,.kk-redo-btn:focus-visible{background:var(--accent-soft,#e8edf5);color:var(--accent,#2f4a7a);border-color:var(--accent,#2f4a7a)}.kk-ans-list{font-size:clamp(1rem,3.7cqw,1.3rem);line-height:1.9;font-weight:700;margin:.5% 0;padding-left:1.5em;color:#111}.kk-ans-list .kk-why{color:#455a64;font-size:.82em;font-weight:500}@media screen and (max-width:600px){#kkSheets .sheet{aspect-ratio:auto}.kk-q{flex:none;padding:10px 0}.kk-qrow{gap:6px}.kk-qnum{width:1.8em;font-size:.95rem}.kk-wallet{padding:5px 3px;border-radius:9px}.kk-wallet .kk-cap{font-size:.66rem}.kk-wallet .kk-amt{font-size:1.2rem}.kk-coins{min-height:30px;gap:2px}.kk-coin{width:27px;height:27px}.kk-iname{font-size:1.2rem}.kk-price{font-size:1.1rem;padding:0 8px;margin-top:3px}.kk-choice{font-size:.9rem;padding:3px 9px 3px 6px;border-width:2px}.kk-item.two .kk-iname{font-size:.95rem}.kk-item.two .kk-price{font-size:.92rem;padding:0 5px}.kk-plus{font-size:1rem}.kk-qrow.two{display:grid;grid-template-columns:1.8em 74px 1fr;row-gap:7px}.kk-qrow.two .kk-wallet{width:74px}.kk-qrow.two .kk-wallet .kk-cap{font-size:.62rem;white-space:nowrap}.kk-qrow.two .kk-wallet .kk-amt{font-size:1.08rem}.kk-qrow.two .kk-item.two{gap:4px;overflow:hidden}.kk-qrow.two .kk-choices{grid-column:2/4;flex-direction:row;justify-content:flex-end}.kk-example{padding:8px}.kk-sheet{padding:14px 10px}.kk-sheet .sheet-head{flex-wrap:wrap;row-gap:2px}.kk-qrow{display:grid;grid-template-columns:1.7em 1fr 1.15fr;column-gap:6px;row-gap:7px}.kk-qrow .kk-choices{grid-column:2/4;flex-direction:row;justify-content:flex-end}.kk-qrow.two{grid-template-columns:1.7em 78px 1fr}.kk-wallet .kk-cap{white-space:nowrap}.kk-qrow.two .kk-wallet .kk-cap{white-space:normal;line-height:1.3}}",
     "@page{size:A4 portrait;margin:12mm}",
     "@media print{",
     "body{background:#fff}",
     ".toolbar{display:none}",
     ".sheet{border:0;box-shadow:none;width:100%;height:270mm;aspect-ratio:auto;padding:4mm 2mm 2mm 6mm;margin:0;overflow:hidden;page-break-after:auto;break-after:auto;page-break-inside:avoid;break-inside:avoid}",
     ".sheet + .sheet{page-break-before:always;break-before:page}",
-    ".t-problem,.k-problem,.o-problem,.c-problem,.d-problem,.f-problem,.n-problem,.w-problem,.vs-uprob,.sg-q,.okz-q,.eu-q,.ou-q,.mu-q,.um-q{page-break-inside:avoid;break-inside:avoid}",
+    ".t-problem,.k-problem,.o-problem,.c-problem,.d-problem,.f-problem,.n-problem,.w-problem,.vs-uprob,.sg-q,.okz-q,.eu-q,.ou-q,.mu-q,.um-q,.kk-q,.kk-example{page-break-inside:avoid;break-inside:avoid}",
     ".cols-1 .problem{font-size:31pt}.cols-1.digits-3 .problem{font-size:29pt}",
     ".cols-2 .problem{font-size:24pt}.cols-2.digits-3 .problem{font-size:20pt}.cols-2.digits-1 .problem{font-size:27pt}",
     ".cols-3 .problem{font-size:18pt}.cols-3.digits-3 .problem{font-size:15.5pt}.cols-3.digits-1 .problem{font-size:20pt}",
@@ -5718,6 +5917,7 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     ".s-sheet{gap:1.5%}.s-intro{font-size:13.5pt;line-height:1.55;padding:1.8% 3%}.s-sec-title{font-size:13.5pt;margin-bottom:.8%}.s-group{margin-bottom:1.2%}.s-group-label{font-size:11pt}.s-item{font-size:13pt;padding:1.8% 3%}.s-reasons .s-item{font-size:12pt}.s-amounts{gap:10px}.s-amount-row{font-size:14pt}.s-judge .s-opt{font-size:14.5pt;padding:1.6% 0}.s-note{font-size:10.5pt}",
     ".guide-sheet:has(.p-table){gap:5px}.guide-sheet:has(.p-table) .guide-title{font-size:14.5pt}.guide-sheet:has(.p-table) h4{font-size:11pt;line-height:1.3;margin:2px 0 1px}.guide-sheet:has(.p-table) p,.guide-sheet:has(.p-table) li{font-size:9.5pt;line-height:1.5}.guide-sheet:has(.p-table) .p-table th,.guide-sheet:has(.p-table) .p-table td{padding:3px 6px;font-size:9.5pt}",
     ".bj-sheet{height:240mm}.bj-title{font-size:20pt}.bj-inst{font-size:12.5pt}.bj-tt-lbl{font-size:10.5pt}table.bj-tt th,table.bj-tt td{padding:2.4mm 2mm}table.bj-tt thead th,table.bj-tt tbody th{font-size:12.5pt}table.bj-tt td{font-size:16pt}.bj-ex-q,.bj-ex-a{font-size:12.5pt}.bj-qnum{font-size:13pt}.bj-qtext{font-size:13pt}.bj-aline .bj-ak{font-size:11.5pt}.bj-aline .bj-wline{width:62mm}.bj-sheet .bj-aline .bj-aval{display:none}.bj-guide p,.bj-guide li{font-size:11.5pt}.bj-guide table.bj-tt td{font-size:13.5pt}",
+    ".kk-sheet{height:270mm}.kk-inst{font-size:15pt}.kk-example{padding:3mm 4mm}.kk-q{padding:2mm 0}.kk-qnum{font-size:14pt}.kk-wallet{padding:2mm 3mm}.kk-wallet .kk-cap{font-size:10.5pt}.kk-wallet .kk-amt{font-size:26pt}.kk-coins{min-height:12mm}.kk-coin{width:11.5mm;height:11.5mm}.kk-iname{font-size:26pt}.kk-price{font-size:24pt;padding:.5mm 4mm}.kk-item.two .kk-iname{font-size:19pt}.kk-item.two .kk-price{font-size:18pt}.kk-plus{font-size:18pt}.kk-choice{font-size:16.5pt;padding:1.4mm 4.5mm 1.4mm 3.5mm}.kk-redo{display:none !important}.kk-sheet.show-ans .kk-choice.ans::after{display:none}.kk-ans-list{font-size:14pt}body:not(.printing) #kaeru-kana-maker > h2,body:not(.printing) #kaeru-kana-maker > .section-lead,body:not(.printing) #kaeru-kana-maker > h3,body:not(.printing) #kaeru-kana-maker > ul.plain{display:none !important}",
     "*{-webkit-print-color-adjust:exact;print-color-adjust:exact}",
     "}"
   ].join("\n");
@@ -13861,6 +14061,329 @@ function genSheet(rng,stageIdx,avoid){
 
   // ==== end mite / sagashite / kazoeru package ====
 
+  // ==== kaeru kana (can I buy it? comparing price and money) ====
+  var KK_LEVEL_INFO = [
+    { t:"かんたん（100円を もっている）", aim:"所持金は毎問100円です。値段が100円以下なら買える、100円より高ければ買えない、という比べ方の入門です。同額（ちょうど100円）の問題も1問入ります。" },
+    { t:"ふつう（もっている おかねが かわる）", aim:"所持金が50円・100円・200円・300円と問題ごとに変わります。まず「もっている おかね」を読み上げてから、値段と比べます。" },
+    { t:"ちょっと むずかしい（こうかを たして かんがえる）", aim:"100円玉・50円玉・10円玉の絵（3〜7枚）を合計して所持金を求めてから、値段と比べます。合計が分かれば、あとは段階1・2と同じ比べ方です。" },
+    { t:"チャレンジ（ふたつ とも かえるかな？）", aim:"品物2つの値段（各30〜180円・10円きざみ）を足して合計を求め、所持金（100円・200円・300円）と比べます。合計が所持金と同じときは「ちょうど払える」で○です。" }
+  ];
+  var KK_INST = [
+    "「もっている おかね」で かえるかな？ ○か ×に まるを つけよう。",
+    "「もっている おかね」で かえるかな？ ○か ×に まるを つけよう。",
+    "こうかを たして かんがえよう。かえるかな？",
+    "ふたつの ねだんを たそう。ふたつ とも かえるかな？"
+  ];
+  var kkState = { level:1, copies:1, showAns:false, withAns:false, sheetsData:[], lastSig:"", sheetNo:0 };
+  // 生成ロジックは単体版（kaeru.html）の CORE 区間をそのまま移植したもの。
+  // 既存メーカーの関数・変数と名前が重ならないようクロージャの中に置いているが、ロジック自体は変更していない。
+  var KK_GEN = (function(){
+// KK CORE BEGIN (kaeru.html)
+// === CORE START ===
+// 1問 = {item:品名, wallet:所持金(円), price:値段(円), coins:硬貨の配列 or null, kind:"less"|"equal"|"more"}
+// 答えは price <= wallet なら ○かえる。同額(equal)は「ちょうど払える」で ○。
+// 1枚 = 例題1問（固定）＋練習5問。練習は同額1問・安い2問・高い2問（○3問・×2問）で
+// バランスを取り、品物は1枚の中で重ならない。
+const STAGES=[
+ {label:"かんたん（100円を もっている）"},
+ {label:"ふつう（もっている おかねが かわる）"},
+ {label:"ちょっと むずかしい（こうかを たして かんがえる）"},
+ {label:"チャレンジ（ふたつ とも かえるかな？）"}
+];
+const ITEMS=["えんぴつ","けしごむ","ノート","おちゃ","クッキー","ジュース","パン","おにぎり",
+ "あめ","ガム","おりがみ","シール","ふうせん","りんご","バナナ","プリン","ドーナツ","クレヨン"];
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(rng,arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pick(rng,arr){return arr[Math.floor(rng()*arr.length)]}
+function range10(lo,hi){const a=[];for(let v=lo;v<=hi;v+=10)a.push(v);return a}
+// 所持金 wallet に対して kind の値段を1つ選ぶ（10円きざみ）
+function priceFor(rng,wallet,kind){
+ if(kind==="equal")return wallet;
+ if(kind==="less"){ // 所持金より10〜70円安い（比べやすい近さ）
+  const hi=wallet-10,lo=Math.max(20,wallet-70);
+  return pick(rng,range10(Math.min(lo,hi),hi));
+ }
+ return wallet+pick(rng,[10,20,30,40,50,60]); // 高い: 10〜60円オーバー
+}
+// 硬貨の組み合わせ: 100円玉・50円玉・10円玉で合計 wallet 円、枚数は3〜7枚
+function coinsFor(rng,wallet){
+ for(let t=0;t<1000;t++){
+  let rest=wallet;const coins=[];
+  while(rest>0){
+   const opts=[100,50,10].filter(v=>v<=rest);
+   const v=pick(rng,opts);coins.push(v);rest-=v;
+  }
+  if(coins.length>=3&&coins.length<=7)return coins.sort((a,b)=>b-a);
+ }
+ throw new Error("coinsFor: 作れませんでした");
+}
+function walletFor(rng,stageIdx){
+ if(stageIdx===0)return 100;
+ if(stageIdx===1)return pick(rng,[50,100,200,300]);
+ if(stageIdx===3)return pick(rng,[100,200,300]);
+ return pick(rng,[80,90,100,110,120,150,160,180,200,210,250,300]);
+}
+function exampleFor(stageIdx){
+ if(stageIdx===2)return{item:"えんぴつ",wallet:70,price:60,coins:[50,10,10],kind:"less",example:true};
+ if(stageIdx===3)return{items:[{item:"えんぴつ",price:60},{item:"けしごむ",price:40}],wallet:100,price:100,coins:null,kind:"equal",example:true};
+ return{item:"えんぴつ",wallet:100,price:70,coins:null,kind:"less",example:true};
+}
+function genQuestion(rng,stageIdx,kind,usedItems){
+ if(stageIdx===3){ // 品物2つの合計と所持金を比べる
+  const wallet=walletFor(rng,stageIdx);
+  let total;
+  if(kind==="equal")total=wallet;
+  else if(kind==="less")total=Math.max(70,wallet-pick(rng,[10,20,30,40,50,60]));
+  else total=wallet+pick(rng,[10,20,30,40,50,60]);
+  // 合計を2つの値段に分ける（各30〜180円、10円きざみ）
+  let p1;
+  for(let t=0;t<1000;t++){
+   p1=pick(rng,range10(30,total-30));
+   if(p1<=180&&total-p1>=30&&total-p1<=180)break;
+  }
+  const names=shuffle(rng,ITEMS.filter(n=>!usedItems.has(n))).slice(0,2);
+  return{items:[{item:names[0],price:p1},{item:names[1],price:total-p1}],
+         wallet,price:total,coins:null,kind};
+ }
+ const item=pick(rng,ITEMS.filter(n=>!usedItems.has(n)));
+ const wallet=walletFor(rng,stageIdx);
+ const price=priceFor(rng,wallet,kind);
+ const coins=stageIdx===2?coinsFor(rng,wallet):null;
+ return{item,wallet,price,coins,kind};
+}
+function genSheet(rng,stageIdx){
+ const kinds=shuffle(rng,["equal","less","less","more","more"]);
+ const used=new Set(itemsOf(exampleFor(stageIdx)));
+ return kinds.map(kind=>{
+  const q=genQuestion(rng,stageIdx,kind,used);
+  itemsOf(q).forEach(n=>used.add(n));return q;
+ });
+}
+// 1問だけ作り直し: kind（同額/安い/高い）を保つので、同額1問と○×のバランスは崩れない
+function genReplacement(rng,stageIdx,sheet,qi){
+ const used=new Set(itemsOf(exampleFor(stageIdx)));
+ sheet.forEach((q,j)=>{if(j!==qi)itemsOf(q).forEach(n=>used.add(n))});
+ for(let t=0;t<1000;t++){
+  const q=genQuestion(rng,stageIdx,sheet[qi].kind,used);
+  if(itemsOf(q).join()!==itemsOf(sheet[qi]).join()||q.price!==sheet[qi].price||q.wallet!==sheet[qi].wallet)return q;
+ }
+ throw new Error("genReplacement: 作れませんでした");
+}
+const canBuy=q=>q.price<=q.wallet;
+const itemsOf=q=>q.items?q.items.map(x=>x.item):[q.item];
+// === CORE END ===
+// KK CORE END
+  let rng=mulberry32((Math.random()*4294967296)>>>0);
+  return {
+    STAGES:STAGES, canBuy:canBuy, itemsOf:itemsOf, exampleFor:exampleFor,
+    buildSheets:function(stageIdx, copies){
+      const out=[];
+      for(let i=0;i<copies;i++)out.push(genSheet(rng, stageIdx));
+      return out;
+    },
+    redoOne:function(sheetQs, stageIdx, qi){
+      return genReplacement(rng, stageIdx, sheetQs, qi);
+    }
+  };
+  })();
+  function kkCoinSVG(v){
+    var fs = v >= 100 ? 12.5 : 14;
+    var s = '<svg viewBox="0 0 48 48" role="img" aria-label="' + v + '円玉">';
+    s += '<circle cx="24" cy="24" r="20.5" fill="#fff" stroke="#111" stroke-width="2.2"/>';
+    if(v === 50) s += '<circle cx="24" cy="24" r="5.5" fill="#fff" stroke="#111" stroke-width="1.6"/>';
+    s += '<text x="24" y="' + (24 + fs * 0.36) + '" text-anchor="middle" font-size="' + fs + '" font-weight="900" fill="#111">' + v + '</text>';
+    return '<span class="kk-coin">' + s + '</svg></span>';
+  }
+  function kkWalletHTML(q){
+    if(q.coins){
+      var coins = "";
+      for(var i = 0; i < q.coins.length; i++) coins += kkCoinSVG(q.coins[i]);
+      return '<div class="kk-wallet"><div class="kk-cap">もっている おかね</div><div class="kk-coins">' + coins + '</div></div>';
+    }
+    return '<div class="kk-wallet"><div class="kk-cap">もっている おかね</div><div class="kk-amt">' + q.wallet + '円</div></div>';
+  }
+  function kkChoicesHTML(q, isExample){
+    var ok = KK_GEN.canBuy(q);
+    function mk(mark, label, isOk){
+      var cls = "kk-choice";
+      if(isExample && isOk) cls += " picked";
+      if(!isExample && isOk) cls += " ans";
+      return '<div class="' + cls + '"><span class="kk-mark">' + mark + '</span>' + label + '</div>';
+    }
+    return '<div class="kk-choices">' + mk("○", "かえる", ok) + mk("×", "かえない", !ok) + '</div>';
+  }
+  function kkItemBoxHTML(name, price){
+    return '<div class="kk-itembox"><div class="kk-iname">' + name + '</div><span class="kk-price">' + price + '円</span></div>';
+  }
+  function kkQRowHTML(q, numLabel, isExample){
+    var itemHTML, two = !!q.items;
+    if(two){
+      itemHTML = '<div class="kk-item two">' + kkItemBoxHTML(q.items[0].item, q.items[0].price) + '<div class="kk-plus">＋</div>' + kkItemBoxHTML(q.items[1].item, q.items[1].price) + '</div>';
+    } else {
+      itemHTML = '<div class="kk-item">' + kkItemBoxHTML(q.item, q.price) + '</div>';
+    }
+    return '<div class="kk-qrow' + (two ? " two" : "") + '"><div class="kk-qnum">' + numLabel + '</div>' + kkWalletHTML(q) + itemHTML + kkChoicesHTML(q, isExample) + '</div>';
+  }
+  function kkSheetHTML(sheet, showAnswers, withBtn, si, forPrint){
+    var cls = "sheet kk-sheet kk-s" + sheet.level;
+    if(showAnswers) cls += " kk-anssheet";
+    else if(kkState.showAns && !forPrint) cls += " show-ans";
+    var html = '<div class="' + cls + '">';
+    html += vsHeadHTML("これ、かえるかな？", sheet.code, showAnswers);
+    html += '<div class="kk-main">';
+    html += '<p class="kk-inst">' + KK_INST[sheet.level - 1] + '</p>';
+    html += '<div class="kk-example">' + kkQRowHTML(KK_GEN.exampleFor(sheet.level - 1), "れい", true) + '</div>';
+    html += '<div class="kk-qs">';
+    for(var qi = 0; qi < sheet.qs.length; qi++){
+      html += '<div class="kk-q">';
+      html += kkQRowHTML(sheet.qs[qi], (qi + 1) + ".", false);
+      if(withBtn && !showAnswers) html += '<div class="kk-redo"><button type="button" class="kk-redo-btn" data-kkredo="' + si + ":" + qi + '">この もんだいだけ かえる</button></div>';
+      html += '</div>';
+    }
+    html += '</div></div>';
+    html += vsFootHTML(showAnswers);
+    html += '</div>';
+    return html;
+  }
+  function kkWhyText(q){
+    if(q.kind === "equal") return q.wallet + "円と同じ金額（ちょうど払える）";
+    if(q.kind === "less") return q.wallet + "円より安い";
+    return q.wallet + "円より高い";
+  }
+  function kkAnswerLine(q){
+    var head;
+    if(q.items){
+      head = q.items[0].item + " " + q.items[0].price + "円 ＋ " + q.items[1].item + " " + q.items[1].price + "円 ＝ " + q.price + "円";
+    } else {
+      head = q.item + " " + q.price + "円";
+    }
+    var why = (q.items ? "合計は" : "") + kkWhyText(q);
+    if(q.coins) why += "（硬貨は合計" + q.wallet + "円）";
+    return head + "　" + (KK_GEN.canBuy(q) ? "○ かえる" : "× かえない") + ' <span class="kk-why">' + why + '</span>';
+  }
+  function kkGuideHTML(sheet){
+    var stageGuide = [
+      "所持金は毎問100円です。100円と同じ金額の問題では「ちょうど払える」と確認してあげてください。",
+      "所持金が問題ごとに変わります。まず「もっている おかね」を読み上げてから、値段と比べると進めやすいです。",
+      "硬貨の絵を合計してから判定します。大きい硬貨から「100、150、160…」と声に出して数えると進めやすいです。合計が分かれば、あとは段階1・2と同じ比べ方です。",
+      "品物2つの値段を足してから判定します。まず合計を声に出して言ってから、所持金と比べると進めやすいです。合計が所持金と同じときは「ちょうど払える」で○です。"
+    ][sheet.level - 1];
+    var html = '<div class="sheet guide-sheet kk-guide">';
+    html += '<div class="guide-title">支援者用｜答えと使い方</div>';
+    html += '<p style="margin:0">照合番号 ' + sheet.code + ' のプリントの解答です（子ども用と同じ番号のものが対になります）。</p>';
+    html += '<p style="margin:0">段階' + sheet.level + "「" + KK_LEVEL_INFO[sheet.level - 1].t + "」（段階名は子ども用には印刷されません）</p>";
+    html += '<h4>答え</h4>';
+    html += '<p style="margin:0">れい： ' + kkAnswerLine(KK_GEN.exampleFor(sheet.level - 1)) + '</p>';
+    html += '<ol class="kk-ans-list">';
+    for(var i = 0; i < sheet.qs.length; i++) html += '<li>' + kkAnswerLine(sheet.qs[i]) + '</li>';
+    html += '</ol>';
+    html += '<h4>取り組み方</h4><p>値段（段階4では2品の合計）が所持金以下かを判断する、買い物の導入です。毎問、別の場面として扱います。おつり・硬貨の組み合わせ作りは扱いません。' + stageGuide + '</p>';
+    html += '<h4>支援の工夫</h4><ul>';
+    html += '<li>品名は読み上げてもよく、指さしでも答えられます。</li>';
+    html += '<li>難しいときは、10円の模擬硬貨を所持金の分と値段の分に並べて比べます。</li>';
+    html += '<li>本人が選んだら、同じ・少ない・多いの関係を一緒に確かめてあげてください。値段は練習用の設定で、実際の店の価格とは異なる場合があります。</li>';
+    html += '</ul>';
+    html += '<div class="sheet-foot"><span>こつこつ療育プリント</span><span>こたえ</span></div>';
+    html += '</div>';
+    return html;
+  }
+  function kkSig(sheet){
+    return sheet.qs.map(function(q){ return KK_GEN.itemsOf(q).join("+") + ":" + q.wallet + ":" + q.price; }).join("/");
+  }
+  function renderKkPreview(){
+    var wrap = document.getElementById("kkSheets");
+    if(!wrap) return;
+    var html = "";
+    for(var i = 0; i < kkState.sheetsData.length; i++){
+      html += kkSheetHTML(kkState.sheetsData[i], false, true, i, false);
+      html += '<details class="vs-ans"><summary>こたえを見る（先生・保護者用）｜照合番号 ' + kkState.sheetsData[i].code + '</summary>' + kkSheetHTML(kkState.sheetsData[i], true, false, i, false) + kkGuideHTML(kkState.sheetsData[i]) + '</details>';
+    }
+    wrap.innerHTML = html;
+  }
+  function generateKk(){
+    var tries = 0, sig = "", dup = true;
+    do{
+      var qss = KK_GEN.buildSheets(kkState.level - 1, kkState.copies);
+      kkState.sheetsData = qss.map(function(qs){ return { code:vsCode("KK"), level:kkState.level, qs:qs }; });
+      var sigs = kkState.sheetsData.map(kkSig);
+      sig = sigs.join("|");
+      dup = sigs.some(function(s, i){ return sigs.indexOf(s) !== i; });
+      tries++;
+    } while((sig === kkState.lastSig || dup) && tries < 10);
+    kkState.lastSig = sig;
+    kkState.sheetNo++;
+    renderKkPreview();
+    var d = KK_LEVEL_INFO[kkState.level - 1];
+    var el = document.getElementById("kkStatus");
+    if(el) el.textContent = "これ、かえるかな？・段階" + kkState.level + "「" + d.t + "」・" + kkState.copies + "枚のプリントを作りました（通算" + kkState.sheetNo + "回目）。品物と値段はランダムです。";
+    var hn = document.getElementById("kkPreviewHeadNote");
+    if(hn) hn.textContent = "いま表示しているのは「これ、かえるかな？・段階" + kkState.level + "「" + d.t + "」・" + kkState.copies + "枚のプリントです。開いた時点で生成済みで、そのまま印刷できます。";
+  }
+  function renderKkLevels(){
+    var seg = document.getElementById("kkLevelSeg");
+    if(!seg) return;
+    var html = "";
+    for(var i = 0; i < KK_LEVEL_INFO.length; i++){
+      html += '<button type="button" data-kklevel="' + (i + 1) + '" aria-pressed="' + (kkState.level === i + 1 ? "true" : "false") + '">段階' + (i + 1) + "<small>" + KK_LEVEL_INFO[i].t + "</small></button>";
+    }
+    seg.innerHTML = html;
+    var aim = document.getElementById("kkLevelAim");
+    if(aim) aim.textContent = "段階" + kkState.level + "のねらい：" + KK_LEVEL_INFO[kkState.level - 1].aim;
+  }
+  function kkSheetsFor(kind){
+    var q = "", a = "", i;
+    for(i = 0; i < kkState.sheetsData.length; i++){
+      q += kkSheetHTML(kkState.sheetsData[i], false, false, i, true);
+      a += kkSheetHTML(kkState.sheetsData[i], true, false, i, true) + kkGuideHTML(kkState.sheetsData[i]);
+    }
+    if(kind === "a") return a;
+    if(kind === "both") return q + a;
+    return kkState.withAns ? q + a : q;
+  }
+  var KK_KIND_LABEL = { q:"子ども用", a:"支援者用", both:"子ども用と支援者用" };
+  function kkOpenPrint(kind){ vsPrintDoc("これ、かえるかな？プリント（" + KK_KIND_LABEL[kind] + "）", kkSheetsFor(kind), kind); }
+  function kkRedoOne(si, qi){
+    var sheet = kkState.sheetsData[si];
+    if(!sheet) return;
+    sheet.qs[qi] = KK_GEN.redoOne(sheet.qs, sheet.level - 1, qi);
+    kkState.lastSig = kkState.sheetsData.map(kkSig).join("|");
+    renderKkPreview();
+  }
+  var kkLevelSegEl = document.getElementById("kkLevelSeg");
+  if(kkLevelSegEl) kkLevelSegEl.addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if(!btn) return;
+    kkState.level = parseInt(btn.getAttribute("data-kklevel"), 10);
+    renderKkLevels();
+    generateKk();
+  });
+  vsSeg("kkCopySeg", "data-kkcopies", function(v){ kkState.copies = parseInt(v, 10); generateKk(); });
+  var kkTgEl = document.getElementById("kkToggleGroup");
+  if(kkTgEl) kkTgEl.addEventListener("click", function(e){
+    var btn = e.target.closest("button");
+    if(!btn) return;
+    var k = btn.getAttribute("data-kktoggle");
+    kkState[k] = !kkState[k];
+    btn.setAttribute("aria-pressed", kkState[k] ? "true" : "false");
+    if(k !== "withAns") renderKkPreview();
+  });
+  var kkRegenEl = document.getElementById("kkRegenBtn");
+  if(kkRegenEl) kkRegenEl.addEventListener("click", generateKk);
+  var kkSheetsEl = document.getElementById("kkSheets");
+  if(kkSheetsEl) kkSheetsEl.addEventListener("click", function(e){
+    var btn = e.target.closest(".kk-redo-btn");
+    if(!btn) return;
+    var parts = btn.getAttribute("data-kkredo").split(":");
+    kkRedoOne(parseInt(parts[0], 10), parseInt(parts[1], 10));
+  });
+  var kkQ = document.getElementById("kkPrintQ"), kkA = document.getElementById("kkPrintA"), kkB = document.getElementById("kkPrintBoth");
+  if(kkQ) kkQ.addEventListener("click", function(){ kkOpenPrint("q"); });
+  if(kkA) kkA.addEventListener("click", function(){ kkOpenPrint("a"); });
+  if(kkB) kkB.addEventListener("click", function(){ kkOpenPrint("both"); });
+  var kkmb = document.querySelectorAll("[data-kkprint]");
+  for(var kki = 0; kki < kkmb.length; kki++) kkmb[kki].addEventListener("click", function(){ kkOpenPrint(this.getAttribute("data-kkprint")); });
+  // ==== end kaeru kana ====
+
   // ---- page routing: home (entrance) / group pages (2 stages each) / all-in-one ----
   var currentRouteKey = "";
   function applyRoute(){
@@ -13900,6 +14423,7 @@ function genSheet(rng,stageIdx,avoid){
     var isMu = (h === "#mawashite-utsusou" || h === "#mawashite-utsusou-maker");
     var isUm = (h === "#uekara-miruto" || h === "#uekara-miruto-maker");
     var isBusJikoku = (h === "#bus-jikoku" || h === "#bus-jikoku-maker");
+    var isKaeruKana = (h === "#kaeru-kana" || h === "#kaeru-kana-maker");
     var isSakuranbo = (h === "#sakuranbo-zan" || h === "#sakuranbo" || h === "#sakuranbo-maker");
     var key, entering = false;
     if(isOboe){
@@ -13986,6 +14510,9 @@ function genSheet(rng,stageIdx,avoid){
     } else if(isBusJikoku){
       key = "bus-jikoku";
       state.view = "bus-jikoku";
+    } else if(isKaeruKana){
+      key = "kaeru-kana";
+      state.view = "kaeru-kana";
     } else if(isShapes){
       key = "shapes";
       state.view = "shapes";
@@ -14017,7 +14544,7 @@ function genSheet(rng,stageIdx,avoid){
     }
     entering = (key !== currentRouteKey);
     document.body.classList.toggle("view-home", state.view === "home");
-    document.body.classList.toggle("view-maker", state.view !== "home" && state.view !== "kotoba" && state.view !== "clock" && state.view !== "money" && state.view !== "count" && state.view !== "plan" && state.view !== "dots" && state.view !== "shop" && state.view !== "shapes" && state.view !== "nakama" && state.view !== "lines" && state.view !== "cont" && state.view !== "symbols" && state.view !== "matome" && state.view !== "sagasou" && state.view !== "miwake" && state.view !== "kazoe" && state.view !== "oboe" && state.view !== "tadoru" && state.view !== "utsusu" && state.view !== "mawashi" && state.view !== "machigai" && state.view !== "hanbun" && state.view !== "watasu" && state.view !== "hajime" && state.view !== "onaji-kotoba" && state.view !== "suuji" && state.view !== "sakuranbo" && state.view !== "sugu" && state.view !== "ookii-kazu" && state.view !== "e-utsusou" && state.view !== "ookiku-utsusou" && state.view !== "mawashite-utsusou" && state.view !== "uekara-miruto" && state.view !== "bus-jikoku");
+    document.body.classList.toggle("view-maker", state.view !== "home" && state.view !== "kotoba" && state.view !== "clock" && state.view !== "money" && state.view !== "count" && state.view !== "plan" && state.view !== "dots" && state.view !== "shop" && state.view !== "shapes" && state.view !== "nakama" && state.view !== "lines" && state.view !== "cont" && state.view !== "symbols" && state.view !== "matome" && state.view !== "sagasou" && state.view !== "miwake" && state.view !== "kazoe" && state.view !== "oboe" && state.view !== "tadoru" && state.view !== "utsusu" && state.view !== "mawashi" && state.view !== "machigai" && state.view !== "hanbun" && state.view !== "watasu" && state.view !== "hajime" && state.view !== "onaji-kotoba" && state.view !== "suuji" && state.view !== "sakuranbo" && state.view !== "sugu" && state.view !== "ookii-kazu" && state.view !== "e-utsusou" && state.view !== "ookiku-utsusou" && state.view !== "mawashite-utsusou" && state.view !== "uekara-miruto" && state.view !== "bus-jikoku" && state.view !== "kaeru-kana");
     document.body.classList.toggle("view-kotoba", state.view === "kotoba");
     document.body.classList.toggle("view-clock", state.view === "clock");
     document.body.classList.toggle("view-money", state.view === "money");
@@ -14052,6 +14579,7 @@ function genSheet(rng,stageIdx,avoid){
     document.body.classList.toggle("view-mawashite-utsusou", state.view === "mawashite-utsusou");
     document.body.classList.toggle("view-uekara-miruto", state.view === "uekara-miruto");
     document.body.classList.toggle("view-bus-jikoku", state.view === "bus-jikoku");
+    document.body.classList.toggle("view-kaeru-kana", state.view === "kaeru-kana");
     if(window.__updateSide) window.__updateSide();
     if(state.view === "oboe"){
       document.getElementById("crumb").innerHTML = '<a href="#top">トップ</a> ＞ 見て・探して・数える ＞ おぼえよう';
@@ -14465,6 +14993,21 @@ function genSheet(rng,stageIdx,avoid){
       currentRouteKey = key;
       return;
     }
+    if(state.view === "kaeru-kana"){
+      document.getElementById("crumb").innerHTML = '<a href="#top">トップ</a> ＞ 生活・自立 ＞ これ、かえるかな？';
+      if(entering){
+        renderKkLevels();
+        generateKk();
+        setTimeout(function(){
+          var kkm2 = document.getElementById("kaeru-kana-maker");
+          if(kkm2) kkm2.scrollIntoView({ block:"start" });
+        }, 0);
+      } else {
+        renderKkPreview();
+      }
+      currentRouteKey = key;
+      return;
+    }
     if(state.view === "shapes"){
       document.getElementById("crumb").innerHTML = '<a href="#top">トップ</a> ＞ 図形・空間 ＞ 同じもの探し';
       if(entering){
@@ -14692,6 +15235,8 @@ function genSheet(rng,stageIdx,avoid){
   generateOk();
   generateSg();
   generateOkz();
+  renderKkLevels();
+  generateKk();
   applyRoute();
 })();
 </script>
@@ -14717,7 +15262,7 @@ function genSheet(rng,stageIdx,avoid){
     ["view-home","maker"],["view-maker","maker"],
     ["view-kotoba","kotoba"],["view-clock","clock"],
     ["view-money","money"],["view-count","count"],["view-ookii-kazu","ookii-kazu"],["view-plan","plan"],
-    ["view-shop","shop"],["view-bus-jikoku","bus-jikoku"],["view-dots","dots"],["view-lines","lines"],
+    ["view-shop","shop"],["view-kaeru-kana","kaeru-kana"],["view-bus-jikoku","bus-jikoku"],["view-dots","dots"],["view-lines","lines"],
     ["view-cont","cont"],["view-shapes","shapes"],["view-nakama","nakama"],
     ["view-symbols","symbols"],
     ["view-matome","matome"],["view-sagasou","sagasou"],
@@ -14736,20 +15281,22 @@ function genSheet(rng,stageIdx,avoid){
     ["view-uekara-miruto","uekara-miruto"],
     ["view-sakuranbo","sakuranbo"]
   ];
-  // Field groups (案A 6分野): collapsible; only the current maker's field opens.
-  var fields = document.querySelectorAll("#sideNav .side-field");
-  function setField(field, open){
-    field.classList.toggle("open", open);
-    var btn = field.querySelector(".side-cat");
-    if(btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
-  }
-  for(var f = 0; f < fields.length; f++){
-    (function(field){
-      var btn = field.querySelector(".side-cat");
-      if(btn) btn.addEventListener("click", function(){
-        setField(field, !field.classList.contains("open"));
-      });
-    })(fields[f]);
+  var fields = document.querySelectorAll("#sideNav details.side-field");
+  var narrow = window.matchMedia("(max-width:1023px)");
+  var firstSync = true;
+  function syncFields(current){
+    for(var k = 0; k < fields.length; k++){
+      var has = !!fields[k].querySelector('a[data-side="' + current + '"]');
+      if(narrow.matches){
+        // Narrow screens: only the current maker's field stays open.
+        fields[k].open = has;
+      } else if(firstSync){
+        fields[k].open = true;
+      } else if(has){
+        fields[k].open = true;
+      }
+    }
+    firstSync = false;
   }
   function updateSide(){
     var current = "";
@@ -14757,19 +15304,19 @@ function genSheet(rng,stageIdx,avoid){
       if(document.body.classList.contains(VIEW_SIDE[i][0])){ current = VIEW_SIDE[i][1]; break; }
     }
     var links = document.querySelectorAll("#sideNav a[data-side]");
-    var currentField = null;
     for(var j = 0; j < links.length; j++){
       var on = links[j].getAttribute("data-side") === current;
       links[j].classList.toggle("active", on);
-      if(on){
-        links[j].setAttribute("aria-current", "page");
-        currentField = links[j].closest(".side-field");
-      }
+      if(on) links[j].setAttribute("aria-current", "page");
       else links[j].removeAttribute("aria-current");
     }
-    for(var k = 0; k < fields.length; k++){
-      setField(fields[k], fields[k] === currentField);
-    }
+    syncFields(current);
+  }
+  if(narrow.addEventListener){
+    narrow.addEventListener("change", function(){
+      firstSync = !narrow.matches;
+      updateSide();
+    });
   }
   window.__updateSide = updateSide;
   window.addEventListener("hashchange", updateSide);
