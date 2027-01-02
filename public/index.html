@@ -51,6 +51,17 @@ a{color:var(--accent)}
 .site-nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0;padding:0;list-style:none}
 .site-nav a{font-weight:700;text-decoration:none}
 .site-nav a:hover{text-decoration:underline}
+/* phone/tablet: JS moves the long header link list to the bottom of the page,
+   so the print sheet is visible right after opening */
+/* phone/tablet: only the six field names at the top; tapping one opens that field in the material menu */
+.field-chips{display:none}
+@media(max-width:1023px){
+  .field-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .field-chips button{border:1px solid var(--accent);background:var(--accent-soft);color:var(--ink);
+    border-radius:999px;padding:6px 14px;font-weight:900;font-size:.92rem;min-height:40px}
+}
+.site-nav.moved{margin-top:52px;border-top:1px solid var(--line);padding-top:18px}
+.site-nav.moved::before{content:"教材リンク";display:block;font-weight:900;color:var(--ink);margin-bottom:8px}
 .crumb{font-size:.85rem;color:var(--sub);margin:14px 0 0}
 .crumb a{color:var(--sub)}
 
@@ -1523,12 +1534,12 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
   .wrap{max-width:none;padding:0}
   body:not(.printing) .site-head,body:not(.printing) .crumb,body:not(.printing) .sidebar,
   body:not(.printing) section:not(.print-area),
-  body:not(.printing) footer,body:not(.printing) .controls-col,body:not(.printing) .actions,
+  body:not(.printing) footer,body:not(.printing) .site-nav,body:not(.printing) .field-chips,body:not(.printing) .controls-col,body:not(.printing) .actions,
   body:not(.printing) .print-actions,body:not(.printing) .mobile-printbar,body:not(.printing) .hint,
   body:not(.printing) .status,body:not(.printing) .focus-nav,body:not(.printing) .maker-head,
   body:not(.printing) .maker-page-head,body:not(.printing) .preview-head{display:none !important}
   .problem .regen-one{display:none !important}
-  body.printing .pv-bar,body.printing .site-head,body.printing .crumb,body.printing section,body.printing footer{display:none !important}
+  body.printing .pv-bar,body.printing .site-head,body.printing .site-nav,body.printing .crumb,body.printing section,body.printing footer{display:none !important}
   .layout{display:block}
   section{margin:0}
   .maker{border:0;padding:0}
@@ -1576,6 +1587,14 @@ footer nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;margin:8px 0;padding:0;li
     <p class="site-catch">小さな『できた！』を、何度でも。</p>
     <p class="site-desc">選んですぐ印刷できる、無料の計算・ことば・時計・お金・数を数える・時間の使い方・記号探し・見て・探して・数えるプリントです。</p>
     <p class="site-insta"><a href="https://www.instagram.com/wakannnaidesuyone/" target="_blank" rel="noopener">Instagramでも新しい教材を紹介しています！使い方を動画でチェック</a></p>
+    <nav class="field-chips" aria-label="分野から選ぶ">
+      <button type="button" data-chip-field="計算">計算</button>
+      <button type="button" data-chip-field="数と量">数と量</button>
+      <button type="button" data-chip-field="ことば・国語">ことば・国語</button>
+      <button type="button" data-chip-field="図形・空間">図形・空間</button>
+      <button type="button" data-chip-field="見て・探して・考える">見て・探して・考える</button>
+      <button type="button" data-chip-field="生活">生活</button>
+    </nav>
     <nav class="site-nav" aria-label="サイト内メニュー">
       <ul>
         <li><a href="#top">トップ</a></li>
@@ -15326,6 +15345,48 @@ const itemsOf=q=>q.items?q.items.map(x=>x.item):[q.item];
   window.__updateSide = updateSide;
   window.addEventListener("hashchange", updateSide);
   updateSide();
+})();
+</script>
+<script>
+/* phone/tablet: move the header link list to the bottom (before the footer) */
+(function(){
+  var nav=document.querySelector(".site-nav");
+  if(!nav) return;
+  var head=nav.parentNode;
+  var wrap=document.querySelector(".wrap");
+  var footer=wrap?wrap.querySelector("footer"):null;
+  var mq=window.matchMedia("(max-width:1023px)");
+  function place(){
+    if(mq.matches){
+      if(footer && nav.parentNode!==wrap){ wrap.insertBefore(nav,footer); nav.classList.add("moved"); }
+    }else{
+      if(nav.parentNode!==head){ head.appendChild(nav); nav.classList.remove("moved"); }
+    }
+  }
+  if(mq.addEventListener) mq.addEventListener("change",place);
+  place();
+  /* field chips: open the material menu at the tapped field */
+  var chips=document.querySelectorAll(".field-chips button");
+  for(var i=0;i<chips.length;i++){
+    chips[i].addEventListener("click",function(){
+      var name=this.getAttribute("data-chip-field");
+      var side=document.getElementById("sidebar");
+      var toggle=document.getElementById("sideToggle");
+      if(side&&toggle&&!side.classList.contains("open")){
+        side.classList.add("open");
+        toggle.setAttribute("aria-expanded","true");
+      }
+      var fields=document.querySelectorAll(".side-field");
+      var target=null;
+      for(var j=0;j<fields.length;j++){
+        var hit=fields[j].getAttribute("data-field")===name;
+        fields[j].open=hit;
+        if(hit) target=fields[j];
+      }
+      if(side) side.scrollIntoView({behavior:"smooth",block:"start"});
+      if(target){ var s=target.querySelector("summary"); if(s) s.focus({preventScroll:true}); }
+    });
+  }
 })();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a25b9fcb4d6c44fcabbe3d0f406386d8"}'></script>
